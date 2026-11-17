@@ -74,3 +74,12 @@ test.describe('on a phone', () => {
     expect(await visibleNodeLabels(page)).toBe(0);
   });
 });
+
+test('the hero white fades with the page as it sinks into the tank', async ({ page }, info) => {
+  test.skip(info.project.name === 'no-webgl', 'needs WebGL');
+  await sceneOn(page);
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'instant' }));
+  await expect.poll(() => page.evaluate(() => window.__scene!.ground!())).toBeGreaterThan(0.95);
+  const veil = await page.evaluate(() => Number(getComputedStyle(document.querySelector('.hero')!, '::before').opacity));
+  expect(veil).toBeLessThan(0.1);
+});

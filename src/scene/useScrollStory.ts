@@ -57,8 +57,8 @@ export function useScrollStory(): void {
 
     const groundTrigger = ScrollTrigger.create({
       trigger: story,
-      start: 'top bottom',
-      end: 'top 35%',
+      start: 'top 85%',
+      end: 'top 30%',
       onUpdate: (self) => {
         sceneClock.ground = getSceneState().reducedMotion ? (self.progress > 0.5 ? 1 : 0) : self.progress;
       },

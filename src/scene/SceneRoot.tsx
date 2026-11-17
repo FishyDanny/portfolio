@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Color } from 'three';
 import { palette } from '../styles/palette';
@@ -76,9 +76,15 @@ function RedrawOnChange() {
 /** Paints the page ground: white for the hero, the violet tank further down. */
 function Ground() {
   const scene = useThree((s) => s.scene);
+  const shared = useRef(-1);
   useFrame(() => {
     const background = scene.background as Color | null;
     if (background) groundColour(background, 'paper', 'tank', sceneClock.ground);
+    // The page reads the same value, so the hero's white veil and copy fade as the page sinks.
+    if (Math.abs(shared.current - sceneClock.ground) > 0.005) {
+      shared.current = sceneClock.ground;
+      document.documentElement.style.setProperty('--ground', sceneClock.ground.toFixed(3));
+    }
   });
   return null;
 }
