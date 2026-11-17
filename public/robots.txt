@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danny.campsitestudios.net/sitemap.xml

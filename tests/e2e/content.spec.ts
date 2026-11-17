@@ -91,3 +91,10 @@ test('offers the CV as a PDF from the hero and the contact section', async ({ pa
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('pdf');
 });
+
+test('declares its canonical address and a share card', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://danny.campsitestudios.net/');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Danny Li/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:\/\/danny\.campsitestudios\.net\//);
+});
