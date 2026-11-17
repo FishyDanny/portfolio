@@ -4,7 +4,7 @@ My personal site. The first screen is a live pipeline of platforms and tools I h
 
 ## Stack
 
-- **Astro** renders the page as static HTML: the hero, the story captions, every skill and its proof, about and contact.
+- **Astro** renders the page as static HTML: the hero, the story captions, every skill and its proof, the selected work (screenshots of live projects; Seeker shown with demo data), about and contact.
 - **React Three Fiber** (Three.js) draws the scene in a single React island. The island is a small shell that loads the 3D chunk only after the page has painted and the browser is idle.
 - **GSAP ScrollTrigger** maps scroll position to the story stage.
 - **Tailwind CSS 4** with my own design tokens, and Bricolage Grotesque and Martian Mono, self-hosted.

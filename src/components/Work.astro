@@ -1,0 +1,298 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { featuredProjects, moreProjects } from '../data/projects';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.png', { eager: true });
+const imageFor = (name: string): ImageMetadata | undefined => files[`../assets/projects/${name}.png`]?.default;
+---
+
+<section id="work" class="work" aria-labelledby="work-heading">
+  <div class="intro">
+    <h2 id="work-heading">selected work</h2>
+    <p>Four projects in depth, then the small products I've shipped.</p>
+  </div>
+
+  <ol class="featured">
+    {
+      featuredProjects.map((project, index) => {
+        const image = imageFor(project.image);
+        return (
+          <li class:list={['feature', index % 2 === 1 && 'flip']}>
+            <span class="node" aria-hidden="true" />
+            {image && (
+              <figure class="shot">
+                <Image src={image} alt={project.alt} widths={[640, 960, 1280]} sizes="(max-width: 767px) 92vw, 46vw" />
+              </figure>
+            )}
+            <div class="text">
+              {project.label && <p class="label">{project.label}</p>}
+              <h3>{project.name}</h3>
+              <p class="line">{project.line}</p>
+              {project.points && (
+                <ul class="points">
+                  {project.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+              {project.stack && <p class="stack">Built with {project.stack}</p>}
+              {project.url && (
+                <a class="visit" href={project.url}>
+                  Visit {project.url.replace('https://', '')}
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ol>
+
+  <h3 class="more-heading">more i've shipped</h3>
+  <ul class="more">
+    {
+      moreProjects.map((project) => {
+        const image = imageFor(project.image);
+        return (
+          <li>
+            {image && <Image src={image} alt={project.alt} width={320} height={200} fit="cover" position="top" class="thumb" />}
+            <div>
+              <h4>
+                <a href={project.url}>{project.name}</a>
+              </h4>
+              <p>{project.line}</p>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .work {
+    position: relative;
+    background: var(--paper);
+    padding: calc(6rem + clamp(2.5rem, 6vw, 4.5rem)) clamp(1rem, 6.6vw, 6rem) 6rem;
+  }
+  /* The page surfaces from the tank here: a water line rather than a cut or a fade. */
+  .work::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: clamp(2.5rem, 6vw, 4.5rem);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V36C1260 70 1080 70 900 46C720 22 540 18 360 38C180 58 90 60 0 48Z' fill='%23170b40'/%3E%3C/svg%3E")
+      top / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .intro h2 {
+    margin: 0;
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .intro p {
+    margin: 1rem 0 0;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+  }
+
+  /* Featured projects hang off a wire, each on a ringed node, like the map above. */
+  .featured {
+    list-style: none;
+    margin: 4rem 0 0;
+    padding: 0 0 0 2.5rem;
+    position: relative;
+    display: grid;
+    gap: 6rem;
+  }
+  .featured::before {
+    content: '';
+    position: absolute;
+    left: 0.55rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--line);
+  }
+  .feature {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .feature.flip .shot {
+    order: 2;
+  }
+  .node {
+    position: absolute;
+    left: -2.5rem;
+    top: 0.35rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 3px solid var(--violet);
+  }
+  .shot {
+    margin: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 1.4rem 3rem rgb(27 16 53 / 0.14);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .feature:hover .shot {
+    transform: translateY(-4px);
+  }
+  .label {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: var(--violet);
+  }
+  .text h3 {
+    margin: 0;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .line {
+    margin: 0.9rem 0 0;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 48ch;
+  }
+  .points {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    max-width: 52ch;
+  }
+  .points li {
+    position: relative;
+    padding-left: 1.4rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    border: 2px solid var(--violet);
+  }
+  .stack {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    margin-top: 0.75rem;
+    font-weight: 650;
+    color: var(--violet);
+  }
+
+  .more-heading {
+    margin: 7rem 0 0;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .more {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    column-gap: 3rem;
+    border-top: 1px solid var(--line);
+  }
+  .more li {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: center;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .thumb {
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .more h4 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 750;
+  }
+  .more h4 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .more h4 a:hover,
+  .more h4 a:focus-visible {
+    color: var(--violet);
+    text-decoration: underline;
+  }
+  .more p {
+    margin: 0.3rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 47.99rem) {
+    .featured {
+      padding-left: 0;
+      gap: 4rem;
+    }
+    .featured::before,
+    .node {
+      display: none;
+    }
+    .feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .feature.flip .shot {
+      order: 0;
+    }
+    .more li {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shot {
+      transition: none;
+    }
+    .feature:hover .shot {
+      transform: none;
+    }
+  }
+</style>

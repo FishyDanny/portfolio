@@ -32,20 +32,9 @@ const { casualPhoto } = Astro.props;
 </section>
 
 <style>
-  /* The page surfaces from the tank: a water line rather than a cut or a fade. */
-  .about::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 0;
-    right: 0;
-    height: clamp(2.5rem, 6vw, 4.5rem);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V36C1260 70 1080 70 900 46C720 22 540 18 360 38C180 58 90 60 0 48Z' fill='%23170b40'/%3E%3C/svg%3E") top / 100% 100% no-repeat;
-    pointer-events: none;
-  }
   .about {
     background: var(--paper);
-    padding: calc(7rem + clamp(2.5rem, 6vw, 4.5rem)) clamp(1rem, 6.6vw, 6rem) 7rem;
+    padding: 4rem clamp(1rem, 6.6vw, 6rem) 7rem;
     display: grid;
     grid-template-columns: minmax(0, 22rem) minmax(0, 40rem);
     gap: clamp(2rem, 5vw, 5rem);

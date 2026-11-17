@@ -61,3 +61,22 @@ test('does not scroll sideways at 320 px wide', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test.describe('work section', () => {
+  test('features four projects, each with a screenshot and alt text', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#work .feature h3')).toHaveText(['Seeker', 'Minishift', 'Duopolis', 'Campsite Studios']);
+    const shots = page.locator('#work .feature img');
+    await expect(shots).toHaveCount(4);
+    for (const alt of await shots.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt') ?? ''))) expect(alt.length).toBeGreaterThan(10);
+    await expect(page.locator('#work .feature').filter({ hasText: 'Duopolis' })).toContainText('Built at Duo Tax');
+    await expect(page.locator('#work .feature').filter({ hasText: 'Seeker' })).toContainText('demo data');
+  });
+
+  test('lists eight more products with links and thumbnails', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#work .more li')).toHaveCount(8);
+    await expect(page.locator('#work .more li a[href^="https://"]')).toHaveCount(8);
+    await expect(page.locator('#work .more img')).toHaveCount(8);
+  });
+});
