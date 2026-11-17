@@ -1,0 +1,38 @@
+/*
+ * Design tokens. White ground, violet structure, orange only for live signal.
+ * The map stretch of the page deepens to the violet tank.
+ * palette.ts mirrors the shared values for the 3D scene; tokens.test.ts checks both.
+ */
+:root {
+  --paper: #ffffff;
+  --ink: #1b1035;
+  --ink-soft: #4d4470;
+  --violet: #5b2ee6;
+  --violet-deep: #3a1fb0;
+  --lilac: #ece6ff;
+  --line: #d9cff9;
+  --code: #e7e0ff;
+
+  --tank: #170b40;
+  --tank-line: #3b2a86;
+  --tank-ink: #f4f0ff;
+  --tank-soft: #c7bcf0;
+  --code-on-tank: #2c1c6b;
+  --violet-on-tank: #8f7be0;
+  --fish-on-tank: #6d58d6;
+  --fish-deep-on-tank: #4c38b8;
+  --ember-deep: #e0600a;
+
+  --ember: #ff7a1a;
+  --ember-text: #b34700;
+  --ember-on-tank: #ff9447;
+
+  --focus: #5b2ee6;
+  --focus-on-tank: #ffb27a;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-code: 'Martian Mono Variable', 'Martian Mono', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}

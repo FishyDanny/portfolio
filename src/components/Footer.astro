@@ -1,0 +1,79 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="footer" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">let's talk.</h2>
+  <p class="lede">The quickest way to reach me is email.</p>
+  <a class="email" href="mailto:dannyliworking@gmail.com">dannyliworking@gmail.com</a>
+  <ul class="links">
+    <li><a href="https://linkedin.com/in/dannyxyli" rel="me">LinkedIn</a></li>
+    <li><a href="https://github.com/FishyDanny" rel="me">GitHub</a></li>
+    <li><a href="https://campsitestudios.net">More of what I've built, at Campsite Studios</a></li>
+  </ul>
+  <p class="small">Danny Li, Sydney, {year}</p>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    background: var(--tank);
+    color: var(--tank-ink);
+    padding: calc(6rem + clamp(2.5rem, 6vw, 4.5rem)) clamp(1rem, 6.6vw, 6rem) 3rem;
+  }
+  /* The same water line, back down into the tank. */
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: clamp(2.5rem, 6vw, 4.5rem);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V36C1260 70 1080 70 900 46C720 22 540 18 360 38C180 58 90 60 0 48Z' fill='%23ffffff'/%3E%3C/svg%3E") top / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(2.6rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .lede {
+    margin: 1.1rem 0 0;
+    color: var(--tank-soft);
+    font-size: 1.15rem;
+  }
+  .email {
+    display: inline-block;
+    margin-top: 1.4rem;
+    font-size: clamp(1.3rem, 3.4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--ember-on-tank);
+    overflow-wrap: anywhere;
+  }
+  .email:focus-visible,
+  .links a:focus-visible {
+    outline-color: var(--focus-on-tank);
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 2.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+  .links a {
+    color: var(--tank-ink);
+    font-weight: 600;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+  .small {
+    margin: 4rem 0 0;
+    color: var(--tank-soft);
+    font-size: 0.9rem;
+  }
+</style>

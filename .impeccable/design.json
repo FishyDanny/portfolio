@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T05:07:47+00:00",
+  "title": "Design System: Danny Li",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink Violet",
+        "canonical": "oklch(21.2% 0.069 293.3)",
+        "tonalRamp": [
+          "#0e0325",
+          "#271d43",
+          "#443a63",
+          "#635a85",
+          "#847ba9",
+          "#a69dcd",
+          "#cac1f3",
+          "#efecfe"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(41.6% 0.073 292.3)",
+        "tonalRamp": [
+          "#0e0226",
+          "#271d45",
+          "#433a65",
+          "#625987",
+          "#837aab",
+          "#a69dcf",
+          "#cac1f5",
+          "#eeecfe"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "Signal Violet",
+        "canonical": "oklch(49.2% 0.251 283.4)",
+        "tonalRamp": [
+          "#0b002f",
+          "#230469",
+          "#3f0cad",
+          "#5b2fe6",
+          "#7765fc",
+          "#9a97fb",
+          "#c1c3fd",
+          "#ecedfe"
+        ]
+      },
+      "violet-deep": {
+        "role": "primary",
+        "displayName": "Deep Violet",
+        "canonical": "oklch(39.2% 0.209 279.3)",
+        "tonalRamp": [
+          "#080030",
+          "#1f056c",
+          "#3718ab",
+          "#5145d2",
+          "#6e6afa",
+          "#9399fe",
+          "#bec4fc",
+          "#ebedfe"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Wire Lilac",
+        "canonical": "oklch(87.6% 0.058 296.1)",
+        "tonalRamp": [
+          "#0e0420",
+          "#281e3e",
+          "#453b5e",
+          "#645b7f",
+          "#857ca2",
+          "#a89ec6",
+          "#ccc2ec",
+          "#f0ebfe"
+        ]
+      },
+      "code": {
+        "role": "neutral",
+        "displayName": "Code Mist",
+        "canonical": "oklch(92.2% 0.042 295.9)",
+        "tonalRamp": [
+          "#0d071b",
+          "#272137",
+          "#443d56",
+          "#635d77",
+          "#847e99",
+          "#a7a0bd",
+          "#cbc4e2",
+          "#f0ebff"
+        ]
+      },
+      "tank": {
+        "role": "neutral",
+        "displayName": "Tank",
+        "canonical": "oklch(20.9% 0.094 285.4)",
+        "tonalRamp": [
+          "#0b012c",
+          "#231a50",
+          "#3e3971",
+          "#5c5994",
+          "#7d7ab8",
+          "#9f9dde",
+          "#c3c2ff",
+          "#ecedff"
+        ]
+      },
+      "tank-line": {
+        "role": "neutral",
+        "displayName": "Tank Line",
+        "canonical": "oklch(36.5% 0.146 285.0)",
+        "tonalRamp": [
+          "#0b002d",
+          "#250667",
+          "#3e2e8a",
+          "#5b50af",
+          "#7b73d5",
+          "#9d96fc",
+          "#c3c2fe",
+          "#ecedff"
+        ]
+      },
+      "tank-ink": {
+        "role": "neutral",
+        "displayName": "Tank Ink",
+        "canonical": "oklch(96.3% 0.020 298.2)",
+        "tonalRamp": [
+          "#0c0913",
+          "#26232e",
+          "#43404c",
+          "#625f6c",
+          "#84808d",
+          "#a6a3b0",
+          "#cac7d5",
+          "#f0ecfb"
+        ]
+      },
+      "tank-soft": {
+        "role": "neutral",
+        "displayName": "Tank Soft",
+        "canonical": "oklch(82.2% 0.073 294.4)",
+        "tonalRamp": [
+          "#0f0226",
+          "#281c44",
+          "#453a65",
+          "#645987",
+          "#857aaa",
+          "#a79dcf",
+          "#ccc0f5",
+          "#efebff"
+        ]
+      },
+      "code-on-tank": {
+        "role": "neutral",
+        "displayName": "Code on Tank",
+        "canonical": "oklch(30.3% 0.129 284.9)",
+        "tonalRamp": [
+          "#0b002d",
+          "#240f5f",
+          "#3e3282",
+          "#5b53a7",
+          "#7b75cc",
+          "#9d98f3",
+          "#c3c2fd",
+          "#ecedfe"
+        ]
+      },
+      "violet-on-tank": {
+        "role": "neutral",
+        "displayName": "Violet on Tank",
+        "canonical": "oklch(64.5% 0.148 290.8)",
+        "tonalRamp": [
+          "#0e002b",
+          "#2b0165",
+          "#462b89",
+          "#634dad",
+          "#846fd3",
+          "#a693fa",
+          "#c8c0fc",
+          "#eeecfe"
+        ]
+      },
+      "fish-on-tank": {
+        "role": "neutral",
+        "displayName": "Fish on Tank",
+        "canonical": "oklch(54.9% 0.185 286.2)",
+        "tonalRamp": [
+          "#0c002c",
+          "#260168",
+          "#421f9d",
+          "#5e46c3",
+          "#7d6aea",
+          "#9e95fe",
+          "#c4c2fd",
+          "#ededfe"
+        ]
+      },
+      "fish-deep-on-tank": {
+        "role": "neutral",
+        "displayName": "Deep Fish on Tank",
+        "canonical": "oklch(44.7% 0.191 282.6)",
+        "tonalRamp": [
+          "#0a002e",
+          "#23016c",
+          "#3c1fa1",
+          "#5747c8",
+          "#766cef",
+          "#9897fe",
+          "#c1c3fc",
+          "#ecedfe"
+        ]
+      },
+      "ember": {
+        "role": "secondary",
+        "displayName": "Signal Orange",
+        "canonical": "oklch(72.4% 0.187 48.9)",
+        "tonalRamp": [
+          "#180500",
+          "#3f1800",
+          "#6b2e01",
+          "#9a4504",
+          "#cb5e09",
+          "#fe7919",
+          "#fdb792",
+          "#feeadf"
+        ]
+      },
+      "ember-on-tank": {
+        "role": "secondary",
+        "displayName": "Signal Orange on Tank",
+        "canonical": "oklch(76.7% 0.157 53.5)",
+        "tonalRamp": [
+          "#170600",
+          "#3d1a01",
+          "#673102",
+          "#954a06",
+          "#c5640d",
+          "#ef8636",
+          "#ffb788",
+          "#ffeadd"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Violet",
+        "canonical": "oklch(49.2% 0.251 283.4)",
+        "tonalRamp": [
+          "#0b002f",
+          "#230469",
+          "#3f0cad",
+          "#5b2fe6",
+          "#7765fc",
+          "#9a97fb",
+          "#c1c3fd",
+          "#ecedfe"
+        ]
+      },
+      "focus-on-tank": {
+        "role": "secondary",
+        "displayName": "Ember Focus",
+        "canonical": "oklch(82.5% 0.115 56.4)",
+        "tonalRamp": [
+          "#170700",
+          "#3b1c01",
+          "#653304",
+          "#914d0b",
+          "#b66e36",
+          "#dc915a",
+          "#fdb886",
+          "#feeadc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one thesis line in the hero."
+      },
+      "greeting": {
+        "displayName": "Greeting",
+        "purpose": "The hello line above the display line."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings on paper and tank."
+      },
+      "closing": {
+        "displayName": "Closing",
+        "purpose": "The contact heading, the page's last big line."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Scroll-story captions over the map, max 30rem wide."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Cluster names in the skills list."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, max 62ch."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Cluster blurbs, proof lines, the availability note."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Node labels in the scene."
+      },
+      "cluster-label": {
+        "displayName": "Cluster Label",
+        "purpose": "Cluster names placed over the scene."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Drawn into the scene's drifting code texture only; never interface text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "signal-glow",
+        "value": "0 0.35rem 1.1rem rgb(255 122 26 / 0.3)",
+        "purpose": "Only under the orange primary action on paper; deepens to 0 0.6rem 1.5rem rgb(255 122 26 / 0.36) on hover."
+      },
+      {
+        "name": "floating-control",
+        "value": "0 0 0 2px var(--line), 0 0.4rem 1rem rgb(27 16 53 / 0.12)",
+        "purpose": "The pause control on paper; on the tank it keeps only a 2px tank-line ring."
+      },
+      {
+        "name": "proof-card",
+        "value": "0 0 0 1px var(--tank-line), 0 1rem 2.5rem rgb(0 0 0 / 0.35)",
+        "purpose": "The play-mode proof card floating over the moving scene."
+      },
+      {
+        "name": "node-ring",
+        "value": "0 0 0 4px var(--paper), 0 0 0 6px var(--violet)",
+        "purpose": "Photos ringed like nodes: a paper gap then a 2px violet ring (3px and 5px on the hero headshot)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for state transitions, 0.2s to 0.9s."
+      },
+      {
+        "name": "signal-wire",
+        "value": "0.7s per wire, cubic in-out",
+        "purpose": "A signal crossing one hero wire."
+      },
+      {
+        "name": "signal-rest",
+        "value": "1.6s",
+        "purpose": "Pause after the last wire before the pipeline fires again."
+      },
+      {
+        "name": "node-glow",
+        "value": "3.2s decay",
+        "purpose": "How long a node glows after a signal reaches it."
+      },
+      {
+        "name": "camera-follow",
+        "value": "exponential smoothing, rate 4.5",
+        "purpose": "Camera catching up with the scroll story; jumps instead under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "47.99rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one orange action on paper, with the signal glow.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">See my skills</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.6rem; border-radius: 0.85rem; background: var(--ember, #ff7a1a); color: var(--ink, #1b1035); font-family: var(--font-display, 'Bricolage Grotesque Variable', system-ui, sans-serif); font-weight: 700; font-size: 1.05rem; text-decoration: none; box-shadow: 0 0.35rem 1.1rem rgb(255 122 26 / 0.3); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0.6rem 1.5rem rgb(255 122 26 / 0.36); } .ds-btn-primary:focus-visible { outline: 3px solid var(--focus, #5b2ee6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Action on Tank",
+      "kind": "button",
+      "refersTo": "button-primary-on-tank",
+      "description": "The one orange action in a tank state, such as entering or leaving play mode.",
+      "html": "<div class=\"ds-tank\"><button class=\"ds-btn-primary-tank\" type=\"button\">Play mode</button></div>",
+      "css": ".ds-tank { background: var(--tank, #170b40); color: var(--tank-ink, #f4f0ff); padding: 1.5rem; font-family: var(--font-display, 'Bricolage Grotesque Variable', system-ui, sans-serif); } .ds-btn-primary-tank { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; border-radius: 0.85rem; background: var(--ember-on-tank, #ff9447); color: var(--ink, #1b1035); font-weight: 700; } .ds-btn-primary-tank:focus-visible { outline: 3px solid var(--focus-on-tank, #ffb27a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Control on Tank",
+      "kind": "button",
+      "refersTo": "button-control-on-tank",
+      "description": "Secondary play-mode controls, such as stepping between skills.",
+      "html": "<div class=\"ds-tank\"><button class=\"ds-btn-control\" type=\"button\">Next skill</button></div>",
+      "css": ".ds-tank { background: var(--tank, #170b40); color: var(--tank-ink, #f4f0ff); padding: 1.5rem; font-family: var(--font-display, 'Bricolage Grotesque Variable', system-ui, sans-serif); } .ds-btn-control { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 0.75rem; background: var(--tank-line, #3b2a86); color: var(--tank-ink, #f4f0ff); font-weight: 700; } .ds-btn-control:focus-visible { outline: 3px solid var(--focus-on-tank, #ffb27a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Link",
+      "kind": "button",
+      "refersTo": "link-quiet",
+      "description": "The violet secondary invitation beside the primary action.",
+      "html": "<a class=\"ds-link-quiet\" href=\"#\">or play with them</a>",
+      "css": ".ds-link-quiet { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--violet, #5b2ee6); font-family: var(--font-display, 'Bricolage Grotesque Variable', system-ui, sans-serif); font-weight: 600; text-decoration: none; } .ds-link-quiet:hover { color: var(--violet-deep, #3a1fb0); } .ds-link-quiet:focus-visible { outline: 3px solid var(--focus, #5b2ee6); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Bar-less nav over the hero: ringed fish mark and lowercase section links.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"></circle><path d=\"M6.5 12c2.2-3 6.2-3 8.6 0-2.4 3-6.4 3-8.6 0zm8.6 0 2.9-2.2v4.4z\" fill=\"#ff7a1a\"></path></svg><span>danny li</span></a><nav><a href=\"#\">skills</a><a href=\"#\">about</a><a href=\"#\">contact</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.6rem 1.5rem; background: var(--paper, #ffffff); font-family: var(--font-display, 'Bricolage Grotesque Variable', system-ui, sans-serif); } .ds-nav-mark { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.1rem; color: var(--ink, #1b1035); text-decoration: none; min-height: 2.75rem; } .ds-nav-mark svg { color: var(--violet, #5b2ee6); } .ds-nav nav { display: flex; gap: 2rem; } .ds-nav nav a { color: var(--ink-soft, #4d4470); font-weight: 600; text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center; } .ds-nav nav a:hover { color: var(--violet, #5b2ee6); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 2px; } .ds-nav a:focus-visible { outline: 3px solid var(--focus, #5b2ee6); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Skill Row",
+      "kind": "custom",
+      "refersTo": "skill-row",
+      "description": "Disclosure row on the tank: a hollow ring bullet that fills orange when open, and a proof line beneath.",
+      "html": "<div class=\"ds-tank\"><ul class=\"ds-skill-list\"><li><button class=\"ds-skill\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-skill-node\"></span>Skill name</button><p class=\"ds-skill-proof\">One line of proof from real work. <span>Source project</span></p></li><li><button class=\"ds-skill\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-skill-node\"></span>Another skill</button></li></ul></div>",
+      "css": ".ds-tank { background: var(--tank, #170b40); color: var(--tank-ink, #f4f0ff); padding: 1.5rem; font-family: var(--font-display, 'Bricolage Grotesque Variable', system-ui, sans-serif); } .ds-skill-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tank-line, #3b2a86); } .ds-skill-list li { border-bottom: 1px solid var(--tank-line, #3b2a86); } .ds-skill { all: unset; box-sizing: border-box; width: 100%; min-height: 2.75rem; display: flex; align-items: center; gap: 0.75rem; cursor: pointer; color: var(--tank-ink, #f4f0ff); font-weight: 600; font-size: 1.02rem; padding: 0.35rem 0; } .ds-skill-node { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 2px solid var(--tank-soft, #c7bcf0); flex: none; transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-skill:hover .ds-skill-node, .ds-skill[aria-expanded='true'] .ds-skill-node { background: var(--ember-on-tank, #ff9447); border-color: var(--ember-on-tank, #ff9447); } .ds-skill:focus-visible { outline: 3px solid var(--focus-on-tank, #ffb27a); outline-offset: 2px; } .ds-skill-proof { margin: 0 0 0.9rem 1.45rem; font-size: 0.95rem; line-height: 1.5; } .ds-skill-proof span { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: var(--tank-soft, #c7bcf0); }"
+    },
+    {
+      "name": "Proof Card",
+      "kind": "card",
+      "refersTo": "proof-card",
+      "description": "The only card: the play-mode overlay showing the last skill touched.",
+      "html": "<div class=\"ds-tank\"><div class=\"ds-proof-card\"><p class=\"ds-proof-label\">Skill name</p><p class=\"ds-proof-line\">One line of proof from real work.</p><p class=\"ds-proof-source\">Source project</p></div></div>",
+      "css": ".ds-tank { background: var(--tank, #170b40); color: var(--tank-ink, #f4f0ff); padding: 1.5rem; font-family: var(--font-display, 'Bricolage Grotesque Variable', system-ui, sans-serif); } .ds-proof-card { max-width: 26rem; padding: 1rem 1.15rem; border-radius: 1rem; background: rgb(23 11 64 / 0.92); box-shadow: 0 0 0 1px var(--tank-line, #3b2a86), 0 1rem 2.5rem rgb(0 0 0 / 0.35); } .ds-proof-label { margin: 0; font-weight: 800; font-size: 1.15rem; color: var(--ember-on-tank, #ff9447); } .ds-proof-line { margin: 0.4rem 0 0; line-height: 1.5; } .ds-proof-source { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--tank-soft, #c7bcf0); }"
+    },
+    {
+      "name": "Node Label",
+      "kind": "chip",
+      "refersTo": "node-label",
+      "description": "DOM label placed over a scene node, on a paper pill or a tank pill.",
+      "html": "<div class=\"ds-labels\"><span class=\"ds-node-label\">Workflow</span><span class=\"ds-node-label ds-on-tank\">Database</span></div>",
+      "css": ".ds-labels { display: flex; gap: 1rem; padding: 1rem; background: linear-gradient(90deg, var(--paper, #ffffff) 50%, var(--tank, #170b40) 50%); font-family: var(--font-display, 'Bricolage Grotesque Variable', system-ui, sans-serif); } .ds-node-label { font-size: 0.8rem; font-weight: 650; line-height: 1; padding: 0.2rem 0.4rem; border-radius: 0.35rem; color: var(--ink, #1b1035); background: rgb(255 255 255 / 0.95); transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-node-label.ds-on-tank { margin-left: auto; color: var(--tank-ink, #f4f0ff); background: rgb(23 11 64 / 0.92); }"
+    },
+    {
+      "name": "Motion Toggle",
+      "kind": "button",
+      "refersTo": "motion-toggle",
+      "description": "The always-present pause control, paper in the hero and tank elsewhere.",
+      "html": "<div class=\"ds-motion-row\"><button class=\"ds-motion\" type=\"button\" aria-pressed=\"false\" aria-label=\"Pause motion\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"></rect><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"></rect></svg></button><span class=\"ds-tank-chip\"><button class=\"ds-motion ds-motion-tank\" type=\"button\" aria-pressed=\"false\" aria-label=\"Pause motion\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"></rect><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\" fill=\"currentColor\"></rect></svg></button></span></div>",
+      "css": ".ds-motion-row { display: flex; gap: 1.5rem; align-items: center; padding: 1rem; } .ds-tank-chip { padding: 1rem; background: var(--tank, #170b40); border-radius: 1rem; } .ds-motion { all: unset; box-sizing: border-box; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--ink, #1b1035); background: var(--paper, #ffffff); box-shadow: 0 0 0 2px var(--line, #d9cff9), 0 0.4rem 1rem rgb(27 16 53 / 0.12); transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-motion-tank { color: var(--tank-ink, #f4f0ff); background: var(--tank, #170b40); box-shadow: 0 0 0 2px var(--tank-line, #3b2a86); } .ds-motion:focus-visible { outline: 3px solid var(--focus, #5b2ee6); outline-offset: 3px; } .ds-motion-tank:focus-visible { outline-color: var(--focus-on-tank, #ffb27a); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Signal Tank",
+    "overview": "The page is a working signal network. Purple structure (wires, ringed nodes, drifting code, a school of flat violet fish) sits on a pure white ground, and one orange signal fires through it in sequence, carried by an orange fish. As the visitor scrolls, the white page sinks into a deep violet tank and the small pipeline turns out to be one corner of a much larger map. The world demonstrates connecting systems rather than describing it.\n\nDensity is low and the type is loud: a heavy, tightly tracked grotesque in lowercase for the hero line and section headings, plain sentence case for everything a visitor reads to learn something. Depth comes from the 3D scene, from veils and scrims that keep text readable over it, and from the change of ground, not from stacked cards. Motion is the content. The drifting code and the ambient fish are the standing ambient layer; every other moving thing carries or depicts a signal, and all of it can be paused.\n\nThe owner pinned the core of this world, and those decisions are binding: the palette (white and purple primary, orange as the live-signal accent), the motifs (drifting code, fish, a node network firing in sequence, Apple-style scroll-driven reveals), the Signal Graph hero, and play mode as a second state of the same scene. The world refuses the dark neon terminal: the tank is deep violet with light violet type, not black with green or cyan.",
+    "keyCharacteristics": [
+      "Two grounds, paper and tank, with a paired colour for every role on each.",
+      "Violet is structure; orange is only what is live right now.",
+      "One heavy grotesque for all UI text; monospace only in the drifting code layer.",
+      "Ringed nodes, even wires and flat low-poly fish as the shape vocabulary.",
+      "One 3D scene behind the whole page, seen three ways: hero, scroll story and play."
+    ],
+    "rules": [
+      {
+        "name": "The Live Signal Rule",
+        "body": "Orange is spent only on what is live: a signal crossing a wire, the fish carrying it, a node that just fired or is touched or focused, the lit cluster, the visitor's fish in play mode, and one primary action per state. The one standing use is the small fish inside the brand mark, which is the signal fish itself. A heading, a divider, a background or a second action in the same state is never orange. This palette decision is pinned by the owner.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Grounds Rule",
+        "body": "Every role has a paper colour and a tank colour, and the scene blends between them as the page sinks. Never put a paper colour on the tank or a tank colour on paper. Text on either ground meets 4.5:1, and focus rings meet 3:1 (the token tests enforce this).",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink on Orange Rule",
+        "body": "Text on an orange surface is always Ink Violet (ink), never white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lowercase Voice Rule",
+        "body": "The hero lines, the section headings and the nav are lowercase. Captions, body, buttons and labels are sentence case. A name keeps its capitals (\"Danny Li\").",
+        "section": "typography"
+      },
+      {
+        "name": "The One Mono Rule",
+        "body": "Martian Mono appears only in the drifting code layer. No button, label or heading is set in it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Water Line Rule",
+        "body": "Where paper and tank meet as page sections (into About and back down into contact), the edge is a gentle wave the height of clamp(2.5rem, 6vw, 4.5rem), never a straight cut or a fade.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Veil Rule",
+        "body": "Text over the scene is protected by a veil or scrim in the ground's own colour (white on paper, tank on the tank). Headings, captions and body copy never sit in a box over the scene; only the small node-label pills and the play-mode proof card are boxed.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ringed Node Rule",
+        "body": "Anything that stands for a point in the network (a node, a skill bullet, a headshot) is ringed, not boxed.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep orange for live signal and one primary action per state, with ink text on it (The Live Signal Rule, The Ink on Orange Rule).",
+      "**Do** use the paired tank colour for every role once the page has sunk into the tank.",
+      "**Do** read scene colours from the shared palette that mirrors the CSS tokens, so the scene and the page never disagree.",
+      "**Do** protect text over the scene with a veil or scrim in the ground colour.",
+      "**Do** ring anything that stands for a point in the network, and draw wires at an even weight (2px structure, 3px live signal).",
+      "**Do** keep a pause control on screen whenever the scene moves, and give every motion a reduced-motion state.",
+      "**Do** keep every interactive target at least 2.75rem tall."
+    ],
+    "donts": [
+      "**Don't** use orange for headings, dividers, backgrounds or a second action in the same state.",
+      "**Don't** set any interface text in Martian Mono; it belongs to the drifting code layer only.",
+      "**Don't** put a paper colour on the tank (Signal Violet text on Tank fails contrast) or a tank colour on paper.",
+      "**Don't** separate the paper About section from the tank with a straight cut or a fade; use the water line. (The hero's sink into the tank is a scroll-driven blend, and stays one.)",
+      "**Don't** add motion beyond the drifting code and ambient fish that does not carry or depict a signal.",
+      "**Don't** turn the tank into a dark neon terminal (black ground, green or cyan type).",
+      "**Don't** use AI-generated portraits; photos are real."
+    ]
+  }
+}

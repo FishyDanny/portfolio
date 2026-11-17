@@ -1,0 +1,58 @@
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/martian-mono/index.css';
+@import './tokens.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-violet: var(--violet);
+  --color-violet-deep: var(--violet-deep);
+  --color-lilac: var(--lilac);
+  --color-line: var(--line);
+  --color-tank: var(--tank);
+  --color-tank-line: var(--tank-line);
+  --color-tank-ink: var(--tank-ink);
+  --color-tank-soft: var(--tank-soft);
+  --color-ember: var(--ember);
+  --color-ember-text: var(--ember-text);
+  --color-ember-on-tank: var(--ember-on-tank);
+  --font-display: var(--font-display);
+  --font-code: var(--font-code);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-block: 6rem;
+    /* Locking scroll in play mode must not make the page jump sideways. */
+    scrollbar-gutter: stable;
+  }
+
+  ::selection {
+    background: var(--ember);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 2px;
+  }
+}

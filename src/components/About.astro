@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import headshot from '../assets/danny-headshot.png';
+
+interface Props {
+  /** A casual photo, once Danny supplies one. Nothing renders in its place until then. */
+  casualPhoto?: { src: ImageMetadata; alt: string };
+}
+
+const { casualPhoto } = Astro.props;
+---
+
+<section id="about" class="about" aria-labelledby="about-heading">
+  <div class="photos">
+    <Image src={headshot} alt="Danny Li" width={480} height={480} fit="cover" position="top" data-photo="about" class="photo" />
+    {casualPhoto && <Image src={casualPhoto.src} alt={casualPhoto.alt} width={480} height={600} class="photo casual" />}
+  </div>
+  <div class="text">
+    <h2 id="about-heading">about me</h2>
+    <p>
+      I graduated from UNSW in December 2025 with degrees in Computer Science and Actuarial Studies, so I'm as comfortable
+      with a regression as with a REST endpoint.
+    </p>
+    <p>
+      From June to August 2026 I was a software engineer at Duo Tax. I built duopolis.com.au, a platform where property
+      clients view their reports and track expenses, and moved the company off bought software onto systems I built and
+      maintained.
+    </p>
+    <p>I'm in Sydney and available to start now.</p>
+  </div>
+</section>
+
+<style>
+  /* The page surfaces from the tank: a water line rather than a cut or a fade. */
+  .about::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: clamp(2.5rem, 6vw, 4.5rem);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V36C1260 70 1080 70 900 46C720 22 540 18 360 38C180 58 90 60 0 48Z' fill='%23170b40'/%3E%3C/svg%3E") top / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .about {
+    background: var(--paper);
+    padding: calc(7rem + clamp(2.5rem, 6vw, 4.5rem)) clamp(1rem, 6.6vw, 6rem) 7rem;
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 40rem);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    position: relative;
+  }
+  .photos {
+    display: grid;
+    gap: 1rem;
+  }
+  .photo {
+    width: 100%;
+    height: auto;
+    border-radius: 1.75rem;
+    box-shadow:
+      0 0 0 4px var(--paper),
+      0 0 0 6px var(--violet);
+  }
+  h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  p {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+  @media (max-width: 47.99rem) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .photos {
+      max-width: 16rem;
+    }
+  }
+</style>

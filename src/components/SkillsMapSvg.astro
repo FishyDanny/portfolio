@@ -1,0 +1,102 @@
+---
+import { heroEdges, heroNodes } from '../data/hero';
+import { clusters, skillEdges, skills } from '../data/skills';
+import { clusterCentres, layoutHero, layoutMap } from '../scene/layout';
+
+const map = layoutMap(clusters, skills);
+const hero = layoutHero(heroNodes, map);
+const centres = clusterCentres(clusters, skills, map);
+
+const all = new Map([...map, ...hero]);
+const xs = [...all.values()].map((p) => p.x);
+const ys = [...all.values()].map((p) => p.y);
+const pad = 2.6;
+const minX = Math.min(...xs) - pad;
+const maxX = Math.max(...xs) + pad;
+const minY = Math.min(...ys) - pad;
+const maxY = Math.max(...ys) + pad;
+const scale = 40;
+const sx = (x: number): number => Math.round((x - minX) * scale);
+const sy = (y: number): number => Math.round((maxY - y) * scale);
+const width = Math.round((maxX - minX) * scale);
+const height = Math.round((maxY - minY) * scale);
+
+const labelOf = new Map<string, string>([
+  ...skills.map((s) => [s.id, s.label] as [string, string]),
+  ...heroNodes.filter((n) => !n.skillId).map((n) => [n.id, n.label] as [string, string]),
+]);
+const edges = [...skillEdges, ...heroEdges.filter((e) => !skillEdges.some((s) => s.from === e.from && s.to === e.to))];
+---
+
+<figure class="map-svg">
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby="map-svg-title">
+    <title id="map-svg-title">A map of Danny's skills in seven clusters, with the integrations pipeline at the bottom</title>
+    <g class="edges">
+      {
+        edges.map((e) => {
+          const a = all.get(e.from)!;
+          const b = all.get(e.to)!;
+          return <line x1={sx(a.x)} y1={sy(a.y)} x2={sx(b.x)} y2={sy(b.y)} />;
+        })
+      }
+    </g>
+    <g class="nodes">
+      {
+        [...all.entries()].map(([id, p]) => (
+          <g transform={`translate(${sx(p.x)} ${sy(p.y)})`}>
+            <circle r="7" />
+            <text y="-14" text-anchor="middle">
+              {labelOf.get(id)}
+            </text>
+          </g>
+        ))
+      }
+    </g>
+    <g class="clusters">
+      {
+        clusters.map((c) => {
+          const p = centres.get(c.id)!;
+          return (
+            <text x={sx(p.x)} y={sy(p.y) + 4} text-anchor="middle">
+              {c.label}
+            </text>
+          );
+        })
+      }
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .map-svg {
+    display: none;
+    margin: 3rem 0 0;
+  }
+  :global(html[data-scene='off']) .map-svg {
+    display: block;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    max-height: 80svh;
+  }
+  .edges line {
+    stroke: var(--tank-line);
+    stroke-width: 2;
+  }
+  .nodes circle {
+    fill: var(--tank);
+    stroke: var(--tank-soft);
+    stroke-width: 2.5;
+  }
+  .nodes text {
+    fill: var(--tank-ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .clusters text {
+    fill: var(--tank-soft);
+    font-size: 19px;
+    font-weight: 750;
+  }
+</style>

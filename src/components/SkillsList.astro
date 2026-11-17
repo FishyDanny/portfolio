@@ -1,0 +1,189 @@
+---
+import { clusters, skills } from '../data/skills';
+import SkillsMapSvg from './SkillsMapSvg.astro';
+---
+
+<section data-stage="map" id="skills" class="skills tank-section" aria-labelledby="skills-heading">
+  <div class="intro">
+    <h2 id="skills-heading">every skill, with its proof</h2>
+    <p>Open any skill to see where I used it. Each line is drawn from real work, and names the project it came from.</p>
+  </div>
+
+  <SkillsMapSvg />
+
+  <div class="groups">
+    {
+      clusters.map((cluster) => (
+        <div class="group">
+          <h3>{cluster.label}</h3>
+          <p class="blurb">{cluster.blurb}</p>
+          <ul>
+            {skills
+              .filter((skill) => skill.cluster === cluster.id)
+              .map((skill) => (
+                <li data-skill-id={skill.id}>
+                  <button type="button" aria-expanded="true" aria-controls={`proof-${skill.id}`}>
+                    <span class="node" aria-hidden="true" />
+                    {skill.label}
+                  </button>
+                  <p id={`proof-${skill.id}`} class="proof">
+                    {skill.proof} <span class="source">{skill.source}</span>
+                  </p>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <div id="play" class="play-slot">
+    <p>Want to explore it another way? Play mode lets you steer a fish through the map and touch each skill to see its proof.</p>
+    <button type="button" class="play-enter" data-play-enter>Play mode</button>
+  </div>
+</section>
+
+<script>
+  // Without JavaScript every proof stays open; with it, they start closed and open on demand.
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-skill-id] > button')) {
+    const initial = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (initial) initial.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      const proof = document.getElementById(button.getAttribute('aria-controls') ?? '');
+      if (!proof) return;
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!open));
+      proof.hidden = open;
+    });
+  }
+</script>
+
+<style>
+  .skills {
+    padding: 6rem clamp(1rem, 6.6vw, 6rem) 7rem;
+  }
+  .intro {
+    max-width: 40rem;
+  }
+  .intro h2 {
+    margin: 0;
+    font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--tank-ink);
+  }
+  .intro p {
+    margin: 1.1rem 0 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--tank-soft);
+    max-width: 52ch;
+  }
+  .groups {
+    margin-top: 3.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+    gap: 2.75rem 2.5rem;
+  }
+  .group h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--tank-ink);
+  }
+  .blurb {
+    margin: 0.45rem 0 1rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--tank-soft);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--tank-line);
+  }
+  li {
+    border-bottom: 1px solid var(--tank-line);
+  }
+  button {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    color: var(--tank-ink);
+    font-weight: 600;
+    font-size: 1.02rem;
+    padding: 0.35rem 0;
+  }
+  button:focus-visible {
+    outline: 3px solid var(--focus-on-tank);
+    outline-offset: 2px;
+  }
+  .node {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    border: 2px solid var(--tank-soft);
+    flex: none;
+    transition:
+      background-color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+  button:hover .node,
+  button[aria-expanded='true'] .node {
+    background: var(--ember-on-tank);
+    border-color: var(--ember-on-tank);
+  }
+  .proof {
+    margin: 0 0 0.9rem 1.45rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--tank-ink);
+  }
+  .source {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--tank-soft);
+  }
+  .play-slot {
+    margin-top: 4rem;
+    color: var(--tank-soft);
+    font-size: 1.05rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .play-slot p {
+    margin: 0;
+    max-width: 46ch;
+  }
+  .play-enter {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: 0.85rem;
+    background: var(--ember-on-tank);
+    color: var(--ink);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+  }
+  .play-enter:focus-visible {
+    outline: 3px solid var(--focus-on-tank);
+    outline-offset: 3px;
+  }
+  :global(html:not([data-scene='on'])) .play-slot {
+    display: none;
+  }
+</style>

@@ -1,0 +1,388 @@
+---
+import '../styles/global.css';
+import About from '../components/About.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import SkillsList from '../components/SkillsList.astro';
+import Story from '../components/Story.astro';
+import SceneShell from '../scene/SceneShell';
+
+const description =
+  'Danny Li, software engineer in Sydney. Platform integrations, workflow automation and the apps on top, with proof for every skill.';
+---
+
+<html lang="en-AU" data-scene="loading">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Danny Li, software engineer</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <noscript><style>.map-svg { display: block !important; }</style></noscript>
+    <script is:inline>
+      // If the scene's script never even starts (blocked or failed to download),
+      // show the still map instead of waiting forever.
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var root = document.documentElement;
+          if (root.dataset.scene === 'loading' && !root.dataset.sceneShell) root.dataset.scene = 'off';
+        }, 4000);
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#skills">Skip to skills</a>
+    <div id="scene-canvas" aria-hidden="true"></div>
+    <div id="scene-ui"></div>
+
+    <header class="site-nav">
+      <a class="mark" href="#top" aria-label="Danny Li, back to top">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"></circle>
+          <path d="M6.5 12c2.2-3 6.2-3 8.6 0-2.4 3-6.4 3-8.6 0zm8.6 0 2.9-2.2v4.4z" fill="var(--ember)"></path>
+        </svg>
+        <span>danny li</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#skills">skills</a></li>
+          <li><a href="#about">about</a></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <Hero />
+      <Story />
+      <SkillsList />
+      <About />
+    </main>
+    <Footer />
+    <SceneShell client:only="react" />
+  </body>
+</html>
+
+<style is:global>
+  #scene-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-out);
+  }
+  html[data-scene='on'] #scene-canvas {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #scene-canvas,
+    #scene-canvas::after {
+      transition: none;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    html[data-scene='on'][data-stage='hero'] #scene-canvas {
+      opacity: 0.8;
+    }
+  }
+  /* Behind the skills list the map stays visible but recedes under a mostly opaque tank. */
+  html[data-scene='on'] #skills {
+    background: rgb(23 11 64 / 0.94);
+  }
+  html[data-scene-dim] #scene-canvas .scene-labels {
+    opacity: 0;
+  }
+  #scene-canvas .scene-labels {
+    transition: opacity 0.4s var(--ease-out);
+  }
+  /* A soft tank-coloured scrim keeps the story captions readable over the map. */
+  #scene-canvas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out);
+    background: linear-gradient(90deg, rgb(23 11 64 / 0.86) 0%, rgb(23 11 64 / 0.7) 30%, rgb(23 11 64 / 0) 46%);
+  }
+  html[data-scene='on']:is([data-stage='pullback'], [data-stage='clusters'], [data-stage='map']) #scene-canvas::after {
+    opacity: 1;
+  }
+  @media (max-width: 47.99rem) {
+    #scene-canvas::after {
+      background: rgb(23 11 64 / 0.58);
+    }
+  }
+  .motion-toggle {
+    all: unset;
+    box-sizing: border-box;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow:
+      0 0 0 2px var(--line),
+      0 0.4rem 1rem rgb(27 16 53 / 0.12);
+    transition:
+      background-color 0.4s var(--ease-out),
+      color 0.4s var(--ease-out);
+  }
+  .motion-toggle:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  html:not([data-stage='hero']) .motion-toggle,
+  html[data-mode='play'] .motion-toggle {
+    color: var(--tank-ink);
+    background: var(--tank);
+    box-shadow: 0 0 0 2px var(--tank-line);
+  }
+  /* The pause control keeps its corner in play mode; the play controls leave a lane for it. */
+  .motion-toggle {
+    z-index: 2;
+  }
+  /* Play mode: the scene takes the screen; the page is inert and still underneath. The
+     page itself turns tank too, so the reserved scrollbar gutter never shows a white strip. */
+  html[data-mode='play'] {
+    background: var(--tank);
+  }
+  html[data-mode='play'] #scene-canvas {
+    z-index: 25;
+    opacity: 1 !important;
+    pointer-events: auto;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  html[data-mode='play'] #scene-canvas::after {
+    opacity: 0 !important;
+  }
+  .play-ui {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: max(1rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 2.5rem) max(1rem, env(safe-area-inset-bottom));
+    color: var(--tank-ink);
+  }
+  .play-ui button {
+    all: unset;
+    pointer-events: auto;
+    box-sizing: border-box;
+    cursor: pointer;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    background: var(--tank-line);
+    color: var(--tank-ink);
+  }
+  .play-ui button:focus-visible {
+    outline: 3px solid var(--focus-on-tank);
+    outline-offset: 3px;
+  }
+  .play-ui .play-exit {
+    background: var(--ember-on-tank);
+    color: var(--ink);
+  }
+  .play-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+  }
+  .play-title {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.3rem;
+  }
+  .play-hint {
+    margin: 0;
+    flex: 1 1 18rem;
+    color: var(--tank-soft);
+    font-size: 0.95rem;
+  }
+  .play-bottom {
+    padding-right: 3.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .proof-card {
+    max-width: 26rem;
+    min-height: 1px;
+  }
+  .proof-card:not(:empty) {
+    padding: 1rem 1.15rem;
+    border-radius: 1rem;
+    background: rgb(23 11 64 / 0.92);
+    box-shadow:
+      0 0 0 1px var(--tank-line),
+      0 1rem 2.5rem rgb(0 0 0 / 0.35);
+  }
+  .proof-label {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--ember-on-tank);
+  }
+  .proof-line {
+    margin: 0.4rem 0 0;
+    line-height: 1.5;
+  }
+  .proof-source {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    color: var(--tank-soft);
+  }
+  .play-steps {
+    display: flex;
+    gap: 0.75rem;
+    pointer-events: auto;
+  }
+  #scene-canvas .cluster-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    will-change: transform;
+    white-space: nowrap;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--tank-soft);
+  }
+  #scene-canvas .scene-labels {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  #scene-canvas .node-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    will-change: transform;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    font-weight: 650;
+    line-height: 1;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.35rem;
+    color: var(--ink);
+    background: rgb(255 255 255 / 0.95);
+    transition:
+      color 0.4s var(--ease-out),
+      background-color 0.4s var(--ease-out);
+  }
+  #scene-canvas[data-ground='tank'] .node-label {
+    color: var(--tank-ink);
+    background: rgb(23 11 64 / 0.92);
+  }
+  #scene-ui {
+    position: relative;
+    z-index: 30;
+  }
+  main,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+  .tank-section {
+    background: var(--tank);
+    color: var(--tank-ink);
+  }
+  /* Under the canvas, the page itself turns to tank below the first screen, so any
+     frame the scene has not painted (and any tool that cannot see WebGL) still
+     shows the story's light text on the dark ground it was designed for. */
+  html[data-scene='on'] body {
+    background: linear-gradient(180deg, var(--paper) 0, var(--paper) 100svh, var(--tank) 100svh);
+  }
+  html[data-scene='on'] .tank-section {
+    background: transparent;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.75rem 1rem;
+    border-radius: 0.6rem;
+    font-weight: 650;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+  .site-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.6rem clamp(1rem, 6.6vw, 6rem);
+  }
+  .site-nav .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    min-height: 2.75rem;
+  }
+  .site-nav .mark svg {
+    color: var(--violet);
+  }
+  .site-nav ul {
+    display: flex;
+    gap: clamp(0.75rem, 2.4vw, 2rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav a {
+    color: var(--ink-soft);
+    font-weight: 600;
+    text-decoration: none;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+  .site-nav nav a:hover {
+    color: var(--violet);
+    text-decoration: underline;
+  }
+</style>
