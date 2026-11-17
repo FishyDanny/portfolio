@@ -91,7 +91,7 @@ describe('hero graph', () => {
     }
   });
 
-  it('has a caption for the pullback and the map stages', () => {
-    expect(storyCaptions.map((c) => c.stage).sort()).toEqual(['map', 'pullback']);
+  it('has a caption for each of the three story steps', () => {
+    expect(storyCaptions.map((c) => c.stage)).toEqual(['pullback', 'clusters', 'map']);
   });
 });

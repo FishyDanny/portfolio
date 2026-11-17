@@ -1,8 +1,8 @@
 import type { StoryStage } from './store';
 
 /** Where each band of the story section ends, as a share of its scroll height. */
-export const PULLBACK_END = 0.2;
-export const CLUSTERS_END = 0.85;
+export const PULLBACK_END = 1 / 3;
+export const CLUSTERS_END = 0.75;
 
 export interface StoryFrame {
   stage: Exclude<StoryStage, 'hero'>;

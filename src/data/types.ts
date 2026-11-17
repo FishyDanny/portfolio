@@ -48,8 +48,8 @@ export interface HeroEdge {
   to: string;
 }
 
-/** During the clusters stage the caption is the current cluster's blurb instead. */
+/** One caption per story step; the clusters step lights each cluster in turn as it scrolls past. */
 export interface StoryCaption {
-  stage: 'pullback' | 'map';
+  stage: 'pullback' | 'clusters' | 'map';
   text: string;
 }

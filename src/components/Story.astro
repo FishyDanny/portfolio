@@ -1,8 +1,8 @@
 ---
-import { clusters } from '../data/skills';
 import { storyCaptions } from '../data/story';
 
 const pullback = storyCaptions.find((c) => c.stage === 'pullback')!;
+const clustersCaption = storyCaptions.find((c) => c.stage === 'clusters')!;
 const mapCaption = storyCaptions.find((c) => c.stage === 'map')!;
 ---
 
@@ -11,13 +11,9 @@ const mapCaption = storyCaptions.find((c) => c.stage === 'map')!;
   <div class="step" data-story-step="pullback">
     <p class="caption">{pullback.text}</p>
   </div>
-  {
-    clusters.map((cluster, index) => (
-      <div class="step" data-story-step="cluster" data-cluster-index={index}>
-        <p class="caption">{cluster.blurb}</p>
-      </div>
-    ))
-  }
+  <div class="step" data-story-step="clusters">
+    <p class="caption">{clustersCaption.text}</p>
+  </div>
   <div class="step" data-story-step="map">
     <p class="caption">{mapCaption.text}</p>
   </div>
@@ -27,21 +23,30 @@ const mapCaption = storyCaptions.find((c) => c.stage === 'map')!;
   .story {
     padding: 0 clamp(1rem, 6.6vw, 6rem);
   }
-  /* Step heights match the bands in scene/story.ts: the pullback is 20% of the
-     section, the seven clusters share the next 65%, and the map has the last 15%. */
+  /* Step heights match the bands in scene/story.ts: the pullback is the first third,
+     the clusters light in turn through the next 5/12, and the map has the last quarter. */
   .step {
-    height: 60svh;
+    height: 150svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     max-width: 30rem;
     transition: opacity 0.5s var(--ease-out);
   }
+  /* The clusters caption holds still while the clusters light in turn behind it. */
+  .step[data-story-step='clusters'] {
+    justify-content: flex-start;
+  }
+  .step[data-story-step='clusters'] .caption {
+    position: sticky;
+    top: 40svh;
+    margin-top: 40svh;
+  }
   .step[data-story-step='pullback'] {
-    height: 130svh;
+    height: 120svh;
   }
   .step[data-story-step='map'] {
-    height: 97svh;
+    height: 90svh;
   }
   :global(html[data-scene='on']) .step:not(.is-active) {
     opacity: 0.5;

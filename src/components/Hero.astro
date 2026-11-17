@@ -28,6 +28,10 @@ import headshot from '../assets/danny-headshot.png';
     </div>
     <div class="actions">
       <a class="primary" href="#skills">See my skills</a>
+      <a class="cv" href="/danny-li-cv.pdf" download>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        Download CV <span class="cv-meta">(PDF)</span>
+      </a>
       <a class="secondary" href="#play" data-play-enter>or play with them</a>
     </div>
   </div>
@@ -141,6 +145,28 @@ import headshot from '../assets/danny-headshot.png';
   :global(html:not([data-scene='on'])) .secondary {
     visibility: hidden;
   }
+  .cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0 1.3rem;
+    border-radius: 0.85rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 2px var(--violet);
+    transition: background-color 0.25s var(--ease-out);
+  }
+  .cv:hover {
+    background: var(--lilac);
+  }
+  .cv-meta {
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
   .secondary {
     color: var(--violet);
     font-weight: 600;
@@ -159,6 +185,7 @@ import headshot from '../assets/danny-headshot.png';
       text-align: center;
     }
     .primary,
+    .cv,
     .secondary {
       justify-content: center;
     }

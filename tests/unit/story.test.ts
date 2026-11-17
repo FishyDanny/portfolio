@@ -19,12 +19,12 @@ describe('storyFrame', () => {
     expect(storyFrame(0, 7)).toEqual({ stage: 'pullback', clusterIndex: 0, local: 0 });
   });
 
-  it('moves to the first cluster at 20%', () => {
-    expect(storyFrame(0.2, 7)).toMatchObject({ stage: 'clusters', clusterIndex: 0 });
+  it('moves to the first cluster a third of the way in', () => {
+    expect(storyFrame(1 / 3, 7)).toMatchObject({ stage: 'clusters', clusterIndex: 0 });
   });
 
-  it('reaches the last cluster just before 85%', () => {
-    expect(storyFrame(0.849, 7)).toMatchObject({ stage: 'clusters', clusterIndex: 6 });
+  it('reaches the last cluster just before three quarters', () => {
+    expect(storyFrame(0.749, 7)).toMatchObject({ stage: 'clusters', clusterIndex: 6 });
   });
 
   it('ends on the full map', () => {
@@ -37,7 +37,7 @@ describe('storyFrame', () => {
   });
 
   it('reports progress through the current stage', () => {
-    expect(storyFrame(0.1, 7).local).toBeCloseTo(0.5, 5);
+    expect(storyFrame(1 / 6, 7).local).toBeCloseTo(0.5, 5);
   });
 });
 

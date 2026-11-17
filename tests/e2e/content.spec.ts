@@ -80,3 +80,14 @@ test.describe('work section', () => {
     await expect(page.locator('#work .more img')).toHaveCount(8);
   });
 });
+
+test('offers the CV as a PDF from the hero and the contact section', async ({ page, request }) => {
+  await page.goto('/');
+  const hero = page.locator('#top a[href="/danny-li-cv.pdf"]');
+  await expect(hero).toBeVisible();
+  await expect(hero).toContainText('Download CV');
+  await expect(page.locator('#contact a[href="/danny-li-cv.pdf"]')).toHaveCount(1);
+  const response = await request.get('/danny-li-cv.pdf');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('pdf');
+});

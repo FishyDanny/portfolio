@@ -41,9 +41,8 @@ async function stepAtCentre(page: Page): Promise<StepAtCentre> {
 
 function expectInStep(at: StepAtCentre): void {
   expect(at.step).not.toBeNull();
-  if (at.step === 'cluster') {
+  if (at.step === 'clusters') {
     expect(at.stage).toBe('clusters');
-    expect(at.clusterIndex).toBe(at.cluster);
   } else {
     expect(at.stage).toBe(at.step);
   }
@@ -58,7 +57,7 @@ test('the caption on screen matches the stage the scene shows', async ({ page })
 
   await scrollStoryTo(page, 0.5);
   const middle = await stepAtCentre(page);
-  expect(middle.step).toBe('cluster');
+  expect(middle.step).toBe('clusters');
   expectInStep(middle);
 
   await scrollStoryTo(page, 0.95);
@@ -92,4 +91,21 @@ test.describe('with reduced motion', () => {
     const gap = await page.evaluate(() => window.__scene?.cameraGap?.() ?? Number.NaN);
     expect(gap).toBeLessThan(0.01);
   });
+});
+
+test('keeps the story short, with steps sized to the scene bands', async ({ page }) => {
+  await page.goto('/');
+  const layout = await page.evaluate(() => {
+    const story = document.getElementById('story')!;
+    const steps = [...story.querySelectorAll<HTMLElement>('[data-story-step]')];
+    const top = story.getBoundingClientRect().top;
+    return {
+      screens: story.offsetHeight / window.innerHeight,
+      ends: steps.map((s) => (s.getBoundingClientRect().bottom - top) / story.offsetHeight),
+    };
+  });
+  expect(layout.screens).toBeLessThan(4);
+  expect(layout.ends.length).toBe(3);
+  expect(layout.ends[0]).toBeCloseTo(1 / 3, 2);
+  expect(layout.ends[1]).toBeCloseTo(0.75, 2);
 });
