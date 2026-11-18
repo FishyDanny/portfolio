@@ -15,7 +15,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 5190 >>
+<< /Length 5871 >>
 stream
 BT
 0 g
@@ -27,365 +27,397 @@ BT
 0.35 g
 /F1 11 Tf
 56 747 Td
-(Full-Stack Software Engineer) Tj
+(Computer Science and Actuarial Studies Graduate) Tj
 ET
 BT
 0.35 g
 /F1 9 Tf
 56 732 Td
-(Sydney NSW | dannyliworking@gmail.com | linkedin.com/in/dannyxyli | github.com/FishyDanny) Tj
+(Sydney NSW | dannyliworking@gmail.com | danny.campsitestudios.net | linkedin.com/in/dannyxyli |) Tj
+ET
+BT
+0.35 g
+/F1 9 Tf
+56 720 Td
+(github.com/FishyDanny) Tj
 ET
 BT
 0 g
 /F2 9.5 Tf
 0.9 Tc
-56 703.5 Td
+56 691.5 Td
 (PROFESSIONAL SUMMARY) Tj
 0 Tc
 ET
 0.75 g
-56 696.5 483 0.6 re f
+56 684.5 483 0.6 re f
 BT
 0 g
 /F1 10 Tf
-56 683.9 Td
-(Software engineer who has shipped production TypeScript and React against real users, with Python and) Tj
+56 671.9 Td
+(Computer Science and Actuarial Studies graduate \(UNSW, December 2025\) with paid software engineering) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 670.9 Td
-(PostgreSQL behind it.) Tj
+56 658.9 Td
+(experience at Duo Tax: built duopolis.com.au, a client-facing platform, moved the company's Zapier) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 655.9 Td
-(At Duo Tax, built client-facing platforms and internal tooling, and moved the company off bought third-party) Tj
+56 645.9 Td
+(workflows to self-hosted n8n and replaced WPForms with a bespoke forms system. Works in TypeScript,) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 642.9 Td
-(SaaS onto bespoke software, then maintained it.) Tj
+56 632.9 Td
+(React, Python and SQL, and has applied machine learning and econometrics to real datasets. Available to) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 627.9 Td
-(Comfortable across the stack - schema design, API, front end, tests and deployment.) Tj
+56 619.9 Td
+(start immediately.) Tj
 ET
 BT
 0 g
 /F2 9.5 Tf
 0.9 Tc
-56 600.4 Td
+56 592.4 Td
 (EXPERIENCE) Tj
 0 Tc
 ET
 0.75 g
-56 593.4 483 0.6 re f
+56 585.4 483 0.6 re f
 BT
 0 g
 /F2 10.5 Tf
-56 582.3 Td
+56 574.3 Td
 (Software Engineer - Duo Tax \(Duo Group\), Homebush NSW) Tj
 ET
 BT
 0.35 g
 /F1 9.5 Tf
-432.85 582.3 Td
+432.85 574.3 Td
 (June 2026 - August 2026) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 566.8 Td
+56 558.8 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 566.8 Td
+68 558.8 Td
 (Built duopolis.com.au, a client-facing platform where property clients view their reports and track expenses) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 553.8 Td
+68 545.8 Td
 (and events.) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 538.8 Td
+56 530.8 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 538.8 Td
-(Replaced WPForms with a bespoke in-house forms system, and built features on DuoHub, the internal) Tj
+68 530.8 Td
+(Created the marketing system that replaced HubSpot and AgencyAnalytics; Duo Marketing became the) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 525.8 Td
-(work-central platform.) Tj
+68 517.8 Td
+(sole platform the marketing team used to create and post content and schedule events.) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 510.8 Td
+56 502.8 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 510.8 Td
-(Migrated the company's Zapier workflows onto self-hosted n8n, cutting subscription cost and letting the) Tj
+68 502.8 Td
+(Developed social analytics dashboards and workflow systems on Duo Marketing, and connected Caesar,) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 497.8 Td
-(team extend the workflows themselves.) Tj
+68 489.8 Td
+(the internal sales tool, to make email marketing easier.) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 482.8 Td
+56 474.8 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 482.8 Td
-(Maintained Duo Marketing, integrating external APIs and migrating social analytics dashboards off) Tj
+68 474.8 Td
+(Worked with the Meta, TikTok and YouTube platforms, integrating them into the company's applications.) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 469.8 Td
-(AgencyAnalytics and HubSpot onto a bespoke system.) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-56 454.8 Td
+56 459.8 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 454.8 Td
-(Deployed to Railway and to AWS, set up Cloudflare, and set up Azure AD for a project.) Tj
+68 459.8 Td
+(Migrated the company's Zapier workflows to self-hosted n8n, cutting subscription cost and giving the team) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 439.8 Td
+68 446.8 Td
+(room to extend the workflows themselves.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 431.8 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 439.8 Td
+68 431.8 Td
+(Replaced WPForms with a bespoke in-house forms system, built features on DuoHub, the internal) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 418.8 Td
+(work-central platform, and integrated open-source software into the company's systems.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 403.8 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 403.8 Td
+(Deployed to Railway and to AWS \(EC2, Lambda and S3\), set up Cloudflare, and set up Azure AD for a) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 390.8 Td
+(project.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 375.8 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 375.8 Td
 (Stack: TypeScript, React, Python, MongoDB, Redis, Railway, AWS, Cloudflare, Azure AD.) Tj
 ET
 BT
 0 g
 /F2 10.5 Tf
-56 417.3 Td
+56 353.3 Td
 (Technology & Operations Coordinator - Koala Living \(contracted via) Tj
 ET
 BT
 0 g
 /F2 10.5 Tf
-56 403.3 Td
+56 339.3 Td
 (Fulfillio\), Western Sydney NSW) Tj
 ET
 BT
 0.35 g
 /F1 9.5 Tf
-421.26 417.3 Td
+421.26 353.3 Td
 (November 2025 - May 2026) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 387.8 Td
+56 323.8 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 387.8 Td
-(Sole operator for SHIPPIT orders covering invoice processing, shipping labels and FedEx palletisation.) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-56 372.8 Td
-(-) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-68 372.8 Td
+68 323.8 Td
 (Set a facility record processing a full shipping container in 50 minutes through process optimisation.) Tj
 ET
 BT
 0 g
+/F1 10 Tf
+56 308.8 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 308.8 Td
+(Sole operator for SHIPPIT orders, covering invoice processing, shipping labels and FedEx palletisation,) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 295.8 Td
+(and trained and onboarded new employees in receiving protocols.) Tj
+ET
+BT
+0 g
 /F2 9.5 Tf
 0.9 Tc
-56 345.3 Td
+56 268.3 Td
 (PROJECTS) Tj
 0 Tc
 ET
 0.75 g
-56 338.3 483 0.6 re f
+56 261.3 483 0.6 re f
 BT
 0 g
 /F2 10.5 Tf
-56 327.2 Td
-(RecipeBrowser - social recipe sharing platform) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-56 311.7 Td
-(-) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-68 311.7 Td
-(Full-stack application with session-based authentication, recipe CRUD with photo upload, social features) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-68 298.7 Td
-(and a recipe remix system.) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-56 283.7 Td
-(-) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-68 283.7 Td
-(Service-layered architecture serving web, API and mobile clients with Zod validation throughout.) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-56 268.7 Td
-(-) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-68 268.7 Td
-(Next.js 16 App Router, TypeScript \(strict\), PostgreSQL, Prisma, Better Auth, Tailwind CSS v4, TanStack) Tj
-ET
-BT
-0 g
-/F1 10 Tf
-68 255.7 Td
-(React Query, Jest, Playwright, Sentry, Docker.) Tj
-ET
-BT
-0 g
-/F2 10.5 Tf
-56 233.2 Td
-(Roster Management System - UNSW capstone project,) Tj
-ET
-BT
-0 g
-/F2 10.5 Tf
-56 219.2 Td
-(COMP3900) Tj
+56 250.2 Td
+(Seeker - personal project, AI job-search pipeline) Tj
 ET
 BT
 0.35 g
 /F1 9.5 Tf
-392.74 233.2 Td
-(September 2025 - December 2025) Tj
+458.21 250.2 Td
+(July 2026 - present) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 203.7 Td
+56 234.7 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 203.7 Td
-(Built with a five-person project team: a full-stack scheduling system automating rostering for teams of 50+) Tj
+68 234.7 Td
+(Designed and shipped a personal AI pipeline that reads job ads, scores them against a verified career) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 190.7 Td
-(people, with shift trading, bidding and availability constraint algorithms.) Tj
+68 221.7 Td
+(record and writes tailored documents, running in Docker on a Raspberry Pi.) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 175.7 Td
+56 206.7 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 175.7 Td
-(Achieved 100% test coverage through unit and integration testing, and deployed to production.) Tj
+68 206.7 Td
+(Routed each judgement step between a Claude Code session, an API key and a local model router, and) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 160.7 Td
+68 193.7 Td
+(landed every model output through door functions that refuse a figure missing from the record.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 178.7 Td
 (-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-68 160.7 Td
-(Python, TypeScript, React, Node.js, PostgreSQL, Supabase.) Tj
-ET
-BT
-0 g
-/F2 9.5 Tf
-0.9 Tc
-56 133.2 Td
-(SKILLS) Tj
-0 Tc
-ET
-0.75 g
-56 126.2 483 0.6 re f
-BT
-0 g
-/F1 10 Tf
-56 113.6 Td
-(TypeScript, JavaScript, Python, SQL, React, Next.js App Router, Node.js, Express, Prisma, PostgreSQL,) Tj
+68 178.7 Td
+(Reserved each writing call's maximum cost against one daily ceiling before sending it, enforced) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 100.6 Td
-(Supabase, MongoDB, Redis, Tailwind CSS, TanStack React Query, Zod, Jest, Vitest, Playwright, Docker,) Tj
+68 165.7 Td
+(per-account profile ownership in one server function, and exposed 20 MCP tools.) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 87.6 Td
-(GitHub Actions, AWS, Railway, Cloudflare, Azure AD, Git/GitHub) Tj
+56 150.7 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 150.7 Td
+(Added a reviewer model that approves documents or plans a revision and writes no sentence itself;) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 137.7 Td
+(covered by 281 test files.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 122.7 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 122.7 Td
+(Stack: TypeScript, Node.js, Express, React, Vite, Playwright, Docker, OpenAI API, Claude Code, MCP.) Tj
+ET
+BT
+0 g
+/F2 10.5 Tf
+56 100.2 Td
+(Minishift - personal project, workforce management SaaS) Tj
+ET
+BT
+0.35 g
+/F1 9.5 Tf
+441.31 100.2 Td
+(January 2026 - present) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 84.7 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 84.7 Td
+(Migrated the backend off Supabase onto self-hosted PostgreSQL, Redis and JWT auth, and added Stripe) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 71.7 Td
+(billing with subscription gating across tiers.) Tj
 ET
 endstream
 endobj
@@ -393,40 +425,282 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
-<< /Length 377 >>
+<< /Length 4122 >>
 stream
 BT
 0 g
-/F2 9.5 Tf
-0.9 Tc
-56 776.5 Td
-(EDUCATION) Tj
-0 Tc
-ET
-0.75 g
-56 769.5 483 0.6 re f
-BT
-0 g
-/F2 10.5 Tf
-56 758.4 Td
-(University of New South Wales - Bachelor of Science \(Computer Science\) & Bachelor of) Tj
-ET
-BT
-0 g
-/F2 10.5 Tf
-56 744.4 Td
-(Actuarial Studies) Tj
+/F1 10 Tf
+56 776 Td
+(-) Tj
 ET
 BT
 0 g
 /F1 10 Tf
-56 728.9 Td
-(February 2022 - December 2025. Overall WAM 70.5 \(Credit average\).) Tj
+68 776 Td
+(Built HR and activity-monitoring modules, and rebuilt the UI onto design tokens with an app shell, API keys) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 763 Td
+(and a marketing site.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 748 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 748 Td
+(Hardened the server with Helmet, auth rate limiting and a documented CSRF position; added a structured) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 735 Td
+(logger, a central error handler and request-id propagation.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 720 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 720 Td
+(Stack: TypeScript, React, Express, PostgreSQL, Redis, JWT, Stripe, Docker, Jest, Cypress.) Tj
+ET
+BT
+0 g
+/F2 10.5 Tf
+56 697.5 Td
+(Super Compare - personal project, superannuation comparison platform) Tj
+ET
+BT
+0.35 g
+/F1 9.5 Tf
+431.28 697.5 Td
+(October 2025 - May 2026) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 682 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 682 Td
+(Built a comparison platform for five major Australian superannuation funds, consolidating fee, return and) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 669 Td
+(risk data into an explanatory interface; educational, not financial advice.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 654 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 654 Td
+(Implemented a suitability algorithm scoring funds against a user's age, risk profile and preferences, and) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 641 Td
+(compound-interest retirement projections with inflation adjustment and an interactive breakdown of the) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 628 Td
+(15% contributions tax.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 613 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 613 Td
+(Met WCAG 2.1 AA with screen-reader and keyboard-navigation support, kept the product account-free by) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 600 Td
+(holding state in session storage, and covered it with 26 test files.) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 585 Td
+(-) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+68 585 Td
+(Stack: React 18, TypeScript, Vite, Tailwind CSS, Radix UI.) Tj
+ET
+BT
+0 g
+/F2 9.5 Tf
+0.9 Tc
+56 557.5 Td
+(EDUCATION) Tj
+0 Tc
+ET
+0.75 g
+56 550.5 483 0.6 re f
+BT
+0 g
+/F2 10.5 Tf
+56 539.4 Td
+(University of New South Wales - Bachelor of Science \(Computer) Tj
+ET
+BT
+0 g
+/F2 10.5 Tf
+56 525.4 Td
+(Science\) & Bachelor of Actuarial Studies) Tj
+ET
+BT
+0.35 g
+/F1 9.5 Tf
+401.19 539.4 Td
+(February 2022 - December 2025) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 509.9 Td
+(Overall WAM 70.5 \(Credit average\).) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 494.9 Td
+(Selected results: Introductory Econometrics \(ECON2206\) 86 HD; Software Engineering Fundamentals) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 481.9 Td
+(\(COMP1531\) 85 HD; AI Deep Learning \(ACTL3143\) 84 D; Applied Econometric Methods \(ECON3208\) 83 D;) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 468.9 Td
+(Computer Science Project \(COMP3900\) 78 D; Computer Systems Fundamentals \(COMP1521\) 76 D; Web) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 455.9 Td
+(Front-End Programming \(COMP6080\) 73 C; Database Systems \(COMP3311\) 69 C.) Tj
+ET
+BT
+0 g
+/F2 9.5 Tf
+0.9 Tc
+56 428.4 Td
+(SKILLS) Tj
+0 Tc
+ET
+0.75 g
+56 421.4 483 0.6 re f
+BT
+0 g
+/F1 10 Tf
+56 408.8 Td
+(Languages and frontend: Python, TypeScript, SQL, Java, C, R; React, Next.js App Router, Tailwind CSS,) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 395.8 Td
+(Vite, Radix UI) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 380.8 Td
+(Backend and data: Node.js, Express, Prisma ORM, Zod, JWT authentication, Stripe billing, PostgreSQL,) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 367.8 Td
+(MongoDB, Redis) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 352.8 Td
+(Cloud, automation and AI: AWS \(EC2, Lambda, S3\), Railway, Vercel, Cloudflare, Azure AD, n8n, OpenAI) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 339.8 Td
+(API, Claude Code, MCP) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 324.8 Td
+(Testing and tooling: Jest, Vitest, Playwright, Cypress, Git/GitHub, Docker, GitHub Actions, Linux/Unix) Tj
+ET
+BT
+0 g
+/F2 9.5 Tf
+0.9 Tc
+56 297.3 Td
+(LANGUAGES AND WORK RIGHTS) Tj
+0 Tc
+ET
+0.75 g
+56 290.3 483 0.6 re f
+BT
+0 g
+/F1 10 Tf
+56 277.7 Td
+(English \(native\); Cantonese \(advanced speaking, basic reading and writing\); Mandarin \(intermediate) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 264.7 Td
+(speaking, basic reading and writing\).) Tj
+ET
+BT
+0 g
+/F1 10 Tf
+56 249.7 Td
+(Australian citizen, no sponsorship required. Based in Sydney and available to start immediately.) Tj
 ET
 endstream
 endobj
 9 0 obj
-<< /Title (Danny Li - Full-Stack Software Engineer) /Author (Danny Li) /Producer (Seeker) >>
+<< /Title (Danny Li - Computer Science and Actuarial Studies Graduate) /Author (Danny Li) /Producer (Seeker) >>
 endobj
 xref
 0 10
@@ -437,11 +711,11 @@ xref
 0000000218 00000 n 
 0000000320 00000 n 
 0000000456 00000 n 
-0000005697 00000 n 
-0000005833 00000 n 
-0000006260 00000 n 
+0000006378 00000 n 
+0000006514 00000 n 
+0000010687 00000 n 
 trailer
 << /Size 10 /Root 1 0 R /Info 9 0 R >>
 startxref
-6368
+10814
 %%EOF
