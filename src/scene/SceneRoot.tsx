@@ -43,14 +43,17 @@ function watchContext(canvas: HTMLCanvasElement): void {
 function Clock() {
   useFrame((_, delta) => {
     // Read every frame rather than tracked by event, so a missed visibilitychange can never let time run on.
-    if (!document.hidden && !sceneIsStill()) advanceClock(clampDelta(delta));
+    // Off screen the scene draws only on demand, and those frames must not move time on either.
+    const { offscreen, mode } = getSceneState();
+    if (!document.hidden && !sceneIsStill() && !(offscreen && mode !== 'play')) advanceClock(clampDelta(delta));
   }, -2);
   return null;
 }
 
 /**
  * Under reduced motion the scene only draws when something changes: the mode,
- * a focus, a scroll or a resize. Nothing moves on its own.
+ * a focus or a resize. Nothing moves on its own, and scrolling changes nothing
+ * in the scene, so it does not redraw.
  */
 function RedrawOnChange() {
   const invalidate = useThree((s) => s.invalidate);
@@ -59,12 +62,10 @@ function RedrawOnChange() {
       invalidate();
     };
     const stop = subscribeScene(redraw);
-    window.addEventListener('scroll', redraw, { passive: true });
     window.addEventListener('resize', redraw);
     const settle = window.setTimeout(redraw, 400);
     return () => {
       stop();
-      window.removeEventListener('scroll', redraw);
       window.removeEventListener('resize', redraw);
       window.clearTimeout(settle);
     };
