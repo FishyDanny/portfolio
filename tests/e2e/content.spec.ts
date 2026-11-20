@@ -83,6 +83,17 @@ test.describe('work section', () => {
   });
 });
 
+test('about me is his pitch: UNSW, Duo Tax, Koala Living, Sydney, available now, all in the past tense', async ({ page }) => {
+  await page.goto('/');
+  const about = page.locator('#about');
+  await expect(about).toContainText('graduated from UNSW in December 2025');
+  await expect(about).toContainText('software engineer at Duo Tax, from June to August 2026');
+  await expect(about).toContainText('Technology and Operations Coordinator at Koala Living, from November 2025 to May 2026');
+  await expect(about).toContainText('available to start now');
+  // Both roles have ended; nothing may read as a current job, and Koala Living keeps the title he chose.
+  await expect(about).not.toContainText(/(currently|I am a|I work at|Warehouse Receiver)/i);
+});
+
 test('offers the CV as a PDF from the hero and the contact section', async ({ page, request }) => {
   await page.goto('/');
   const hero = page.locator('#top a[href="/danny-li-cv.pdf"]');
