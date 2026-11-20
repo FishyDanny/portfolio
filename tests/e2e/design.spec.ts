@@ -5,24 +5,10 @@ async function sceneOn(page: Page): Promise<void> {
   await expect(page.locator('html')).toHaveAttribute('data-scene', 'on', { timeout: 15_000 });
 }
 
-async function scrollStoryTo(page: Page, share: number): Promise<void> {
-  await page.evaluate((s) => {
-    const story = document.getElementById('story')!;
-    const top = story.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + s * story.offsetHeight - window.innerHeight / 2, behavior: 'instant' });
-  }, share);
-  await page.waitForTimeout(400);
-}
-
 const visibleNodeLabels = (page: Page): Promise<number> =>
   page.evaluate(
     () => [...document.querySelectorAll<HTMLElement>('#scene-canvas .node-label')].filter((el) => Number(getComputedStyle(el).opacity) > 0.05 && getComputedStyle(el.parentElement!).opacity !== '0').length,
   );
-
-test('story captions stand alone, with no eyebrow label above them', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#story .cluster-name')).toHaveCount(0);
-});
 
 test('orange is kept for live signal: skill group headings are not orange', async ({ page }) => {
   await page.goto('/');
@@ -41,45 +27,138 @@ test('focus rings on the violet sections use the light focus colour', async ({ p
   expect(await link.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(255, 178, 122)');
 });
 
-test('the map hides its labels behind the skills list', async ({ page }) => {
-  await sceneOn(page);
-  await page.locator('#skills h3').first().scrollIntoViewIfNeeded();
-  await expect(page.locator('html')).toHaveAttribute('data-scene-dim', '');
-  await expect.poll(() => visibleNodeLabels(page)).toBe(0);
-});
-
-test.describe('on a phone', () => {
-  test.beforeEach(({ isMobile }) => {
-    test.skip(!isMobile, 'phone only');
-  });
-
-  test('the story shows cluster names but not every skill label under the captions', async ({ page }) => {
-    await sceneOn(page);
-    await scrollStoryTo(page, 0.5);
-    expect(await visibleNodeLabels(page)).toBe(0);
-  });
-
-  test('the hero pipeline sits behind the type, clear of the photo row and the button', async ({ page }) => {
-    await sceneOn(page);
-    await page.waitForTimeout(800);
-    const result = await page.evaluate(() => {
-      const ids = ['youtube', 'meta', 'tiktok', 'n8n', 'store', 'crm', 'portal', 'dashboard'];
-      const points = ids.map((id) => window.__scene!.screenOf!(id)!);
-      const thesis = [...document.querySelectorAll('p')].find((p) => p.textContent === 'i make systems talk.')!.getBoundingClientRect();
-      const who = document.querySelector('img[data-photo="headshot"]')!.getBoundingClientRect();
-      return { lowest: Math.max(...points.map((p) => p.y)), highest: Math.min(...points.map((p) => p.y)), thesisTop: thesis.top, whoTop: who.top };
-    });
-    expect(result.highest).toBeGreaterThan(result.thesisTop - 40);
-    expect(result.lowest).toBeLessThan(result.whoTop);
-    expect(await visibleNodeLabels(page)).toBe(0);
-  });
-});
-
-test('the hero white fades with the page as it sinks into the tank', async ({ page }, info) => {
+test('the backdrop is wordless: no node or cluster labels outside play mode', async ({ page }, info) => {
   test.skip(info.project.name === 'no-webgl', 'needs WebGL');
   await sceneOn(page);
-  await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'instant' }));
-  await expect.poll(() => page.evaluate(() => window.__scene!.ground!())).toBeGreaterThan(0.95);
-  const veil = await page.evaluate(() => Number(getComputedStyle(document.querySelector('.hero')!, '::before').opacity));
-  expect(veil).toBeLessThan(0.1);
+  await page.waitForTimeout(800);
+  expect(await visibleNodeLabels(page)).toBe(0);
+  const clusterNames = await page.evaluate(
+    () => [...document.querySelectorAll<HTMLElement>('#scene-canvas .cluster-label')].filter((el) => Number(getComputedStyle(el).opacity) > 0.05).length,
+  );
+  expect(clusterNames).toBe(0);
+});
+
+test('the scene sits behind the hero only and stops drawing once the hero scrolls away', async ({ page }, info) => {
+  test.skip(info.project.name === 'no-webgl', 'needs WebGL');
+  await sceneOn(page);
+  const box = await page.evaluate(() => {
+    const canvas = document.getElementById('scene-canvas')!.getBoundingClientRect();
+    const hero = document.getElementById('top')!.getBoundingClientRect();
+    const skills = document.getElementById('skills')!.getBoundingClientRect();
+    return { canvasBottom: canvas.bottom, heroBottom: hero.bottom, skillsTop: skills.top };
+  });
+  expect(Math.abs(box.canvasBottom - box.heroBottom)).toBeLessThan(2);
+  expect(box.canvasBottom).toBeLessThanOrEqual(box.skillsTop + 1);
+  expect(await page.evaluate(() => window.__scene!.get().offscreen)).toBe(false);
+  await page.locator('#work').scrollIntoViewIfNeeded();
+  await expect.poll(() => page.evaluate(() => window.__scene!.get().offscreen)).toBe(true);
+  const t0 = await page.evaluate(() => window.__scene!.time!());
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.__scene!.time!())).toBe(t0);
+});
+
+test('the hero is centred: title, subtitle and the three buttons share one centre line', async ({ page }) => {
+  await page.goto('/');
+  const centres = await page.evaluate(() => {
+    const mid = (el: Element): number => {
+      const r = el.getBoundingClientRect();
+      return r.left + r.width / 2;
+    };
+    return {
+      // The hero, not the window: the page reserves a scrollbar gutter on the right.
+      page: mid(document.getElementById('top')!),
+      title: mid(document.querySelector('#top h1')!),
+      subtitle: mid(document.querySelector('#top .thesis')!),
+      actions: mid(document.querySelector('#top .actions')!),
+    };
+  });
+  for (const value of [centres.title, centres.subtitle, centres.actions]) expect(Math.abs(value - centres.page)).toBeLessThan(3);
+  await expect(page.locator('#top .actions a')).toHaveText([/See my projects/, /See my skills/, /Download my CV/]);
+});
+
+test.describe('the hero title', () => {
+  test('is set in Cormorant Garamond italic, as are the subtitle and every section title', async ({ page }) => {
+    await page.goto('/');
+    const fonts = await page.evaluate(() =>
+      [...document.querySelectorAll('#top h1, #top .thesis, main h2, footer h2')].map((el) => {
+        const style = getComputedStyle(el);
+        return { family: style.fontFamily, style: style.fontStyle };
+      }),
+    );
+    expect(fonts.length).toBeGreaterThanOrEqual(6);
+    for (const font of fonts) {
+      expect(font.family).toContain('Cormorant Garamond');
+      expect(font.style).toBe('italic');
+    }
+  });
+
+  test('reads as one plain phrase to a screen reader, without the shimmer copy or the dust', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1, name: "hi, i'm danny", exact: true })).toBeVisible();
+  });
+
+  test('plays the shimmer once, then hands the colours to the drift without a jump', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#top')).toHaveClass(/go/);
+    const handover = await page.evaluate(() => {
+      const title = document.querySelector('#top h1')!;
+      const animations = title.getAnimations();
+      const find = (name: string): CSSAnimation => animations.find((a) => (a as CSSAnimation).animationName === name) as CSSAnimation;
+      const opening = find('pearl-in');
+      const drift = find('pearl-drift');
+      const timing = (a: Animation): ComputedEffectTiming => a.effect!.getComputedTiming();
+      const keyframes = (a: Animation): string[] => (a.effect as KeyframeEffect).getKeyframes().map((k) => String(k.backgroundPosition));
+      return {
+        openingIterations: timing(opening).iterations,
+        driftStartsAt: Number(timing(drift).delay),
+        openingEndsAt: Number(timing(opening).delay) + Number(timing(opening).duration),
+        openingLast: keyframes(opening).at(-1),
+        driftFirst: keyframes(drift)[0],
+      };
+    });
+    expect(handover.openingIterations).toBe(1);
+    expect(handover.driftStartsAt).toBeCloseTo(handover.openingEndsAt, 0);
+    expect(handover.driftFirst).toBe(handover.openingLast);
+  });
+
+  test('the shimmer, the wire and the dot share one timing, so they stay level', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#top')).toHaveClass(/go/);
+    const timings = await page.evaluate(() => {
+      const pick = (el: Element, pseudo?: string): { delay: number; duration: number } => {
+        const animation = el.getAnimations({ subtree: true }).find((a) => (pseudo ? (a.effect as KeyframeEffect).pseudoElement === pseudo : (a.effect as KeyframeEffect).target === el))!;
+        const t = animation.effect!.getComputedTiming();
+        return { delay: Number(t.delay), duration: Number(t.duration) };
+      };
+      const title = document.querySelector('#top h1')!;
+      return [pick(title, '::after'), pick(document.querySelector('#top .wire-fill')!), pick(document.querySelector('#top .wire-dot')!)];
+    });
+    expect(timings[1]).toEqual(timings[0]);
+    expect(timings[2]).toEqual(timings[0]);
+  });
+
+  test('holds still when the visitor pauses motion', async ({ page }, info) => {
+    test.skip(info.project.name === 'no-webgl', 'the pause control comes with the scene');
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'on', { timeout: 15_000 });
+    await page.getByRole('button', { name: 'Pause motion' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-motion-paused', '');
+    const states = await page.evaluate(() => document.querySelector('#top h1')!.getAnimations({ subtree: true }).map((a) => a.playState));
+    expect(states.length).toBeGreaterThan(0);
+    for (const state of states) expect(state).toBe('paused');
+  });
+
+  test.describe('with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('shows the settled colours and dust without any movement', async ({ page }) => {
+      await page.goto('/');
+      await page.waitForTimeout(600);
+      const result = await page.evaluate(() => ({
+        running: document.querySelector('#top h1')!.getAnimations({ subtree: true }).length,
+        spark: Number(getComputedStyle(document.querySelector('#top .spark')!).opacity),
+      }));
+      expect(result.running).toBe(0);
+      expect(result.spark).toBeGreaterThan(0.5);
+    });
+  });
 });

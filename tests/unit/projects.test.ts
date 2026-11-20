@@ -1,18 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { featuredProjects, moreProjects } from '../../src/data/projects';
+import { featuredProjects } from '../../src/data/projects';
 
-const all = [...featuredProjects, ...moreProjects];
+const all = featuredProjects;
 const textOf = (p: (typeof all)[number]): string[] => [p.name, p.line, p.label ?? '', ...(p.points ?? []), p.stack ?? ''];
 
 describe('projects data', () => {
-  it('features Seeker, Minishift, Duopolis and Campsite Studios, in that order', () => {
-    expect(featuredProjects.map((p) => p.id)).toEqual(['seeker', 'minishift', 'duopolis', 'campsite']);
+  it('shows Seeker, Minishift, Duopolis, Campsite Studios and RetireMate, in that order, and nothing else', () => {
+    expect(featuredProjects.map((p) => p.id)).toEqual(['seeker', 'minishift', 'duopolis', 'campsite', 'retiremate']);
   });
 
-  it('lists the eight other live products', () => {
-    expect(moreProjects.map((p) => p.id).sort()).toEqual(
-      ['docketeer', 'looplens', 'noticekit', 'rdlog', 'subbiecheck', 'tagregister', 'tallyproof', 'vestline'].sort(),
-    );
+  it('links Minishift to its Campsite Studios address', () => {
+    expect(featuredProjects.find((p) => p.id === 'minishift')!.url).toBe('https://minishift.campsitestudios.net');
+  });
+
+  it('names RetireMate as a UNSW team project, says which part was his, and carries its disclaimer', () => {
+    const retiremate = featuredProjects.find((p) => p.id === 'retiremate')!;
+    expect(retiremate.label).toMatch(/UNSW team project/);
+    expect(retiremate.label).toMatch(/Super Consumers Australia/);
+    expect(retiremate.line).toMatch(/I built the working app/);
+    expect(retiremate.line).toMatch(/not financial advice/);
+    expect(retiremate.url).toBeUndefined();
   });
 
   it('gives every project an https link or says why it has none', () => {

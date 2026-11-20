@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/Hero.astro"
+        ],
+        "createdAt": "2026-11-20T13:34:34.268Z",
+        "reason": "user confirmed: Danny chose E3 iridescent pearl gradient for the hero title on 21 Nov 2026"
+      }
+    ]
+  }
+}

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { getSceneState, setSceneState, subscribeScene } from './store';
-import { resyncStory } from './useScrollStory';
 
 const TAKEN_OVER = ['header', 'main', 'footer', '.skip'];
 
@@ -28,7 +27,6 @@ export function usePlayTakeover(): () => void {
         for (const el of document.querySelectorAll<HTMLElement>(selector)) el.inert = playing;
       }
       if (!playing) {
-        resyncStory();
         const back = trigger.current ?? document.querySelector<HTMLElement>('[data-play-enter]');
         back?.focus({ preventScroll: true });
       }

@@ -47,9 +47,3 @@ export interface HeroEdge {
   from: string;
   to: string;
 }
-
-/** One caption per story step; the clusters step lights each cluster in turn as it scrolls past. */
-export interface StoryCaption {
-  stage: 'pullback' | 'clusters' | 'map';
-  text: string;
-}

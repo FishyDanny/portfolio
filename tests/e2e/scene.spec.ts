@@ -67,15 +67,12 @@ test('does not fire a burst of signals after the tab comes back', async ({ page 
   expect(after - before).toBeLessThanOrEqual(visibleSeconds + 0.05);
 });
 
-test('keeps the skills list on the violet tank, not the white page', async ({ page }) => {
+test('puts the skills list on its own solid violet tank, below the backdrop', async ({ page }) => {
   await sceneReady(page);
   await page.locator('#skills').scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   const background = await page.locator('#skills').evaluate((el) => getComputedStyle(el).backgroundColor);
   const [r, g, b, a = 1] = (background.match(/[\d.]+/g) ?? []).map(Number);
   expect({ r, g, b }).toEqual({ r: 23, g: 11, b: 64 });
-  expect(a).toBeGreaterThanOrEqual(0.85);
-  await expect
-    .poll(() => page.locator('#scene-canvas').evaluate((el) => Number(getComputedStyle(el).opacity)))
-    .toBeGreaterThan(0.99);
+  expect(a).toBe(1);
 });

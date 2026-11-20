@@ -1,138 +1,343 @@
 ---
-import { Image } from 'astro:assets';
-import headshot from '../assets/danny-headshot.png';
+const title = "hi, i'm danny";
+// Fairy dust around the name: position, size, colour and when each starts twinkling.
+const sparks = [
+  { left: '-3%', top: '12%', size: 18, colour: 'pink', delay: 0 },
+  { left: '21%', top: '-10%', size: 11, colour: 'mint', delay: 0.7 },
+  { left: '57%', top: '-6%', size: 14, colour: 'pink', delay: 1.4 },
+  { left: '97%', top: '14%', size: 16, colour: 'mint', delay: 0.35 },
+  { left: '86%', top: '88%', size: 11, colour: 'peach', delay: 1.9 },
+  { left: '9%', top: '90%', size: 13, colour: 'mint', delay: 1.1 },
+];
 ---
 
-<section data-stage="hero" id="top" class="hero">
+<section id="top" class="hero" aria-labelledby="hero-title">
   <div class="copy">
-    <h1 class="hello">hi, i'm Danny Li.</h1>
-    <p class="thesis">i make systems talk.</p>
-    <p class="support">
-      Software engineer in Sydney. I connect the platforms a business runs on, automate the work between them, and
-      build the apps people use on top.
-    </p>
-    <div class="who">
-      <Image
-        src={headshot}
-        alt="Danny Li, smiling, in a dark green shirt"
-        width={224}
-        height={224}
-        fit="cover"
-        position="top"
-        loading="eager"
-        fetchpriority="high"
-        data-photo="headshot"
-        class="photo"
-      />
-      <p><strong>Available now</strong><br />UNSW Computer Science and Actuarial Studies, 2025</p>
-    </div>
+    <h1 id="hero-title" class="hello" data-text={title}>
+      {title}
+      <span class="wire" aria-hidden="true"><span class="wire-fill"></span><span class="wire-dot"></span></span>
+      {
+        sparks.map((s) => (
+          <span
+            class="spark"
+            aria-hidden="true"
+            style={`left:${s.left};top:${s.top};--s:${s.size}px;--c:var(--pearl-${s.colour});--d:${s.delay}s`}
+          />
+        ))
+      }
+    </h1>
+    <p class="thesis">I make systems talk</p>
     <div class="actions">
-      <a class="primary" href="#skills">See my skills</a>
-      <a class="cv" href="/danny-li-cv.pdf" download>
+      <a class="primary" href="#work">See my projects</a>
+      <a class="ghost" href="#skills">See my skills</a>
+      <a class="ghost" href="/danny-li-cv.pdf" download>
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        Download CV <span class="cv-meta">(PDF)</span>
+        Download my CV <span class="meta">(PDF)</span>
       </a>
-      <a class="secondary" href="#play" data-play-enter>or play with them</a>
     </div>
+    <a class="play" href="#play" data-play-enter>or swim through the network</a>
   </div>
 </section>
 
+<script>
+  // The title's opening shimmer starts once the title font has arrived, so it never
+  // sweeps across the fallback font and then jumps.
+  const hero = document.getElementById('top');
+  const start = (): void => {
+    requestAnimationFrame(() => hero?.classList.add('go'));
+  };
+  void Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1200))]).then(start);
+</script>
+
 <style>
   .hero {
+    /* The pearl colours, deep enough to read on white (3:1 or better for large text). */
+    --pearl-pink: #d63b94;
+    --pearl-violet: #5b2ee6;
+    --pearl-mint: #12936a;
+    --pearl-peach: #e46a3c;
+    --pearl: linear-gradient(90deg, var(--pearl-pink), var(--pearl-violet), var(--pearl-mint), var(--pearl-peach), var(--pearl-pink));
+    /* One timing for the shimmer, the wire and the dot, so the three stay in step. */
+    --sweep-delay: 0.25s;
+    --sweep-time: 2.4s;
+    --sweep-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    /* When the opening has finished and the title settles into its drift and dust. */
+    --settle: calc(var(--sweep-delay) + var(--sweep-time));
     position: relative;
-    min-height: 100svh;
+    min-height: var(--hero-height);
     display: grid;
-    align-items: center;
-    padding: 7.5rem clamp(1rem, 6.6vw, 6rem) 4rem;
+    place-items: center;
+    text-align: center;
+    padding: 7rem clamp(1rem, 6.6vw, 6rem) 5rem;
   }
+  /* A soft white pool behind the words, so the network reads as a backdrop. */
   .hero::before {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
-    /* --ground is set by the scene as the page sinks into the tank (0 white, 1 tank). */
-    opacity: calc(1 - var(--ground, 0));
-    /* Keeps the drifting code out from under the nav and the copy column. */
     background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.94) 0, rgb(255 255 255 / 0.94) 5.5rem, rgb(255 255 255 / 0) 8rem),
-      linear-gradient(90deg, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.86) 36%, rgb(255 255 255 / 0) 47%);
-  }
-  .copy {
-    max-width: 38rem;
-    position: relative;
-    opacity: max(0, 1 - var(--ground, 0) * 1.5);
+      linear-gradient(180deg, rgb(255 255 255 / 0.94) 0, rgb(255 255 255 / 0) 7rem),
+      radial-gradient(ellipse 46rem 24rem at 50% 50%, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.72) 45%, rgb(255 255 255 / 0) 100%);
   }
   @media (max-width: 47.99rem) {
     .hero::before {
-      /* On a phone the graph sits behind the words, so the veil is even and lighter. */
-      background: linear-gradient(180deg, rgb(255 255 255 / 0.94) 0, rgb(255 255 255 / 0.94) 5rem, rgb(255 255 255 / 0.74) 9rem);
+      background:
+        linear-gradient(180deg, rgb(255 255 255 / 0.94) 0, rgb(255 255 255 / 0) 6rem),
+        radial-gradient(ellipse 30rem 26rem at 50% 50%, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.78) 55%, rgb(255 255 255 / 0.3) 100%);
     }
   }
-  .hello {
-    font-size: clamp(1.6rem, 2.9vw, 2.6rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin: 0 0 0.6rem;
-  }
-  .thesis {
-    font-size: clamp(3.4rem, 8.6vw, 6rem);
-    font-weight: 800;
-    font-variation-settings: 'opsz' 96;
-    line-height: 0.94;
-    letter-spacing: -0.04em;
-    margin: 0;
-  }
-  .support {
-    font-size: clamp(1.05rem, 1.45vw, 1.3rem);
-    line-height: 1.5;
-    color: var(--ink-soft);
-    max-width: 34ch;
-    margin: 1.75rem 0 0;
-  }
-  .who {
+  .copy {
+    position: relative;
+    width: 100%;
+    max-width: 52rem;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 1rem;
-    margin-top: 2rem;
   }
-  .photo {
-    width: clamp(4.5rem, 7vw, 5.5rem);
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 1.4rem;
-    box-shadow:
-      0 0 0 3px var(--paper),
-      0 0 0 5px var(--violet);
-    flex: none;
-  }
-  .who p {
+
+  /* The title: pearl colours (E3) from the first frame. */
+  .hello {
+    position: relative;
+    display: inline-block;
     margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    color: var(--ink-soft);
+    padding: 0.04em 0.16em 0.14em;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(4rem, 12.5vw, 9.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    background-image: var(--pearl);
+    background-size: 300% 100%;
+    background-position: 0% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .who strong {
-    color: var(--ink);
-    font-weight: 650;
+  /* The shimmer (E2): the same words laid exactly over the title, carrying only a band of light. */
+  .hello::after {
+    content: attr(data-text) / '';
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    pointer-events: none;
+    background-image: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.95) 50%, transparent 58%);
+    background-size: 250% 100%;
+    background-position: 83.33% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+  }
+  /* The signal underline (E8), in the pearl colours. */
+  .wire {
+    position: absolute;
+    left: 0.16em;
+    right: 0.16em;
+    bottom: 0.04em;
+    height: 3px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wire-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background: var(--pearl);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  .wire-dot {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 0 3px var(--pearl-pink),
+      0 0 14px 5px rgb(18 147 106 / 0.35);
+  }
+  /* Fairy dust (E10). */
+  .spark {
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    background: var(--c);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Phase one plays once: shimmer, wire and dot together, on one timing. Phase two
+       (pearl drift and fairy dust) begins the moment it ends and carries on. */
+    :global(.go) .hello {
+      animation:
+        pearl-in var(--sweep-time) var(--sweep-ease) var(--sweep-delay) 1 both,
+        pearl-drift 10s ease-in-out var(--settle) infinite alternate;
+    }
+    :global(.go) .hello::after {
+      animation: sheen var(--sweep-time) linear var(--sweep-delay) 1 both;
+    }
+    :global(.go) .wire {
+      animation: wire-show var(--sweep-time) linear var(--sweep-delay) 1 both;
+    }
+    :global(.go) .wire-fill {
+      animation: wire-draw var(--sweep-time) linear var(--sweep-delay) 1 both;
+    }
+    :global(.go) .wire-dot {
+      animation: dot-run var(--sweep-time) linear var(--sweep-delay) 1 both;
+    }
+    :global(.go) .spark {
+      animation: twinkle 2.6s ease-in-out calc(var(--settle) + var(--d)) infinite;
+    }
+    /* Paused with the site's pause control: everything holds where it is. */
+    :global(html[data-motion-paused]) .hello,
+    :global(html[data-motion-paused]) .hello::after,
+    :global(html[data-motion-paused]) .hello * {
+      animation-play-state: paused;
+    }
+    /* With no scene there is no pause control, so the opening plays and then the title rests. */
+    :global(html[data-scene='off'] .go) .hello {
+      animation: pearl-in var(--sweep-time) var(--sweep-ease) var(--sweep-delay) 1 both;
+    }
+    :global(html[data-scene='off'] .go) .spark {
+      animation: none;
+      opacity: 0.85;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* The settled look, without movement: pearl colours where phase two begins, still dust. */
+    .hello {
+      background-position: 35% 0;
+    }
+    .spark {
+      opacity: 0.85;
+    }
+  }
+
+  /* The pearl colours move a third of the way during the opening... */
+  @keyframes pearl-in {
+    from {
+      background-position: 0% 0;
+    }
+    to {
+      background-position: 35% 0;
+    }
+  }
+  /* ...and the drift picks up from exactly there. */
+  @keyframes pearl-drift {
+    from {
+      background-position: 35% 0;
+    }
+    to {
+      background-position: 100% 0;
+    }
+  }
+  /* The shimmer, wire and dot share keyframe offsets and easing, so they stay level:
+     across the title by 85%, then the shimmer slips off the end as the wire fades. */
+  @keyframes sheen {
+    0% {
+      opacity: 0;
+      background-position: 83.33% 0;
+      animation-timing-function: var(--sweep-ease);
+    }
+    8% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+      background-position: 16.67% 0;
+      animation-timing-function: ease-out;
+    }
+    100% {
+      opacity: 0;
+      background-position: 0% 0;
+    }
+  }
+  @keyframes wire-show {
+    0% {
+      opacity: 0;
+    }
+    6% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes wire-draw {
+    0% {
+      transform: scaleX(0);
+      animation-timing-function: var(--sweep-ease);
+    }
+    85%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes dot-run {
+    0% {
+      left: 0%;
+      animation-timing-function: var(--sweep-ease);
+    }
+    85%,
+    100% {
+      left: 100%;
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.4) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1) rotate(45deg);
+    }
+  }
+
+  .thesis {
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+    letter-spacing: -0.005em;
+    color: var(--violet);
+    margin: 0.6rem 0 0;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.6rem;
-    margin-top: 2.2rem;
+    justify-content: center;
+    gap: 0.85rem 1rem;
+    margin-top: 2.4rem;
   }
-  .primary {
+  .primary,
+  .ghost {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     min-height: 3.25rem;
-    padding: 0 1.6rem;
+    padding: 0 1.5rem;
     border-radius: 0.85rem;
-    background: var(--ember);
-    color: var(--ink);
     font-weight: 700;
     font-size: 1.05rem;
+    color: var(--ink);
     text-decoration: none;
+  }
+  .primary {
+    background: var(--ember);
     box-shadow: 0 0.35rem 1.1rem rgb(255 122 26 / 0.3);
     transition:
       transform 0.25s var(--ease-out),
@@ -142,52 +347,34 @@ import headshot from '../assets/danny-headshot.png';
     transform: translateY(-2px);
     box-shadow: 0 0.6rem 1.5rem rgb(255 122 26 / 0.36);
   }
-  :global(html:not([data-scene='on'])) .secondary {
-    visibility: hidden;
-  }
-  .cv {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 3.25rem;
-    padding: 0 1.3rem;
-    border-radius: 0.85rem;
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--ink);
-    text-decoration: none;
+  .ghost {
     background: var(--paper);
     box-shadow: inset 0 0 0 2px var(--violet);
     transition: background-color 0.25s var(--ease-out);
   }
-  .cv:hover {
+  .ghost:hover {
     background: var(--lilac);
   }
-  .cv-meta {
+  .meta {
     font-weight: 500;
     color: var(--ink-soft);
   }
-  .secondary {
+  .play {
+    margin-top: 1.4rem;
     color: var(--violet);
     font-weight: 600;
     min-height: 2.75rem;
     display: inline-flex;
     align-items: center;
   }
-  @media (max-width: 47.99rem) {
-    .hero {
-      align-items: start;
-      padding-top: 6.5rem;
-    }
+  :global(html:not([data-scene='on'])) .play {
+    visibility: hidden;
+  }
+  @media (max-width: 30rem) {
     .actions {
       flex-direction: column;
       align-items: stretch;
-      text-align: center;
-    }
-    .primary,
-    .cv,
-    .secondary {
-      justify-content: center;
+      width: 100%;
     }
   }
 </style>

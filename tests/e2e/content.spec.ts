@@ -7,12 +7,12 @@ test.describe('page content', () => {
   });
 
   test('introduces Danny with the headline', async ({ page }) => {
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Danny Li');
-    await expect(page.getByText('i make systems talk.')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText("hi, i'm danny");
+    await expect(page.getByText('I make systems talk', { exact: true })).toBeVisible();
   });
 
   test('shows the headshot with alt text and fixed dimensions', async ({ page }) => {
-    const photo = page.locator('img[data-photo="headshot"]').first();
+    const photo = page.locator('img[data-photo="about"]').first();
     await expect(photo).toHaveAttribute('alt', /.+/);
     await expect(photo).toHaveAttribute('width', /\d+/);
     await expect(photo).toHaveAttribute('height', /\d+/);
@@ -63,21 +63,23 @@ test('does not scroll sideways at 320 px wide', async ({ page }) => {
 });
 
 test.describe('work section', () => {
-  test('features four projects, each with a screenshot and alt text', async ({ page }) => {
+  test('features five projects, each with a screenshot and alt text', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#work .feature h3')).toHaveText(['Seeker', 'Minishift', 'Duopolis', 'Campsite Studios']);
+    await expect(page.locator('#work .feature h3')).toHaveText(['Seeker', 'Minishift', 'Duopolis', 'Campsite Studios', 'RetireMate']);
     const shots = page.locator('#work .feature img');
-    await expect(shots).toHaveCount(4);
+    await expect(shots).toHaveCount(5);
     for (const alt of await shots.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt') ?? ''))) expect(alt.length).toBeGreaterThan(10);
     await expect(page.locator('#work .feature').filter({ hasText: 'Duopolis' })).toContainText('Built at Duo Tax');
     await expect(page.locator('#work .feature').filter({ hasText: 'Seeker' })).toContainText('demo data');
   });
 
-  test('lists eight more products with links and thumbnails', async ({ page }) => {
+  test('has no list of smaller products, and links Minishift to Campsite Studios', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#work .more li')).toHaveCount(8);
-    await expect(page.locator('#work .more li a[href^="https://"]')).toHaveCount(8);
-    await expect(page.locator('#work .more img')).toHaveCount(8);
+    await expect(page.locator('#work .more')).toHaveCount(0);
+    await expect(page.locator('#work').getByText("more i've shipped")).toHaveCount(0);
+    const minishift = page.locator('#work .feature').filter({ has: page.locator('h3', { hasText: /^Minishift$/ }) });
+    await expect(minishift.locator('a.visit')).toHaveAttribute('href', 'https://minishift.campsitestudios.net');
+    await expect(page.locator('#work a[href*="s72-minishift"]')).toHaveCount(0);
   });
 });
 
@@ -85,7 +87,7 @@ test('offers the CV as a PDF from the hero and the contact section', async ({ pa
   await page.goto('/');
   const hero = page.locator('#top a[href="/danny-li-cv.pdf"]');
   await expect(hero).toBeVisible();
-  await expect(hero).toContainText('Download CV');
+  await expect(hero).toContainText('Download my CV');
   await expect(page.locator('#contact a[href="/danny-li-cv.pdf"]')).toHaveCount(1);
   const response = await request.get('/danny-li-cv.pdf');
   expect(response.status()).toBe(200);

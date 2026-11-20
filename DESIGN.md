@@ -1,6 +1,6 @@
 ---
 name: Danny Li
-description: A working signal network on a white page that sinks into a violet tank.
+description: A working signal network behind a white hero, above a violet tank.
 colors:
   paper: "#ffffff"
   ink: "#1b1035"
@@ -23,35 +23,31 @@ colors:
   focus-on-tank: "#ffb27a"
 typography:
   display:
-    fontFamily: "'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif"
-    fontSize: "clamp(3.4rem, 8.6vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 0.94
-    letterSpacing: "-0.04em"
-    fontVariation: "'opsz' 96"
-  greeting:
-    fontFamily: "'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif"
-    fontSize: "clamp(1.6rem, 2.9vw, 2.6rem)"
-    fontWeight: 700
-    letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif"
-    fontSize: "clamp(2.2rem, 4.6vw, 3.6rem)"
-    fontWeight: 800
+    fontFamily: "'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', serif"
+    fontStyle: italic
+    fontSize: "clamp(4rem, 12.5vw, 9.5rem)"
+    fontWeight: 500
     lineHeight: 1
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.01em"
+  subtitle:
+    fontFamily: "'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', serif"
+    fontStyle: italic
+    fontSize: "clamp(1.7rem, 3.2vw, 2.6rem)"
+    fontWeight: 500
+  headline:
+    fontFamily: "'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', serif"
+    fontStyle: italic
+    fontSize: "clamp(2.6rem, 5.4vw, 4.4rem)"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "-0.01em"
   closing:
-    fontFamily: "'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif"
-    fontSize: "clamp(2.6rem, 7vw, 5.5rem)"
-    fontWeight: 800
+    fontFamily: "'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', serif"
+    fontStyle: italic
+    fontSize: "clamp(3rem, 8vw, 6.4rem)"
+    fontWeight: 500
     lineHeight: 0.95
-    letterSpacing: "-0.04em"
-  caption:
-    fontFamily: "'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif"
-    fontSize: "clamp(1.9rem, 3.6vw, 3.1rem)"
-    fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.01em"
   title:
     fontFamily: "'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif"
     fontSize: "1.35rem"
@@ -160,18 +156,18 @@ components:
 
 **Creative North Star: "The Signal Tank"**
 
-The page is a working signal network. Purple structure (wires, ringed nodes, drifting code, a school of flat violet fish) sits on a pure white ground, and one orange signal fires through it in sequence, carried by an orange fish. As the visitor scrolls, the white page sinks into a deep violet tank and the small pipeline turns out to be one corner of a much larger map. The world demonstrates connecting systems rather than describing it.
+The page is a working signal network. Purple structure (wires, ringed nodes, drifting code, a school of flat violet fish) sits on a pure white ground behind the hero, faded to a backdrop, and one orange signal fires through it in sequence, carried by an orange fish. Below the hero the page meets a deep violet tank at a water line. Play mode turns the backdrop into the whole screen, on the tank, for the visitor to swim through. The world demonstrates connecting systems rather than describing it.
 
-Density is low and the type is loud: a heavy, tightly tracked grotesque in lowercase for the hero line and section headings, plain sentence case for everything a visitor reads to learn something. Depth comes from the 3D scene, from veils and scrims that keep text readable over it, and from the change of ground, not from stacked cards. Motion is the content. The drifting code and the ambient fish are the standing ambient layer; every other moving thing carries or depicts a signal, and all of it can be paused.
+Density is low and the titles are delicate: a thin, high-contrast italic serif for the hero, its subtitle and every section heading, against a sturdy grotesque for everything a visitor reads to learn something. The hero title carries the pearl colours and a one-time opening shimmer (the Title Sequence below). Depth comes from the 3D scene, from veils and scrims that keep text readable over it, and from the change of ground, not from stacked cards. Motion is the content. The drifting code and the ambient fish are the standing ambient layer; every other moving thing carries or depicts a signal, and all of it can be paused.
 
 The owner pinned the core of this world, and those decisions are binding: the palette (white and purple primary, orange as the live-signal accent), the motifs (drifting code, fish, a node network firing in sequence, Apple-style scroll-driven reveals), the Signal Graph hero, and play mode as a second state of the same scene. The world refuses the dark neon terminal: the tank is deep violet with light violet type, not black with green or cyan.
 
 **Key Characteristics:**
 - Two grounds, paper and tank, with a paired colour for every role on each.
 - Violet is structure; orange is only what is live right now.
-- One heavy grotesque for all UI text; monospace only in the drifting code layer.
+- An italic serif for titles, one grotesque for all other text; monospace only in the drifting code layer.
 - Ringed nodes, even wires and flat low-poly fish as the shape vocabulary.
-- One 3D scene behind the whole page, seen three ways: hero, scroll story and play.
+- One 3D scene, seen two ways: a faded backdrop behind the hero, and play mode.
 
 ## Colors
 
@@ -183,7 +179,7 @@ A white and violet system that deepens to a near-black violet tank, with a singl
 
 ### Secondary
 - **Signal Orange** (ember): live signal on paper. The wire segment a signal is crossing, the signal fish, a node's fill and soft halo for a few seconds after it fires, the focused node's pulsing ring, the text selection highlight, and the one primary action on screen.
-- **Signal Orange on Tank** (ember-on-tank): the same role on the tank, lifted for contrast. The lit cluster's rings during the story, the player fish and its trail in play mode, the primary action in each tank state (Play mode, Exit play mode), the open skill's node dot, the proof card's skill name and the contact email.
+- **Signal Orange on Tank** (ember-on-tank): the same role on the tank, lifted for contrast. The player fish and its trail in play mode, the primary action in each tank state (Play mode, Exit play mode), the open skill's node dot, the proof card's skill name and the contact email.
 - **Ember Focus** (focus-on-tank): the keyboard focus ring on the tank, kept warm so it never reads as structure.
 
 ### Neutral
@@ -192,34 +188,34 @@ A white and violet system that deepens to a near-black violet tank, with a singl
 - **Soft Ink** (ink-soft): supporting copy, nav links and body paragraphs on paper.
 - **Wire Lilac** (line): wires on paper that have not fired yet, and the pause control's ring.
 - **Code Mist** (code): the drifting code layer on paper, faint enough to sit behind everything.
-- **Tank** (tank): the deep ground for the story, skills map, play mode and contact. Overlays on the tank use it at 0.92 to 0.94 alpha.
+- **Tank** (tank): the deep ground for the skills list, play mode and contact. Overlays on the tank use it at 0.92 to 0.94 alpha.
 - **Tank Line** (tank-line): wires and hairlines on the tank, skill-row dividers, and the fill of secondary controls in play mode.
-- **Tank Ink** (tank-ink): headings, captions and skill names on the tank.
+- **Tank Ink** (tank-ink): headings and skill names on the tank.
 - **Tank Soft** (tank-soft): supporting copy on the tank, proof sources, cluster labels in the scene, and the hollow skill-row node.
 - **Code on Tank** (code-on-tank), **Violet on Tank** (violet-on-tank), **Fish on Tank** (fish-on-tank) and **Deep Fish on Tank** (fish-deep-on-tank): the tank versions of the code layer, fired wires and rings, and the two fish tints.
 
 ### Named Rules
 **The Live Signal Rule.** Orange is spent only on what is live: a signal crossing a wire, the fish carrying it, a node that just fired or is touched or focused, the lit cluster, the visitor's fish in play mode, and one primary action per state. The one standing use is the small fish inside the brand mark, which is the signal fish itself. A heading, a divider, a background or a second action in the same state is never orange. This palette decision is pinned by the owner.
 
-**The Two Grounds Rule.** Every role has a paper colour and a tank colour, and the scene blends between them as the page sinks. Never put a paper colour on the tank or a tank colour on paper. Text on either ground meets 4.5:1, and focus rings meet 3:1 (the token tests enforce this).
+**The Two Grounds Rule.** Every role has a paper colour and a tank colour, and the scene blends between them as play mode opens and closes. Never put a paper colour on the tank or a tank colour on paper. Text on either ground meets 4.5:1, and focus rings meet 3:1 (the token tests enforce this).
 
 **The Ink on Orange Rule.** Text on an orange surface is always Ink Violet (ink), never white.
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque Variable (with system-ui, sans-serif)
+**Title Font:** Cormorant Garamond Variable, always italic (with Times New Roman, serif). Chosen by the owner on 21 November 2026.
+**Text Font:** Bricolage Grotesque Variable (with system-ui, sans-serif)
 **Label/Mono Font:** Martian Mono Variable (with ui-monospace, monospace), used only in the drifting code layer
 
-**Character:** One heavy, optically sized grotesque does every job, from a 6rem display line down to a 0.8rem node label, with tight negative tracking at the large sizes. The monospace is texture, not voice.
+**Character:** A thin, wispy italic serif speaks the titles; a sturdy, optically sized grotesque does every other job, from buttons down to a 0.8rem node label. The monospace is texture, not voice.
 
 ### Hierarchy
-- **Display** (800, clamp(3.4rem, 8.6vw, 6rem), 0.94, optical size 96): the one thesis line in the hero.
-- **Greeting** (700, clamp(1.6rem, 2.9vw, 2.6rem)): the hello line above the display line.
-- **Headline** (800, clamp(2.2rem, 4.6vw, 3.6rem), 1): section headings on paper and tank.
-- **Closing** (800, clamp(2.6rem, 7vw, 5.5rem), 0.95): the contact heading, the page's last big line.
-- **Caption** (800, clamp(1.9rem, 3.6vw, 3.1rem), 1.05): scroll-story captions over the map, max 30rem wide.
+- **Display** (Cormorant italic 500, clamp(4rem, 12.5vw, 9.5rem), 1): the hero title, "hi, i'm danny", in the pearl colours.
+- **Subtitle** (Cormorant italic 500, clamp(1.7rem, 3.2vw, 2.6rem)): "I make systems talk", in Signal Violet.
+- **Headline** (Cormorant italic 500, clamp(2.6rem, 5.4vw, 4.4rem), 1): section headings on paper and tank.
+- **Closing** (Cormorant italic 500, clamp(3rem, 8vw, 6.4rem), 0.95): the contact heading, the page's last big line.
 - **Title** (800, 1.35rem): cluster names in the skills list.
-- **Body** (400, 1.15rem, 1.6): paragraphs, max 62ch. Hero support copy runs a little smaller (clamp(1.05rem, 1.45vw, 1.3rem), 1.5, max 34ch).
+- **Body** (400, 1.15rem, 1.6): paragraphs, max 62ch.
 - **Body Small** (400, 0.95rem, 1.45): cluster blurbs, proof lines, the availability note.
 - **Label** (650, 0.8rem, 1): node labels in the scene. Cluster labels in the scene use 800 at 1.05rem.
 - **Code** (Martian Mono 400): drawn into the scene's code texture only.
@@ -227,17 +223,20 @@ A white and violet system that deepens to a near-black violet tank, with a singl
 Interface text (buttons, nav, skill names) uses 600 to 700 at about 1 to 1.05rem.
 
 ### Named Rules
-**The Lowercase Voice Rule.** The hero lines, the section headings and the nav are lowercase. Captions, body, buttons and labels are sentence case. A name keeps its capitals ("Danny Li").
+**The Lowercase Voice Rule.** The hero title, the section headings and the nav are lowercase. The hero subtitle, body, buttons and labels are sentence case, as the owner wrote them. A name keeps its capitals ("Danny Li"), except in the hero title.
+
+**The Title Sequence.** The hero title is the one place colour runs through type. It plays once: a band of light (the shimmer) sweeps across the title while a wire draws under it with a dot riding its leading edge, all three on one timing and easing so they stay level, in the pearl colours (pink, violet, mint, peach). Then the shimmer and wire fade, the pearl colours drift slowly back and forth from exactly where the opening left them, and small four-point stars twinkle around the name. It waits for the title font before it starts, holds still with the site's pause control, shows the settled state without movement under reduced motion, and rests after the opening when the scene (and so the pause control) is unavailable. Gradient text is allowed here and nowhere else.
+
+**The One Italic Rule.** Cormorant Garamond appears only as titles, and only in italic. Body, buttons and labels stay in the grotesque.
 
 **The One Mono Rule.** Martian Mono appears only in the drifting code layer. No button, label or heading is set in it.
 
 ## Layout
 
-The page is one column of sections over a fixed, full-viewport 3D canvas. Content sits inside a horizontal gutter (clamp(1rem, 6.6vw, 6rem)) shared by the nav, hero, story, skills, About and contact, so every left edge lines up. Sections breathe at 6rem to 7rem of vertical padding.
+The page is one column of sections. The 3D canvas sits behind the hero only, as tall as the hero (the larger of 100svh and 36rem), and scrolls away with it; play mode makes it fixed and full screen. Content sits inside a horizontal gutter (clamp(1rem, 6.6vw, 6rem)) shared by the nav, hero, skills, About and contact, so every left edge lines up. Sections breathe at 6rem to 7rem of vertical padding.
 
-The hero fills the first screen (100svh). On desktop the copy column is capped at 38rem on the left, and the live graph fills the right. A white veil over the nav band and the copy column keeps the drifting code from competing with the words. On phones (below 48rem) the copy stacks over the graph, which sits behind it under an even white veil, and the actions stretch to full width.
+The hero fills the first screen and is centred: the title, the subtitle, three actions in a row (See my projects, See my skills, Download my CV) and the quiet play link, in a column capped at 52rem. The whole map sits behind it as a backdrop at half opacity, all of it in view on a wide screen and its middle covering a tall phone screen, under a soft white pool centred on the words. Under 30rem the actions stack to full width. The pause control sits in the hero's bottom right corner and scrolls away with it.
 
-The scroll story is a column of tall steps (130svh for the pullback, 60svh per cluster, 97svh for the full map) whose heights match the scene's story bands, so the caption on screen and the scene always agree. Inactive captions drop to half opacity. A tank scrim fades in from the left behind the captions on desktop, and covers the whole canvas on phones.
 
 The skills list is an auto-fill grid of columns at least 16.5rem wide with a 2.75rem by 2.5rem gap. About is a two-column grid (photo up to 22rem, text up to 40rem) that stacks below 48rem.
 
@@ -245,7 +244,7 @@ Every interactive target is at least 2.75rem tall. Fixed controls respect safe-a
 
 ## Elevation & Depth
 
-Depth is environmental, not stacked. The 3D scene supplies real depth (code plane at the back, wires and nodes in the middle, fish in front), and the DOM stays mostly flat. Readability over the scene comes from veils and scrims in the ground colour, not from cards. The biggest depth move is the change of ground itself: as the story section enters, the white page blends into the tank, and below the first screen the page background is tank, so any unpainted frame still shows light text on a dark ground.
+Depth is environmental, not stacked. The 3D scene supplies real depth (code plane at the back, wires and nodes in the middle, fish in front), and the DOM stays mostly flat. Readability over the scene comes from veils and scrims in the ground colour, not from cards. The biggest depth move is the change of ground itself: the white hero meets the tank at a water line, and the tank surfaces again at the work section.
 
 Shadows are few and soft, and each one belongs to a specific element.
 
@@ -294,7 +293,7 @@ Confident and warm; one per state.
 - Sits over the hero with no bar or background. The mark is a violet ring around a small orange fish beside "danny li" in 800. Section links are lowercase, Soft Ink, 600; hover turns them violet and underlined. A skip link appears on focus as an ink pill.
 
 ### Signal Graph (signature, owner-pinned)
-The hero's live pipeline: platform nodes, a workflow node, then the stores and apps, wired in sequence. Signals fire left to right, one wire at a time (0.7s per wire with an in-out ease, then a 1.6s rest). An orange fish rides each signal, and each node it reaches glows for about three seconds. The same graph is one corner of the full skills map: the scroll story pulls the camera back, reveals the rest of the map, and lights each cluster's rings in turn. Node and cluster labels are plain DOM text in the page font, placed each frame so they never cover each other, a caption, the pause control or the visitor's fish. On paper the labels sit on white pills (0.95 alpha); on the tank, on tank pills (0.92 alpha).
+The hero's live pipeline: platform nodes, a workflow node, then the stores and apps, wired in sequence. Signals fire left to right, one wire at a time (0.7s per wire with an in-out ease, then a 1.6s rest). An orange fish rides each signal, and each node it reaches glows for about three seconds. The same graph is one corner of the full skills map, which is the hero's backdrop. The backdrop is wordless; node and cluster labels appear only in play mode, as plain DOM text in the page font, placed each frame so they never cover each other, the pause control, the play controls or the visitor's fish. The scene stops drawing while the hero is scrolled out of view. On paper the labels sit on white pills (0.95 alpha); on the tank, on tank pills (0.92 alpha).
 
 ### Play mode (signature, owner-pinned)
 A second state of the same scene, not a separate page. The canvas takes the screen and the page underneath goes inert. The visitor steers an orange fish (pointer, touch or arrow keys) and each skill it touches lights a 3px orange trail and fills the proof card. A top bar holds the title, a one-line hint and the orange exit action. Under reduced motion, steering is replaced by Previous and Next buttons.
@@ -306,7 +305,7 @@ A second state of the same scene, not a separate page. The canvas takes the scre
 - When WebGL is unavailable, a still SVG of the same graph replaces the scene, with 2px tank-line wires and ringed nodes.
 
 ### Motion
-State transitions use a long-tailed ease-out (cubic-bezier(0.16, 1, 0.3, 1)) at 0.2s to 0.9s; the camera follows the story with exponential smoothing rather than tweens. Scroll drives the story directly (pullback, then clusters, then the full map), in the manner of a product reveal. Under reduced motion the camera jumps instead of easing, the ground switches at the halfway point instead of blending, and inactive captions stay at full opacity.
+State transitions use a long-tailed ease-out (cubic-bezier(0.16, 1, 0.3, 1)) at 0.2s to 0.9s; the camera eases between the backdrop and play mode with exponential smoothing rather than tweens. In play mode the fish swims at up to 11 units a second (the map is about 27 across) and turns at 11 radians a second, slowing only in the last stretch. Under reduced motion the camera jumps instead of easing and the ground switches instead of blending.
 
 ## Do's and Don'ts
 

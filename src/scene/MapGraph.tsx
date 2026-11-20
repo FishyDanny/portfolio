@@ -3,7 +3,7 @@ import { memo, useMemo, useRef } from 'react';
 import { CircleGeometry, Color, type Group, type Mesh, type MeshBasicMaterial, RingGeometry } from 'three';
 import type { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import type { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
-import WireLine from './WireLine';
+import WireLine, { writeSegments } from './WireLine';
 import { palette } from '../styles/palette';
 import { heroEdges } from '../data/hero';
 import { sceneClock } from './clock';
@@ -33,6 +33,7 @@ function Edge({ edge }: { edge: GraphEdge }) {
   const lineRef = useRef<Line2>(null);
   const signalRef = useRef<Line2>(null);
   const colour = useMemo(() => new Color(), []);
+  const segment = useMemo(() => new Float32Array(6), []);
   const points = useMemo<[number, number, number][]>(() => [
     [a.x, a.y, a.z],
     [b.x, b.y, b.z],
@@ -49,10 +50,7 @@ function Edge({ edge }: { edge: GraphEdge }) {
       groundColour(colour, 'line', 'tank-line', ground);
     }
     material.color.copy(colour);
-    if (edge.heroIndex < 0) {
-      material.opacity = sceneClock.reveal * 0.55;
-      line.visible = sceneClock.reveal > 0.01;
-    }
+    if (edge.heroIndex < 0) material.opacity = 0.55;
 
     const signal = signalRef.current;
     if (!signal) return;
@@ -60,7 +58,13 @@ function Edge({ edge }: { edge: GraphEdge }) {
     signal.visible = active;
     if (active) {
       const k = easeInOut(firing.t);
-      signal.geometry.setPositions([a.x, a.y, a.z + 0.01, a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + 0.01]);
+      segment[0] = a.x;
+      segment[1] = a.y;
+      segment[2] = a.z + 0.01;
+      segment[3] = a.x + (b.x - a.x) * k;
+      segment[4] = a.y + (b.y - a.y) * k;
+      segment[5] = a.z + 0.01;
+      writeSegments(signal, segment, 1);
       (signal.material as LineMaterial).color.copy(paletteColour(ground > 0.5 ? 'ember-on-tank' : 'ember'));
     }
   });
@@ -84,7 +88,7 @@ const Node = memo(function Node({ node }: { node: GraphNode }) {
   const { x, y, z } = node.position;
 
   useFrame(() => {
-    const { ground, t, reveal } = sceneClock;
+    const { ground, t } = sceneClock;
     const fill = fillRef.current?.material as MeshBasicMaterial | undefined;
     const ring = ringRef.current?.material as MeshBasicMaterial | undefined;
     const port = portRef.current?.material as MeshBasicMaterial | undefined;
@@ -92,21 +96,15 @@ const Node = memo(function Node({ node }: { node: GraphNode }) {
     const focusMesh = focusRef.current;
     if (!groupRef.current || !fill || !ring || !port || !halo || !focusMesh) return;
 
-    const shown = node.inHero ? 1 : reveal;
-    groupRef.current.visible = shown > 0.01;
-    fill.opacity = shown;
-    ring.opacity = shown;
-    port.opacity = shown;
 
     const fired = lastFired.get(node.id);
     const glow = fired === undefined ? 0 : Math.max(0, 1 - (t - fired) / GLOW_DECAY);
     groundColour(colour, 'paper', 'tank', ground);
     fill.color.copy(colour).lerp(paletteColour(ground > 0.5 ? 'ember-on-tank' : 'ember'), glow > 0.55 ? 1 : 0);
     groundColour(ring.color, 'violet', 'violet-on-tank', ground);
-    if (node.cluster !== null && node.cluster === sceneClock.activeCluster) ring.color.copy(paletteColour('ember-on-tank'));
     port.color.copy(ring.color);
     halo.color.copy(paletteColour('ember'));
-    halo.opacity = 0.22 * glow * shown;
+    halo.opacity = 0.22 * glow;
     haloRef.current!.scale.setScalar(0.6 + 0.6 * glow);
 
     const focused = getSceneState().focusedSkillId === node.id;

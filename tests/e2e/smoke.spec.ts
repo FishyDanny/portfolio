@@ -9,6 +9,6 @@ test('home page loads with the name as its heading and no console errors', async
 
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Danny Li');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("hi, i'm danny");
   expect(errors).toEqual([]);
 });

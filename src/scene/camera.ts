@@ -42,10 +42,3 @@ export function frameBox(box: Box, aspect: number, framing: Framing): CameraPose
   const y = cy + (framing.yAt - 0.5) * visibleHeight;
   return { position: { x, y, z: distance }, target: { x, y, z: 0 } };
 }
-
-/** The hero framing: the pipeline in the right of a wide screen, or along the bottom of a tall one. */
-export function heroFraming(aspect: number): Framing {
-  return aspect >= 1
-    ? { widthShare: 0.47, xAt: 0.745, yAt: 0.52, margin: 1.4 }
-    : { widthShare: 0.92, xAt: 0.5, yAt: 0.33, margin: 1.2 };
-}

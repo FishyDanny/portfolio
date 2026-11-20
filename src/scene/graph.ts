@@ -50,7 +50,6 @@ function bounds(points: Vec3[]): { minX: number; maxX: number; minY: number; max
   };
 }
 
-export const heroBounds = bounds(graphNodes.filter((n) => n.inHero).map((n) => n.position));
 export const mapBounds = bounds(graphNodes.map((n) => n.position));
 
 export interface ClusterLabelPlacement {

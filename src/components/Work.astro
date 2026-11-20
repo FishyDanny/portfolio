@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { featuredProjects, moreProjects } from '../data/projects';
+import { featuredProjects } from '../data/projects';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.png', { eager: true });
 const imageFor = (name: string): ImageMetadata | undefined => files[`../assets/projects/${name}.png`]?.default;
@@ -10,7 +10,7 @@ const imageFor = (name: string): ImageMetadata | undefined => files[`../assets/p
 <section id="work" class="work" aria-labelledby="work-heading">
   <div class="intro">
     <h2 id="work-heading">selected work</h2>
-    <p>Four projects in depth, then the small products I've shipped.</p>
+    <p>Five projects, from a job-search engine to a client platform.</p>
   </div>
 
   <ol class="featured">
@@ -52,25 +52,6 @@ const imageFor = (name: string): ImageMetadata | undefined => files[`../assets/p
     }
   </ol>
 
-  <h3 class="more-heading">more i've shipped</h3>
-  <ul class="more">
-    {
-      moreProjects.map((project) => {
-        const image = imageFor(project.image);
-        return (
-          <li>
-            {image && <Image src={image} alt={project.alt} width={320} height={200} fit="cover" position="top" class="thumb" />}
-            <div>
-              <h4>
-                <a href={project.url}>{project.name}</a>
-              </h4>
-              <p>{project.line}</p>
-            </div>
-          </li>
-        );
-      })
-    }
-  </ul>
 </section>
 
 <style>
@@ -93,10 +74,12 @@ const imageFor = (name: string): ImageMetadata | undefined => files[`../assets/p
   }
   .intro h2 {
     margin: 0;
-    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    font-size: clamp(2.6rem, 5.4vw, 4.2rem);
     line-height: 1;
-    font-weight: 800;
-    letter-spacing: -0.035em;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
   .intro p {
     margin: 1rem 0 0;
@@ -218,56 +201,6 @@ const imageFor = (name: string): ImageMetadata | undefined => files[`../assets/p
     color: var(--violet);
   }
 
-  .more-heading {
-    margin: 7rem 0 0;
-    font-size: clamp(1.7rem, 3vw, 2.4rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-  .more {
-    list-style: none;
-    margin: 2rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
-    column-gap: 3rem;
-    border-top: 1px solid var(--line);
-  }
-  .more li {
-    display: grid;
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    gap: 1.1rem;
-    align-items: center;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .thumb {
-    width: 100%;
-    height: auto;
-    border-radius: 0.6rem;
-    box-shadow: 0 0 0 1px var(--line);
-  }
-  .more h4 {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 750;
-  }
-  .more h4 a {
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .more h4 a:hover,
-  .more h4 a:focus-visible {
-    color: var(--violet);
-    text-decoration: underline;
-  }
-  .more p {
-    margin: 0.3rem 0 0;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    color: var(--ink-soft);
-  }
-
   @media (max-width: 47.99rem) {
     .featured {
       padding-left: 0;
@@ -282,9 +215,6 @@ const imageFor = (name: string): ImageMetadata | undefined => files[`../assets/p
     }
     .feature.flip .shot {
       order: 0;
-    }
-    .more li {
-      grid-template-columns: 6.5rem minmax(0, 1fr);
     }
   }
   @media (prefers-reduced-motion: reduce) {

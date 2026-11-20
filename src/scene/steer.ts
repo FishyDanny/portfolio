@@ -6,6 +6,11 @@ export interface FishState {
   heading: number;
 }
 
+/** Per second, how much of the remaining distance the fish closes as it arrives. */
+const ARRIVAL_RATE = 6;
+/** The fish never swims slower than this, in world units a second, until it arrives. */
+const MIN_SPEED = 1.5;
+
 /** Turns the fish toward the target at a limited rate, then swims along its heading. */
 export function steer(fish: FishState, target: { x: number; y: number }, dt: number, maxSpeed: number, turnRate: number): FishState {
   const dx = target.x - fish.x;
@@ -16,8 +21,8 @@ export function steer(fish: FishState, target: { x: number; y: number }, dt: num
   const diff = Math.atan2(Math.sin(desired - fish.heading), Math.cos(desired - fish.heading));
   const maxTurn = turnRate * dt;
   const heading = fish.heading + Math.max(-maxTurn, Math.min(maxTurn, diff));
-  // Slow down near the target so the fish settles instead of circling it.
-  const step = Math.min(maxSpeed * dt, distance, Math.max(distance * 2.5, 0.5) * dt);
+  // Ease off only in the last stretch, so the fish settles instead of circling but never crawls.
+  const step = Math.min(maxSpeed * dt, distance, Math.max(distance * ARRIVAL_RATE, MIN_SPEED) * dt);
   return { x: fish.x + Math.cos(heading) * step, y: fish.y + Math.sin(heading) * step, heading };
 }
 

@@ -1,5 +1,5 @@
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Vector3 } from 'three';
 import { clusters } from '../data/skills';
 import { sceneClock } from './clock';
@@ -24,38 +24,29 @@ interface LabelItem {
   x: number;
   y: number;
   z: number;
-  inHero: boolean;
   /** Measured once the label is first on screen; 0 until then. */
   width: number;
   height: number;
 }
 
-/** How visible a label should be right now, from 0 to 1, before collisions are resolved. */
+/**
+ * How visible a label should be right now, from 0 to 1, before collisions are
+ * resolved. Behind the hero the map is a wordless backdrop; labels appear only
+ * in play mode.
+ */
 function labelOpacity(item: LabelItem, narrow: boolean): number {
   const state = getSceneState();
-  const reveal = sceneClock.reveal;
-  if (item.kind === 'cluster') return state.mode === 'play' ? 1 : reveal;
-  if (state.mode === 'play') {
-    if (!narrow) return 1;
-    const near = Math.hypot(item.x - player.x, item.y - LABEL_OFFSET - player.y) < NEAR_FISH;
-    return near || item.id === state.playSkillId ? 1 : 0;
-  }
-  if (state.stage === 'hero') {
-    // On a phone the pipeline sits behind the words, so its labels would only clash with them.
-    if (narrow) return 0;
-    return item.inHero ? 1 : 0;
-  }
-  // On a phone the story's captions sit over the map, so only cluster names are shown there.
-  if (narrow) return 0;
-  return item.inHero ? 1 : reveal;
+  if (state.mode !== 'play') return 0;
+  if (item.kind === 'cluster' || !narrow) return 1;
+  const near = Math.hypot(item.x - player.x, item.y - LABEL_OFFSET - player.y) < NEAR_FISH;
+  return near || item.id === state.playSkillId ? 1 : 0;
 }
 
 function priorityOf(item: LabelItem): number {
   const state = getSceneState();
   if (item.id === state.playSkillId || item.id === state.focusedSkillId) return 0;
   if (item.kind === 'cluster') return 1;
-  if (item.inHero) return 2;
-  return 3;
+  return 2;
 }
 
 function grow(rect: DOMRect, by: number): Rect {
@@ -70,6 +61,7 @@ function grow(rect: DOMRect, by: number): Rect {
 export default function Labels() {
   const { camera, size, gl } = useThree();
   const projected = useMemo(() => new Vector3(), []);
+  const hidden = useRef(false);
   const { layer, items } = useMemo(() => {
     const container = document.createElement('div');
     container.className = 'scene-labels';
@@ -79,14 +71,14 @@ export default function Labels() {
       element.dataset.node = node.id;
       element.textContent = node.label;
       container.appendChild(element);
-      return { element, id: node.id, kind: 'node', align: 'centre', x: node.position.x, y: node.position.y + LABEL_OFFSET, z: node.position.z, inHero: node.inHero, width: 0, height: 0 };
+      return { element, id: node.id, kind: 'node', align: 'centre', x: node.position.x, y: node.position.y + LABEL_OFFSET, z: node.position.z, width: 0, height: 0 };
     });
     for (const placement of clusterLabels) {
       const element = document.createElement('div');
       element.className = 'cluster-label';
       element.textContent = clusters.find((c) => c.id === placement.id)!.label;
       container.appendChild(element);
-      list.push({ element, id: `cluster:${placement.id}`, kind: 'cluster', align: placement.align, x: placement.x, y: placement.y, z: 0, inHero: false, width: 0, height: 0 });
+      list.push({ element, id: `cluster:${placement.id}`, kind: 'cluster', align: placement.align, x: placement.x, y: placement.y, z: 0, width: 0, height: 0 });
     }
     return { layer: container, items: list };
   }, []);
@@ -116,22 +108,24 @@ export default function Labels() {
     const narrow = size.width < NARROW_PX;
     const state = getSceneState();
 
+    // Nothing is labelled outside play mode, so skip the layout work entirely.
+    if (state.mode !== 'play') {
+      if (!hidden.current) {
+        for (const item of items) item.element.style.opacity = '0';
+        hidden.current = true;
+      }
+      return;
+    }
+    hidden.current = false;
+
     const obstacles: Rect[] = [];
     const pause = document.querySelector('.motion-toggle');
     if (pause) obstacles.push(grow(pause.getBoundingClientRect(), 8));
-    if (state.mode === 'story' && state.stage !== 'hero') {
-      for (const caption of document.querySelectorAll('#story .caption')) {
-        const r = caption.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < size.height) obstacles.push(grow(r, 14));
-      }
-    }
-    if (state.mode === 'play') {
-      projected.set(player.x, player.y, 0.8).project(camera);
-      const fx = ((projected.x + 1) / 2) * size.width;
-      const fy = ((1 - projected.y) / 2) * size.height;
-      obstacles.push({ left: fx - 34, top: fy - 24, width: 68, height: 48 });
-      for (const ui of document.querySelectorAll('.play-bar, .proof-card:not(:empty)')) obstacles.push(grow(ui.getBoundingClientRect(), 8));
-    }
+    projected.set(player.x, player.y, 0.8).project(camera);
+    const fx = ((projected.x + 1) / 2) * size.width;
+    const fy = ((1 - projected.y) / 2) * size.height;
+    obstacles.push({ left: fx - 34, top: fy - 24, width: 68, height: 48 });
+    for (const ui of document.querySelectorAll('.play-bar, .proof-card:not(:empty)')) obstacles.push(grow(ui.getBoundingClientRect(), 8));
 
     const visible: { item: LabelItem; opacity: number; left: number; top: number }[] = [];
     for (const item of items) {

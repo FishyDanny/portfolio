@@ -32,6 +32,8 @@
 
   --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --font-code: 'Martian Mono Variable', 'Martian Mono', ui-monospace, monospace;
+  /* Titles: the hero, its subtitle and every section heading. Always set in italic. */
+  --font-title: 'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

@@ -17,7 +17,7 @@ async function expectFallback(page: Page, errors: string[]): Promise<void> {
   await expect(page.locator('.map-svg')).toBeVisible();
   await expect(page.locator('[data-skill-id] button')).toHaveCount(33);
   await expect(page.locator('.proof')).toHaveCount(33);
-  const tankBackground = await page.locator('#story').evaluate((el) => getComputedStyle(el).backgroundColor);
+  const tankBackground = await page.locator('#skills').evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(tankBackground).not.toBe('rgba(0, 0, 0, 0)');
   expect(errors).toEqual([]);
 }

@@ -1,8 +1,13 @@
+import { useEffect } from 'react';
 import { setSceneState, useSceneState } from './store';
 
 /** A pause for all motion, always on screen while the scene runs. */
 export default function MotionControls() {
   const paused = useSceneState((s) => s.paused);
+  // The page's own animations (the hero title) hold still on the same switch.
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-motion-paused', paused);
+  }, [paused]);
   return (
     <button
       type="button"

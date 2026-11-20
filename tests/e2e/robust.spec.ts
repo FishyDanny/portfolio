@@ -5,11 +5,11 @@ async function sceneOn(page: Page): Promise<void> {
   await expect(page.locator('html')).toHaveAttribute('data-scene', 'on', { timeout: 15_000 });
 }
 
-async function scrollStoryTo(page: Page, share: number): Promise<void> {
+/** Scrolls within the hero, where the backdrop is still on screen and drawing. */
+async function scrollHeroTo(page: Page, share: number): Promise<void> {
   await page.evaluate((s) => {
-    const story = document.getElementById('story')!;
-    const top = story.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + s * story.offsetHeight - window.innerHeight / 2, behavior: 'instant' });
+    const hero = document.getElementById('top')!;
+    window.scrollTo({ top: s * (hero.offsetHeight - 80), behavior: 'instant' });
   }, share);
   await page.waitForTimeout(300);
 }
@@ -21,18 +21,17 @@ test.describe('scene robustness', () => {
     test.skip(info.project.name === 'no-webgl', 'needs WebGL');
   });
 
-  test('paused, the scene still follows the story without anything moving on its own', async ({ page }) => {
+  test('paused, the backdrop holds still on the white ground as the visitor scrolls', async ({ page }) => {
     await sceneOn(page);
     await page.getByRole('button', { name: 'Pause motion' }).click();
     const held = await sceneTime(page);
-    await scrollStoryTo(page, 0.25);
-    await scrollStoryTo(page, 0.5);
+    await scrollHeroTo(page, 0.3);
+    await scrollHeroTo(page, 0.6);
     await page.waitForTimeout(500);
     expect(await sceneTime(page)).toBe(held);
-    const state = await page.evaluate(() => ({ stage: window.__scene!.get().stage, gap: window.__scene!.cameraGap!(), ground: window.__scene!.ground!() }));
-    expect(state.stage).toBe('clusters');
+    const state = await page.evaluate(() => ({ gap: window.__scene!.cameraGap!(), ground: window.__scene!.ground!() }));
     expect(state.gap).toBeLessThan(0.01);
-    expect(state.ground).toBe(1);
+    expect(state.ground).toBe(0);
   });
 
   test('paused, play mode still lets the visitor steer and touch skills', async ({ page, isMobile }) => {
@@ -87,7 +86,7 @@ test.describe('reduced motion while scrolling', () => {
   test('scene time does not advance as the visitor scrolls', async ({ page }) => {
     await sceneOn(page);
     const start = await sceneTime(page);
-    for (const share of [0.1, 0.3, 0.5, 0.7, 0.9]) await scrollStoryTo(page, share);
+    for (const share of [0.1, 0.3, 0.5, 0.7, 0.9]) await scrollHeroTo(page, share);
     expect(await sceneTime(page)).toBe(start);
   });
 });

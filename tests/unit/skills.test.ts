@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { heroEdges, heroNodes } from '../../src/data/hero';
 import { clusters, skillEdges, skills } from '../../src/data/skills';
-import { storyCaptions } from '../../src/data/story';
 
 const EXCLUDED = /(C#|\bMySQL\b|\bOR-Tools\b|\bSHAP\b|computer vision|template matching|\bTFT\b|founder|discord)/i;
 const PLATFORM = /\b(YouTube|Meta|TikTok)\b/;
@@ -13,7 +12,6 @@ function allPublicText(): string[] {
     ...clusters.flatMap((c) => [c.label, c.blurb]),
     ...skills.flatMap((s) => [s.label, s.proof]),
     ...heroNodes.map((n) => n.label),
-    ...storyCaptions.map((c) => c.text),
   ];
 }
 
@@ -89,9 +87,5 @@ describe('hero graph', () => {
       expect(ids.has(edge.from), edge.from).toBe(true);
       expect(ids.has(edge.to), edge.to).toBe(true);
     }
-  });
-
-  it('has a caption for each of the three story steps', () => {
-    expect(storyCaptions.map((c) => c.stage)).toEqual(['pullback', 'clusters', 'map']);
   });
 });

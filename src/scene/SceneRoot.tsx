@@ -18,7 +18,6 @@ import PlayControls from './PlayControls';
 import PlayMode from './PlayMode';
 import { getSceneState, sceneIsStill, setSceneState, subscribeScene, useSceneState } from './store';
 import { usePlayTakeover } from './usePlayTakeover';
-import { useScrollStory } from './useScrollStory';
 import { setSceneAttribute } from './webgl';
 
 /**
@@ -50,8 +49,8 @@ function Clock() {
 }
 
 /**
- * Under reduced motion the scene only draws when something changes: the story
- * stage, a focus, a scroll or a resize. Nothing moves on its own.
+ * Under reduced motion the scene only draws when something changes: the mode,
+ * a focus, a scroll or a resize. Nothing moves on its own.
  */
 function RedrawOnChange() {
   const invalidate = useThree((s) => s.invalidate);
@@ -73,14 +72,17 @@ function RedrawOnChange() {
   return null;
 }
 
-/** Paints the page ground: white for the hero, the violet tank further down. */
+/** Paints the ground: white behind the hero, the violet tank in play mode. */
 function Ground() {
   const scene = useThree((s) => s.scene);
   const shared = useRef(-1);
-  useFrame(() => {
+  useFrame((_, delta) => {
+    const target = getSceneState().mode === 'play' ? 1 : 0;
+    if (sceneIsStill()) sceneClock.ground = target;
+    else sceneClock.ground += (target - sceneClock.ground) * (1 - Math.exp(-clampDelta(delta) * 6));
+    if (Math.abs(target - sceneClock.ground) < 0.002) sceneClock.ground = target;
     const background = scene.background as Color | null;
     if (background) groundColour(background, 'paper', 'tank', sceneClock.ground);
-    // The page reads the same value, so the hero's white veil and copy fade as the page sinks.
     if (Math.abs(shared.current - sceneClock.ground) > 0.005) {
       shared.current = sceneClock.ground;
       document.documentElement.style.setProperty('--ground', sceneClock.ground.toFixed(3));
@@ -104,15 +106,20 @@ function useDocumentLinks(): void {
     const onMotion = (): void => setSceneState({ reducedMotion: motionQuery.matches });
     onMotion();
     motionQuery.addEventListener('change', onMotion);
-    const stopStage = subscribeScene((state) => {
-      document.documentElement.dataset.stage = state.stage;
-    });
-    document.documentElement.dataset.stage = getSceneState().stage;
+    // The scene is a backdrop for the hero only, so it stops drawing once the hero is out of view.
+    const hero = document.getElementById('top');
+    const watcher = hero
+      ? new IntersectionObserver(([entry]) => {
+          const offscreen = !entry!.isIntersecting;
+          if (offscreen !== getSceneState().offscreen) setSceneState({ offscreen });
+        })
+      : null;
+    if (hero) watcher!.observe(hero);
     document.addEventListener('focusin', onFocusIn);
     document.addEventListener('focusout', onFocusOut);
     registerDebug({ get: getSceneState, firing: () => sceneClock.firing, time: () => sceneClock.t, ground: () => sceneClock.ground });
     return () => {
-      stopStage();
+      watcher?.disconnect();
       motionQuery.removeEventListener('change', onMotion);
       document.removeEventListener('focusin', onFocusIn);
       document.removeEventListener('focusout', onFocusOut);
@@ -124,8 +131,8 @@ export default function SceneRoot() {
   const paused = useSceneState((s) => s.paused);
   const reducedMotion = useSceneState((s) => s.reducedMotion);
   const mode = useSceneState((s) => s.mode);
+  const offscreen = useSceneState((s) => s.offscreen);
   useDocumentLinks();
-  useScrollStory();
   const exitPlay = usePlayTakeover();
   const narrow = window.matchMedia('(max-width: 47.99rem)').matches;
   const ui = document.getElementById('scene-ui');
@@ -143,7 +150,7 @@ export default function SceneRoot() {
     <Canvas
       flat
       dpr={[1, 1.75]}
-      frameloop={reducedMotion || (paused && mode !== 'play') ? 'demand' : 'always'}
+      frameloop={reducedMotion || (mode !== 'play' && (paused || offscreen)) ? 'demand' : 'always'}
       camera={{ fov: FOV_DEGREES, near: 0.1, far: 500, position: [0, -8, 30] }}
       gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
       onCreated={({ scene, gl }) => {

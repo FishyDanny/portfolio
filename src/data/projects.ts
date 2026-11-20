@@ -1,7 +1,6 @@
 /**
- * Projects shown in the work section. Featured copy follows the same rule as the
- * skills: only what the source supports. The smaller entries say no more than the
- * live product says about itself.
+ * Projects shown in the work section. The copy follows the same rule as the
+ * skills: only what the source supports.
  */
 export interface Project {
   id: string;
@@ -43,9 +42,9 @@ export const featuredProjects: Project[] = [
       'Hardened the Express server with Helmet, auth rate limiting and request ids.',
     ],
     stack: 'TypeScript, React, Express, PostgreSQL, Redis, Stripe',
-    url: 'https://s72-minishift-site.pages.dev',
+    url: 'https://minishift.campsitestudios.net',
     image: 'minishift',
-    alt: 'The Minishift website, showing a roster that breaks a labour limit being refused',
+    alt: 'The Minishift website: rostering for shift crews, beside a panel explaining why a shift is still open',
   },
   {
     id: 'duopolis',
@@ -61,7 +60,7 @@ export const featuredProjects: Project[] = [
   {
     id: 'campsite',
     name: 'Campsite Studios',
-    line: 'Where I build and ship small web apps for Australian small businesses, including the eight below.',
+    line: 'Where I build and ship small web apps for Australian small businesses, Minishift among them.',
     points: [
       'Wrote the standards, CI/CD workflow templates and delivery process every project starts from.',
       "Built and tested the studio's own Next.js site.",
@@ -71,71 +70,18 @@ export const featuredProjects: Project[] = [
     image: 'campsite',
     alt: 'The Campsite Studios homepage, with a map of its products',
   },
-];
-
-export const moreProjects: Project[] = [
   {
-    id: 'vestline',
-    name: 'Vestline',
-    line: 'Long service leave provisions under AASB 119, with state rules for all eight jurisdictions.',
-    url: 'https://vestline.campsitestudios.net',
-    image: 'vestline',
-    alt: 'Vestline calculating a long service leave provision',
-  },
-  {
-    id: 'tallyproof',
-    name: 'Tallyproof',
-    line: 'PDF bank statements to CSV in the browser, every row checked against the running balance.',
-    url: 'https://tallyproof.pages.dev',
-    image: 'tallyproof',
-    alt: 'Tallyproof, ready to convert a PDF bank statement',
-  },
-  {
-    id: 'looplens',
-    name: 'Loop Lens',
-    line: 'Runs a Claude Code loop under hard limits and shows why it stopped or went round again.',
-    url: 'https://looplens.campsitestudios.net',
-    image: 'looplens',
-    alt: 'Loop Lens showing the passes of an agent loop',
-  },
-  {
-    id: 'noticekit',
-    name: 'NoticeKit',
-    line: 'Australian rental notice dates, with the official source beside every step.',
-    url: 'https://noticekit.campsitestudios.net',
-    image: 'noticekit',
-    alt: 'NoticeKit working out a rental notice date',
-  },
-  {
-    id: 'docketeer',
-    name: 'Docketeer',
-    line: 'BAS document requests for bookkeepers: one private link per client, dated to lodgement.',
-    url: 'https://docketeer.campsitestudios.net',
-    image: 'docketeer',
-    alt: 'Docketeer listing document requests for a bookkeeping practice',
-  },
-  {
-    id: 'rdlog',
-    name: 'Rdlog',
-    line: 'R&D experiment records kept as the work happens, not reconstructed afterwards.',
-    url: 'https://rdlog.campsitestudios.net',
-    image: 'rdlog',
-    alt: 'Rdlog with a form for a new experiment record',
-  },
-  {
-    id: 'subbiecheck',
-    name: 'SubbieCheck',
-    line: 'Collects subcontractor insurance and licence documents and prints a Monday gate sheet.',
-    url: 'https://subbiecheck.campsitestudios.net',
-    image: 'subbiecheck',
-    alt: 'SubbieCheck showing which subcontractors are clear for site',
-  },
-  {
-    id: 'tagregister',
-    name: 'TagRegister',
-    line: 'An electrical test-and-tag register: record tests on a phone and print QR tag labels.',
-    url: 'https://tagregister.campsitestudios.net',
-    image: 'tagregister',
-    alt: 'TagRegister showing a passed electrical test tag',
+    id: 'retiremate',
+    name: 'RetireMate',
+    label: "UNSW team project for Super Consumers Australia's industry challenge",
+    line: 'Compares Australian super funds for a person, from fees, returns and risk. I built the working app. Educational, not financial advice.',
+    points: [
+      "Scores each fund's suitability against a person's age, risk profile and preferences.",
+      'Projects the balance at retirement with compound growth, inflation and a breakdown of the 15% contributions tax.',
+      'Meets WCAG 2.1 AA with screen reader and keyboard support, and needs no account: answers stay in the browser session.',
+    ],
+    stack: 'React, TypeScript, Vite, Tailwind CSS, Radix UI',
+    image: 'retiremate',
+    alt: "RetireMate's results page: super funds ranked by suitability for a demo profile",
   },
 ];

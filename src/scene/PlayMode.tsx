@@ -1,5 +1,5 @@
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { DoubleSide, type Mesh, type MeshBasicMaterial, Plane, Raycaster, Vector2, Vector3 } from 'three';
 import { skills } from '../data/skills';
 import { sceneClock } from './clock';
@@ -8,16 +8,21 @@ import { registerDebug } from './debug';
 import { clampDelta } from './firing';
 import { createFishGeometry } from './fishGeometry';
 import { mapLabelBounds, nodeById } from './graph';
-import { MAX_LINKS, TOUCH_RADIUS, clearLastTouched, getLastTouched, player, playInput, playLinks, resetPlay, touch } from './play';
+import { MAX_LINKS, TOUCH_RADIUS, clearLastTouched, getLastTouched, player, playInput, playLinks, playLinksVersion, resetPlay, touch } from './play';
 import { steer, touchedSkill } from './steer';
 import { getSceneState, useSceneState } from './store';
-import WireLine from './WireLine';
+import type { Line2 } from 'three/examples/jsm/lines/Line2.js';
+import WireLine, { writeSegments } from './WireLine';
 import { palette } from '../styles/palette';
 
 const playerGeometry = createFishGeometry();
 const skillPositions = new Map(skills.map((s) => [s.id, nodeById.get(s.id)!.position]));
-const MAX_SPEED = 5.5;
-const TURN_RATE = 5;
+/** The map is about 27 units across, so the fish crosses it in under three seconds. */
+const MAX_SPEED = 11;
+/** A polyline with room for every link; its segments are rewritten in place as links are made. */
+const LINK_POINTS: [number, number, number][] = Array.from({ length: MAX_LINKS + 1 }, () => [0, 0, 0]);
+const LINK_Z = 0.05;
+const TURN_RATE = 11;
 const KEY_DIRECTIONS: Record<string, [number, number]> = {
   ArrowRight: [1, 0],
   ArrowLeft: [-1, 0],
@@ -97,7 +102,9 @@ export default function PlayMode() {
   const reducedMotion = useSceneState((s) => s.reducedMotion);
   const active = mode === 'play';
   const fishRef = useRef<Mesh>(null);
-  const [links, setLinks] = useState<[string, string][]>([]);
+  const linksRef = useRef<Line2>(null);
+  const drawnVersion = useRef(-1);
+  const segments = useMemo(() => new Float32Array(MAX_LINKS * 6), []);
 
   usePointerSteering(active && !reducedMotion);
   useKeySteering(active && !reducedMotion);
@@ -105,7 +112,6 @@ export default function PlayMode() {
   useEffect(() => {
     if (!active) return;
     resetPlay(sceneClock.focusX, sceneClock.focusY);
-    setLinks([]);
   }, [active]);
 
   useEffect(() => {
@@ -126,10 +132,9 @@ export default function PlayMode() {
     const mesh = fishRef.current;
     if (!mesh) return;
     mesh.visible = active;
+    const wires = linksRef.current;
+    if (wires) wires.visible = active;
     if (!active) return;
-    sceneClock.ground = 1;
-    sceneClock.reveal = 1;
-    sceneClock.activeCluster = null;
 
     if (!getSceneState().reducedMotion) {
       let target = playInput.pointerTarget;
@@ -158,9 +163,18 @@ export default function PlayMode() {
       if (Math.hypot(p.x - player.x, p.y - player.y) > TOUCH_RADIUS) clearLastTouched();
     }
     const hit = touchedSkill(player, skillPositions, TOUCH_RADIUS, getLastTouched());
-    if (hit) {
-      touch(hit);
-      setLinks([...playLinks]);
+    if (hit) touch(hit);
+
+    // Links change only on a touch, so the wire is rewritten then and not every frame.
+    if (wires && drawnVersion.current !== playLinksVersion.value) {
+      drawnVersion.current = playLinksVersion.value;
+      const shown = playLinks.slice(-MAX_LINKS);
+      shown.forEach(([a, b], i) => {
+        const pa = nodeById.get(a)!.position;
+        const pb = nodeById.get(b)!.position;
+        segments.set([pa.x, pa.y, LINK_Z, pb.x, pb.y, LINK_Z], i * 6);
+      });
+      writeSegments(wires, segments, shown.length);
     }
 
     mesh.position.set(player.x, player.y, 0.8);
@@ -173,22 +187,7 @@ export default function PlayMode() {
       <mesh ref={fishRef} geometry={playerGeometry} scale={0.85} visible={false}>
         <meshBasicMaterial vertexColors side={DoubleSide} />
       </mesh>
-      {active &&
-        links.slice(-MAX_LINKS).map(([a, b], i) => {
-          const pa = nodeById.get(a)!.position;
-          const pb = nodeById.get(b)!.position;
-          return (
-            <WireLine
-              key={`${a}-${b}-${i}-${links.length}`}
-              points={[
-                [pa.x, pa.y, 0.05],
-                [pb.x, pb.y, 0.05],
-              ]}
-              width={3}
-              colour={palette['ember-on-tank']}
-            />
-          );
-        })}
+      <WireLine ref={linksRef} points={LINK_POINTS} width={3} colour={palette['ember-on-tank']} visible={false} />
     </>
   );
 }

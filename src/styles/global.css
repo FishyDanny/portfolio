@@ -1,5 +1,6 @@
 @import '@fontsource-variable/bricolage-grotesque/opsz.css';
 @import '@fontsource-variable/martian-mono/index.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 @import './tokens.css';
 @import 'tailwindcss';
 
@@ -20,6 +21,7 @@
   --color-ember-on-tank: var(--ember-on-tank);
   --font-display: var(--font-display);
   --font-code: var(--font-code);
+  --font-title: var(--font-title);
 }
 
 @layer base {

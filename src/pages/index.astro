@@ -4,7 +4,6 @@ import About from '../components/About.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import SkillsList from '../components/SkillsList.astro';
-import Story from '../components/Story.astro';
 import Work from '../components/Work.astro';
 import SceneShell from '../scene/SceneShell';
 import { getImage } from 'astro:assets';
@@ -68,7 +67,6 @@ const shareImage = new URL((await getImage({ src: headshot, width: 600, height: 
 
     <main>
       <Hero />
-      <Story />
       <SkillsList />
       <Work />
       <About />
@@ -79,62 +77,41 @@ const shareImage = new URL((await getImage({ src: headshot, width: 600, height: 
 </html>
 
 <style is:global>
+  :root {
+    /* The scene is a backdrop for the first screen only. */
+    --hero-height: max(100svh, 36rem);
+  }
   #scene-canvas {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--hero-height);
     z-index: 0;
+    overflow: hidden;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.9s var(--ease-out);
   }
+  /* Behind the hero the scene is a backdrop, so it sits well back from the words. */
   html[data-scene='on'] #scene-canvas {
-    opacity: 1;
+    opacity: 0.5;
   }
   @media (prefers-reduced-motion: reduce) {
-    #scene-canvas,
-    #scene-canvas::after {
+    #scene-canvas {
       transition: none;
     }
-  }
-  @media (max-width: 47.99rem) {
-    html[data-scene='on'][data-stage='hero'] #scene-canvas {
-      opacity: 0.8;
-    }
-  }
-  /* Behind the skills list the map stays visible but recedes under a mostly opaque tank. */
-  html[data-scene='on'] #skills {
-    background: rgb(23 11 64 / 0.94);
-  }
-  html[data-scene-dim] #scene-canvas .scene-labels {
-    opacity: 0;
   }
   #scene-canvas .scene-labels {
     transition: opacity 0.4s var(--ease-out);
   }
-  /* A soft tank-coloured scrim keeps the story captions readable over the map. */
-  #scene-canvas::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.6s var(--ease-out);
-    background: linear-gradient(90deg, rgb(23 11 64 / 0.86) 0%, rgb(23 11 64 / 0.7) 30%, rgb(23 11 64 / 0) 46%);
-  }
-  html[data-scene='on']:is([data-stage='pullback'], [data-stage='clusters'], [data-stage='map']) #scene-canvas::after {
-    opacity: 1;
-  }
-  @media (max-width: 47.99rem) {
-    #scene-canvas::after {
-      background: rgb(23 11 64 / 0.58);
-    }
-  }
   .motion-toggle {
     all: unset;
     box-sizing: border-box;
-    position: fixed;
+    /* Sits in the corner of the hero, where the motion is; it scrolls away with it. */
+    position: absolute;
     right: max(1rem, env(safe-area-inset-right));
-    bottom: max(1rem, env(safe-area-inset-bottom));
+    top: calc(var(--hero-height) - 3.75rem);
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
@@ -154,8 +131,10 @@ const shareImage = new URL((await getImage({ src: headshot, width: 600, height: 
     outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
-  html:not([data-stage='hero']) .motion-toggle,
   html[data-mode='play'] .motion-toggle {
+    position: fixed;
+    top: auto;
+    bottom: max(1rem, env(safe-area-inset-bottom));
     color: var(--tank-ink);
     background: var(--tank);
     box-shadow: 0 0 0 2px var(--tank-line);
@@ -170,14 +149,14 @@ const shareImage = new URL((await getImage({ src: headshot, width: 600, height: 
     background: var(--tank);
   }
   html[data-mode='play'] #scene-canvas {
+    position: fixed;
+    inset: 0;
+    height: auto;
     z-index: 25;
     opacity: 1 !important;
     pointer-events: auto;
     touch-action: none;
     cursor: crosshair;
-  }
-  html[data-mode='play'] #scene-canvas::after {
-    opacity: 0 !important;
   }
   .play-ui {
     position: fixed;
@@ -320,15 +299,6 @@ const shareImage = new URL((await getImage({ src: headshot, width: 600, height: 
   .tank-section {
     background: var(--tank);
     color: var(--tank-ink);
-  }
-  /* Under the canvas, the page itself turns to tank below the first screen, so any
-     frame the scene has not painted (and any tool that cannot see WebGL) still
-     shows the story's light text on the dark ground it was designed for. */
-  html[data-scene='on'] body {
-    background: linear-gradient(180deg, var(--paper) 0, var(--paper) 100svh, var(--tank) 100svh);
-  }
-  html[data-scene='on'] .tank-section {
-    background: transparent;
   }
   .sr-only {
     position: absolute;

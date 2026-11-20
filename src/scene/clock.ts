@@ -1,6 +1,5 @@
 import { EDGE_SECONDS, REST_SECONDS, firingAt, type FiringFrame } from './firing';
 import { heroEdges } from '../data/hero';
-import type { ClusterId } from '../data/types';
 
 /**
  * Mutable per-frame values shared by the scene's components. They change every
@@ -17,10 +16,6 @@ export const sceneClock = {
   viewWidth: 30,
   viewHeight: 19,
   firing: { edgeIndex: 0, t: 0, cycle: 0 } as FiringFrame,
-  /** How much of the map beyond the hero pipeline is shown, 0 to 1. */
-  reveal: 0,
-  /** The cluster the story is showing, highlighted in the scene. */
-  activeCluster: null as ClusterId | null,
 };
 
 export function advanceClock(delta: number): void {

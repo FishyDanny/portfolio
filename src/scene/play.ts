@@ -6,7 +6,7 @@ import type { FishState } from './steer';
 import { setSceneState } from './store';
 
 /** How close the fish must swim to a node to touch it, in world units. */
-export const TOUCH_RADIUS = 0.8;
+export const TOUCH_RADIUS = 0.95;
 /** How many links between touched skills stay drawn. */
 export const MAX_LINKS = 14;
 
@@ -19,6 +19,8 @@ export const playInput = {
 };
 
 export const playLinks: [string, string][] = [];
+/** Bumped whenever playLinks changes, so the scene redraws the links only then. */
+export const playLinksVersion = { value: 0 };
 let previousTouched: string | null = null;
 let lastTouched: string | null = null;
 let stepIndex = -1;
@@ -30,6 +32,7 @@ export function resetPlay(startX: number, startY: number): void {
   playInput.pointerTarget = null;
   playInput.keys.clear();
   playLinks.length = 0;
+  playLinksVersion.value++;
   previousTouched = null;
   lastTouched = null;
   stepIndex = -1;
@@ -41,6 +44,7 @@ export function touch(id: string): void {
   if (previousTouched && previousTouched !== id) {
     playLinks.push([previousTouched, id]);
     if (playLinks.length > MAX_LINKS) playLinks.shift();
+    playLinksVersion.value++;
   }
   previousTouched = id;
   lastTouched = id;
