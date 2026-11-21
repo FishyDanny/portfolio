@@ -39,6 +39,13 @@ describe('projects data', () => {
     expect(featuredProjects.find((p) => p.id === 'seeker')!.label).toMatch(/demo data/i);
   });
 
+  it('links Seeker to its public demo, since its own address is a sign-in page', () => {
+    const seeker = featuredProjects.find((p) => p.id === 'seeker')!;
+    expect(seeker.demo).toBe('https://campsitestudios.net/projects#seeker');
+    expect(seeker.url).toBeUndefined();
+    for (const p of all) if (p.demo) expect(p.demo, p.id).toMatch(/^https:\/\//);
+  });
+
   it('never claims a founder title or a current role', () => {
     for (const p of all) {
       for (const text of textOf(p)) {

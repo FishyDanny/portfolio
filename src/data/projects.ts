@@ -13,6 +13,8 @@ export interface Project {
   points?: string[];
   stack?: string;
   url?: string;
+  /** A public demo to watch, for a project with no address of its own to visit. */
+  demo?: string;
   /** File name in src/assets/projects, without the extension. */
   image: string;
   alt: string;
@@ -29,6 +31,7 @@ export const featuredProjects: Project[] = [
       'Runs nightly on a Raspberry Pi, with a React dashboard for triaging roles and picking up documents.',
     ],
     stack: 'TypeScript, Playwright, React, Express',
+    demo: 'https://campsitestudios.net/projects#seeker',
     image: 'seeker',
     alt: 'The Seeker dashboard: a table of scored job roles for a demo profile',
   },
@@ -68,7 +71,7 @@ export const featuredProjects: Project[] = [
     stack: 'Next.js, TypeScript, Cloudflare, Playwright',
     url: 'https://campsitestudios.net',
     image: 'campsite',
-    alt: 'The Campsite Studios homepage, with a map of its products',
+    alt: 'The Campsite Studios homepage, with a plan of its two projects, Minishift and Seeker',
   },
   {
     id: 'retiremate',
