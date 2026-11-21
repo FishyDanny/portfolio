@@ -37,6 +37,14 @@ const imageFor = (name: string): ImageMetadata | undefined => files[`../assets/p
                 </ul>
               )}
               {project.stack && <p class="stack">Built with {project.stack}</p>}
+              {project.demo && (
+                <a class="visit" href={project.demo}>
+                  Watch the two-minute demo
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              )}
               {project.url && (
                 <a class="visit" href={project.url}>
                   Visit {project.url.replace('https://', '')}

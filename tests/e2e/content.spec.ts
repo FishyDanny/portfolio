@@ -73,6 +73,12 @@ test.describe('work section', () => {
     await expect(page.locator('#work .feature').filter({ hasText: 'Seeker' })).toContainText('demo data');
   });
 
+  test('links Seeker to its public demo on Campsite Studios', async ({ page }) => {
+    await page.goto('/');
+    const seeker = page.locator('#work .feature').filter({ has: page.locator('h3', { hasText: /^Seeker$/ }) });
+    await expect(seeker.getByRole('link', { name: /Watch the two-minute demo/ })).toHaveAttribute('href', 'https://campsitestudios.net/projects#seeker');
+  });
+
   test('has no list of smaller products, and links Minishift to Campsite Studios', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#work .more')).toHaveCount(0);
