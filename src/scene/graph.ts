@@ -1,7 +1,7 @@
 import { heroEdges, heroNodes } from '../data/hero';
 import { clusters, skillEdges, skills } from '../data/skills';
 import type { ClusterId } from '../data/types';
-import { clusterCentres, layoutHero, layoutMap, type Vec3 } from './layout';
+import { layoutHero, layoutMap, type Vec3 } from './layout';
 
 export interface GraphNode {
   id: string;
@@ -39,7 +39,6 @@ export const graphEdges: GraphEdge[] = [
 ];
 
 export const nodeById = new Map(graphNodes.map((n) => [n.id, n]));
-export const centres = clusterCentres(clusters, skills, map);
 
 function bounds(points: Vec3[]): { minX: number; maxX: number; minY: number; maxY: number } {
   return {
@@ -51,42 +50,3 @@ function bounds(points: Vec3[]): { minX: number; maxX: number; minY: number; max
 }
 
 export const mapBounds = bounds(graphNodes.map((n) => n.position));
-
-export interface ClusterLabelPlacement {
-  id: ClusterId;
-  x: number;
-  y: number;
-  /** Which way the text runs from its anchor, so names grow away from the map. */
-  align: 'left' | 'centre' | 'right';
-}
-
-/** The two corner clusters share the hero pipeline, so their names sit beside it. */
-const CORNER_LABELS: Partial<Record<ClusterId, ClusterLabelPlacement>> = {
-  integrations: { id: 'integrations', x: -8.3, y: -9.9, align: 'right' },
-  automation: { id: 'automation', x: -1.6, y: -14.3, align: 'centre' },
-};
-const LABEL_RADIUS = 4.4;
-
-/** Cluster names sit outside their ring of skills, on the side facing away from the map's centre. */
-export const clusterLabels: ClusterLabelPlacement[] = clusters.map((cluster) => {
-  const corner = CORNER_LABELS[cluster.id];
-  if (corner) return corner;
-  const centre = centres.get(cluster.id)!;
-  const length = Math.hypot(centre.x, centre.y) || 1;
-  const dx = centre.x / length;
-  const dy = centre.y / length;
-  return {
-    id: cluster.id,
-    x: centre.x + dx * LABEL_RADIUS,
-    y: centre.y + dy * LABEL_RADIUS,
-    align: dx > 0.3 ? 'left' : dx < -0.3 ? 'right' : 'centre',
-  };
-});
-
-/** Everything the full map shows, labels included, for framing the camera. */
-export const mapLabelBounds = {
-  minX: Math.min(mapBounds.minX, ...clusterLabels.map((l) => l.x)),
-  maxX: Math.max(mapBounds.maxX, ...clusterLabels.map((l) => l.x)),
-  minY: Math.min(mapBounds.minY, ...clusterLabels.map((l) => l.y)),
-  maxY: Math.max(mapBounds.maxY, ...clusterLabels.map((l) => l.y)),
-};

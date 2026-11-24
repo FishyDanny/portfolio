@@ -1,27 +1,19 @@
 import { useSyncExternalStore } from 'react';
 
 export interface SceneState {
-  /** 'story' is the backdrop behind the hero; 'play' hands the screen to the visitor's fish. */
-  mode: 'story' | 'play';
   /** True while the hero, and so the backdrop, is scrolled out of view. */
   offscreen: boolean;
-  focusedSkillId: string | null;
   paused: boolean;
   reducedMotion: boolean;
-  /** The skill the fish touched last in play mode. */
-  playSkillId: string | null;
 }
 
 type Listener = (state: SceneState) => void;
 
 let state: SceneState = {
-  mode: 'story',
   offscreen: false,
-  focusedSkillId: null,
   paused: false,
   // Read up front so the first frames already respect the visitor's setting.
   reducedMotion: typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true,
-  playSkillId: null,
 };
 const listeners = new Set<Listener>();
 

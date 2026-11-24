@@ -169,21 +169,6 @@
           "#efebff"
         ]
       },
-      "code-on-tank": {
-        "role": "neutral",
-        "displayName": "Code on Tank",
-        "canonical": "oklch(30.3% 0.129 284.9)",
-        "tonalRamp": [
-          "#0b002d",
-          "#240f5f",
-          "#3e3282",
-          "#5b53a7",
-          "#7b75cc",
-          "#9d98f3",
-          "#c3c2fd",
-          "#ecedfe"
-        ]
-      },
       "violet-on-tank": {
         "role": "neutral",
         "displayName": "Violet on Tank",
@@ -197,36 +182,6 @@
           "#a693fa",
           "#c8c0fc",
           "#eeecfe"
-        ]
-      },
-      "fish-on-tank": {
-        "role": "neutral",
-        "displayName": "Fish on Tank",
-        "canonical": "oklch(54.9% 0.185 286.2)",
-        "tonalRamp": [
-          "#0c002c",
-          "#260168",
-          "#421f9d",
-          "#5e46c3",
-          "#7d6aea",
-          "#9e95fe",
-          "#c4c2fd",
-          "#ededfe"
-        ]
-      },
-      "fish-deep-on-tank": {
-        "role": "neutral",
-        "displayName": "Deep Fish on Tank",
-        "canonical": "oklch(44.7% 0.191 282.6)",
-        "tonalRamp": [
-          "#0a002e",
-          "#23016c",
-          "#3c1fa1",
-          "#5747c8",
-          "#766cef",
-          "#9897fe",
-          "#c1c3fc",
-          "#ecedfe"
         ]
       },
       "ember": {

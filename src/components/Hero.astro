@@ -35,7 +35,6 @@ const sparks = [
         Download my CV <span class="meta">(PDF)</span>
       </a>
     </div>
-    <a class="play" href="#play" data-play-enter>or swim through the network</a>
   </div>
 </section>
 
@@ -47,6 +46,13 @@ const sparks = [
     requestAnimationFrame(() => hero?.classList.add('go'));
   };
   void Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1200))]).then(start);
+
+  // The drift and the dust repaint the title every frame, so they rest while it is scrolled away.
+  if (hero) {
+    new IntersectionObserver(([entry]) => {
+      hero.toggleAttribute('data-away', !entry!.isIntersecting);
+    }).observe(hero);
+  }
 </script>
 
 <style>
@@ -199,7 +205,9 @@ const sparks = [
     /* Paused with the site's pause control: everything holds where it is. */
     :global(html[data-motion-paused]) .hello,
     :global(html[data-motion-paused]) .hello::after,
-    :global(html[data-motion-paused]) .hello * {
+    :global(html[data-motion-paused]) .hello *,
+    .hero[data-away] .hello,
+    .hero[data-away] .hello * {
       animation-play-state: paused;
     }
     /* With no scene there is no pause control, so the opening plays and then the title rests. */
@@ -358,17 +366,6 @@ const sparks = [
   .meta {
     font-weight: 500;
     color: var(--ink-soft);
-  }
-  .play {
-    margin-top: 1.4rem;
-    color: var(--violet);
-    font-weight: 600;
-    min-height: 2.75rem;
-    display: inline-flex;
-    align-items: center;
-  }
-  :global(html:not([data-scene='on'])) .play {
-    visibility: hidden;
   }
   @media (max-width: 30rem) {
     .actions {

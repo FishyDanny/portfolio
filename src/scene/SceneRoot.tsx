@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Color } from 'three';
 import { palette } from '../styles/palette';
@@ -7,17 +7,12 @@ import { advanceClock, sceneClock } from './clock';
 import CodeLayer from './CodeLayer';
 import CameraRig from './CameraRig';
 import { FOV_DEGREES } from './camera';
-import { groundColour } from './colours';
 import { registerDebug } from './debug';
 import Fish from './Fish';
 import { clampDelta } from './firing';
-import Labels from './Labels';
 import MapGraph from './MapGraph';
 import MotionControls from './MotionControls';
-import PlayControls from './PlayControls';
-import PlayMode from './PlayMode';
 import { getSceneState, sceneIsStill, setSceneState, subscribeScene, useSceneState } from './store';
-import { usePlayTakeover } from './usePlayTakeover';
 import { setSceneAttribute } from './webgl';
 
 /**
@@ -28,10 +23,7 @@ function watchContext(canvas: HTMLCanvasElement): void {
   let timer = 0;
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
-    timer = window.setTimeout(() => {
-      if (getSceneState().mode === 'play') setSceneState({ mode: 'story' });
-      setSceneAttribute('off');
-    }, 1500);
+    timer = window.setTimeout(() => setSceneAttribute('off'), 1500);
   });
   canvas.addEventListener('webglcontextrestored', () => {
     window.clearTimeout(timer);
@@ -44,16 +36,14 @@ function Clock() {
   useFrame((_, delta) => {
     // Read every frame rather than tracked by event, so a missed visibilitychange can never let time run on.
     // Off screen the scene draws only on demand, and those frames must not move time on either.
-    const { offscreen, mode } = getSceneState();
-    if (!document.hidden && !sceneIsStill() && !(offscreen && mode !== 'play')) advanceClock(clampDelta(delta));
+    if (!document.hidden && !sceneIsStill() && !getSceneState().offscreen) advanceClock(clampDelta(delta));
   }, -2);
   return null;
 }
 
 /**
- * Under reduced motion the scene only draws when something changes: the mode,
- * a focus or a resize. Nothing moves on its own, and scrolling changes nothing
- * in the scene, so it does not redraw.
+ * While the scene is still (paused, reduced motion or scrolled away) it only
+ * draws when something changes: a setting or a resize.
  */
 function RedrawOnChange() {
   const invalidate = useThree((s) => s.invalidate);
@@ -73,36 +63,8 @@ function RedrawOnChange() {
   return null;
 }
 
-/** Paints the ground: white behind the hero, the violet tank in play mode. */
-function Ground() {
-  const scene = useThree((s) => s.scene);
-  const shared = useRef(-1);
-  useFrame((_, delta) => {
-    const target = getSceneState().mode === 'play' ? 1 : 0;
-    if (sceneIsStill()) sceneClock.ground = target;
-    else sceneClock.ground += (target - sceneClock.ground) * (1 - Math.exp(-clampDelta(delta) * 6));
-    if (Math.abs(target - sceneClock.ground) < 0.002) sceneClock.ground = target;
-    const background = scene.background as Color | null;
-    if (background) groundColour(background, 'paper', 'tank', sceneClock.ground);
-    if (Math.abs(shared.current - sceneClock.ground) > 0.005) {
-      shared.current = sceneClock.ground;
-      document.documentElement.style.setProperty('--ground', sceneClock.ground.toFixed(3));
-    }
-  });
-  return null;
-}
-
 function useDocumentLinks(): void {
   useEffect(() => {
-    const onFocusIn = (event: FocusEvent): void => {
-      const item = (event.target as Element | null)?.closest?.('[data-skill-id]');
-      const id = item?.getAttribute('data-skill-id') ?? null;
-      if (id !== getSceneState().focusedSkillId) setSceneState({ focusedSkillId: id });
-    };
-    const onFocusOut = (event: FocusEvent): void => {
-      const next = (event.relatedTarget as Element | null)?.closest?.('[data-skill-id]');
-      if (!next && getSceneState().focusedSkillId !== null) setSceneState({ focusedSkillId: null });
-    };
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMotion = (): void => setSceneState({ reducedMotion: motionQuery.matches });
     onMotion();
@@ -116,14 +78,10 @@ function useDocumentLinks(): void {
         })
       : null;
     if (hero) watcher!.observe(hero);
-    document.addEventListener('focusin', onFocusIn);
-    document.addEventListener('focusout', onFocusOut);
-    registerDebug({ get: getSceneState, firing: () => sceneClock.firing, time: () => sceneClock.t, ground: () => sceneClock.ground });
+    registerDebug({ get: getSceneState, firing: () => sceneClock.firing, time: () => sceneClock.t });
     return () => {
       watcher?.disconnect();
       motionQuery.removeEventListener('change', onMotion);
-      document.removeEventListener('focusin', onFocusIn);
-      document.removeEventListener('focusout', onFocusOut);
     };
   }, []);
 }
@@ -131,45 +89,36 @@ function useDocumentLinks(): void {
 export default function SceneRoot() {
   const paused = useSceneState((s) => s.paused);
   const reducedMotion = useSceneState((s) => s.reducedMotion);
-  const mode = useSceneState((s) => s.mode);
   const offscreen = useSceneState((s) => s.offscreen);
   useDocumentLinks();
-  const exitPlay = usePlayTakeover();
   const narrow = window.matchMedia('(max-width: 47.99rem)').matches;
   const ui = document.getElementById('scene-ui');
 
   return (
     <>
-    {ui &&
-      createPortal(
-        <>
-          <MotionControls />
-          <PlayControls onExit={exitPlay} />
-        </>,
-        ui,
-      )}
-    <Canvas
-      flat
-      dpr={[1, 1.75]}
-      frameloop={reducedMotion || (mode !== 'play' && (paused || offscreen)) ? 'demand' : 'always'}
-      camera={{ fov: FOV_DEGREES, near: 0.1, far: 500, position: [0, -8, 30] }}
-      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
-      onCreated={({ scene, gl }) => {
-        scene.background = new Color(palette.paper);
-        setSceneAttribute('on');
-        watchContext(gl.domElement);
-      }}
-    >
-      <Clock />
-      <RedrawOnChange />
-      <Ground />
-      <CameraRig />
-      <CodeLayer />
-      <MapGraph />
-      <Labels />
-      <Fish count={narrow ? 6 : 11} />
-      <PlayMode />
-    </Canvas>
+      {ui && createPortal(<MotionControls />, ui)}
+      <Canvas
+        flat
+        // The backdrop sits at half opacity behind the words, so extra sharpness is not worth the pixels.
+        dpr={[1, 1.25]}
+        frameloop={reducedMotion || paused || offscreen ? 'demand' : 'always'}
+        camera={{ fov: FOV_DEGREES, near: 0.1, far: 500, position: [0, -8, 30] }}
+        // The backdrop is faded to half opacity under a white pool, so on dense screens smoothing costs
+        // more than it shows (side by side at 2x, no difference was visible). Standard screens keep it.
+        gl={{ antialias: window.devicePixelRatio < 1.5, alpha: false, powerPreference: 'high-performance' }}
+        onCreated={({ scene, gl }) => {
+          scene.background = new Color(palette.paper);
+          setSceneAttribute('on');
+          watchContext(gl.domElement);
+        }}
+      >
+        <Clock />
+        <RedrawOnChange />
+        <CameraRig />
+        <CodeLayer />
+        <MapGraph />
+        <Fish count={narrow ? 6 : 11} />
+      </Canvas>
     </>
   );
 }

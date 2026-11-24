@@ -1,10 +1,9 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CanvasTexture, type Mesh, type MeshBasicMaterial, RepeatWrapping, SRGBColorSpace } from 'three';
+import { CanvasTexture, type Mesh, RepeatWrapping, SRGBColorSpace } from 'three';
 import { FOV_DEGREES } from './camera';
-import { sceneClock } from './clock';
 import { codeLines } from './codeLines';
-import { groundColour } from './colours';
+import { paletteColour } from './colours';
 import { sceneIsStill } from './store';
 
 const TEXTURE_WIDTH = 2048;
@@ -82,14 +81,13 @@ export default function CodeLayer() {
     mesh.scale.set(width, height, 1);
     texture.repeat.set(size.width / 1250, size.height / 620);
     if (!sceneIsStill()) texture.offset.y -= Math.min(rawDelta, 0.05) * 0.012;
-    groundColour((mesh.material as MeshBasicMaterial).color, 'code', 'code-on-tank', sceneClock.ground);
   });
 
   if (!texture) return null;
   return (
     <mesh ref={meshRef} renderOrder={-1}>
       <planeGeometry args={[1, 1]} />
-      <meshBasicMaterial map={texture} transparent depthWrite={false} />
+      <meshBasicMaterial map={texture} color={paletteColour('code')} transparent depthWrite={false} />
     </mesh>
   );
 }

@@ -5,11 +5,6 @@ async function sceneOn(page: Page): Promise<void> {
   await expect(page.locator('html')).toHaveAttribute('data-scene', 'on', { timeout: 15_000 });
 }
 
-const visibleNodeLabels = (page: Page): Promise<number> =>
-  page.evaluate(
-    () => [...document.querySelectorAll<HTMLElement>('#scene-canvas .node-label')].filter((el) => Number(getComputedStyle(el).opacity) > 0.05 && getComputedStyle(el.parentElement!).opacity !== '0').length,
-  );
-
 test('orange is kept for live signal: skill group headings are not orange', async ({ page }) => {
   await page.goto('/');
   const colour = await page.locator('#skills h3').first().evaluate((el) => getComputedStyle(el).color);
@@ -29,15 +24,13 @@ test('focus rings on the violet sections use the light focus colour', async ({ p
   expect(await link.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(255, 178, 122)');
 });
 
-test('the backdrop is wordless: no node or cluster labels outside play mode', async ({ page }, info) => {
+test('the backdrop is wordless and is never a game: no labels and no play mode', async ({ page }, info) => {
   test.skip(info.project.name === 'no-webgl', 'needs WebGL');
   await sceneOn(page);
   await page.waitForTimeout(800);
-  expect(await visibleNodeLabels(page)).toBe(0);
-  const clusterNames = await page.evaluate(
-    () => [...document.querySelectorAll<HTMLElement>('#scene-canvas .cluster-label')].filter((el) => Number(getComputedStyle(el).opacity) > 0.05).length,
-  );
-  expect(clusterNames).toBe(0);
+  await expect(page.locator('#scene-canvas .node-label, #scene-canvas .cluster-label')).toHaveCount(0);
+  await expect(page.locator('[data-play-enter]')).toHaveCount(0);
+  await expect(page.getByText(/play mode|swim through/i)).toHaveCount(0);
 });
 
 test('the scene sits behind the hero only and stops drawing once the hero scrolls away', async ({ page }, info) => {
@@ -148,6 +141,25 @@ test.describe('the hero title', () => {
     const states = await page.evaluate(() => document.querySelector('#top h1')!.getAnimations({ subtree: true }).map((a) => a.playState));
     expect(states.length).toBeGreaterThan(0);
     for (const state of states) expect(state).toBe('paused');
+  });
+
+  test('rests its drift and dust once the hero is scrolled away, and picks them up again on return', async ({ page }, info) => {
+    test.skip(info.project.name === 'no-webgl', 'checked once with the scene on');
+    await page.goto('/');
+    await expect(page.locator('#top')).toHaveClass(/go/);
+    const playStates = (): Promise<string[]> =>
+      page.evaluate(() =>
+        document
+          .querySelector('#top h1')!
+          .getAnimations({ subtree: true })
+          .filter((a) => a.effect?.getTiming().iterations === Infinity)
+          .map((a) => a.playState),
+      );
+    await page.locator('#work').scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await playStates()).every((s) => s === 'paused')).toBe(true);
+    expect((await playStates()).length).toBeGreaterThan(0);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(async () => (await playStates()).every((s) => s === 'running')).toBe(true);
   });
 
   test.describe('with reduced motion', () => {
