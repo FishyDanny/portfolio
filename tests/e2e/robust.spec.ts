@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { skills } from '../../src/data/skills';
 
 async function sceneOn(page: Page): Promise<void> {
   await page.goto('/?debug');
@@ -131,7 +132,9 @@ test.describe('without JavaScript', () => {
 
   test('every proof line and the still map are readable', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.proof:visible')).toHaveCount(33);
+    // Without JavaScript the ledger shows every proof line, each shared line once.
+    await expect(page.locator('#skills .ledger .proof:visible')).toHaveCount(new Set(skills.map((s) => s.proof)).size);
+    await expect(page.locator('#skills .board')).toBeHidden();
     await page.locator('#skills').scrollIntoViewIfNeeded();
     await expect(page.locator('.map-svg')).toBeVisible();
     await expect(page.locator('.play-slot')).toBeHidden();

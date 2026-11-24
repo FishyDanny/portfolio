@@ -117,10 +117,18 @@ components:
     height: "{spacing.touch}"
   nav-link-hover:
     textColor: "{colors.violet}"
-  skill-row:
+  skill-tag:
+    backgroundColor: "{colors.tank}"
     textColor: "{colors.tank-ink}"
+    rounded: "0.55rem"
+    padding: "0 0.75rem"
+    height: "2.25rem"
+  source-button:
+    backgroundColor: "{colors.tank}"
+    textColor: "{colors.tank-ink}"
+    rounded: "0.55rem"
+    padding: "0 0.95rem"
     height: "{spacing.touch}"
-    padding: "0.35rem 0"
   node-label:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -189,9 +197,9 @@ A white and violet system that deepens to a near-black violet tank, with a singl
 - **Wire Lilac** (line): wires on paper that have not fired yet, and the pause control's ring.
 - **Code Mist** (code): the drifting code layer on paper, faint enough to sit behind everything.
 - **Tank** (tank): the deep ground for the skills list, play mode and contact. Overlays on the tank use it at 0.92 to 0.94 alpha.
-- **Tank Line** (tank-line): wires and hairlines on the tank, skill-row dividers, and the fill of secondary controls in play mode.
+- **Tank Line** (tank-line): wires and hairlines on the tank, the switchboard's resting wires and tag rings, ledger dividers, and the fill of secondary controls in play mode.
 - **Tank Ink** (tank-ink): headings and skill names on the tank.
-- **Tank Soft** (tank-soft): supporting copy on the tank, proof sources, cluster labels in the scene, and the hollow skill-row node.
+- **Tank Soft** (tank-soft): supporting copy on the tank, proof sources and dates, cluster labels in the scene and on the switchboard, and skills dimmed while a project is lit.
 - **Code on Tank** (code-on-tank), **Violet on Tank** (violet-on-tank), **Fish on Tank** (fish-on-tank) and **Deep Fish on Tank** (fish-deep-on-tank): the tank versions of the code layer, fired wires and rings, and the two fish tints.
 
 ### Named Rules
@@ -214,7 +222,6 @@ A white and violet system that deepens to a near-black violet tank, with a singl
 - **Subtitle** (Cormorant italic 500, clamp(1.7rem, 3.2vw, 2.6rem)): "I make systems talk", in Signal Violet.
 - **Headline** (Cormorant italic 500, clamp(2.6rem, 5.4vw, 4.4rem), 1): section headings on paper and tank.
 - **Closing** (Cormorant italic 500, clamp(3rem, 8vw, 6.4rem), 0.95): the contact heading, the page's last big line.
-- **Title** (800, 1.35rem): cluster names in the skills list.
 - **Body** (400, 1.15rem, 1.6): paragraphs, max 62ch.
 - **Body Small** (400, 0.95rem, 1.45): cluster blurbs, proof lines, the availability note.
 - **Label** (650, 0.8rem, 1): node labels in the scene. Cluster labels in the scene use 800 at 1.05rem.
@@ -238,7 +245,7 @@ The page is one column of sections. The 3D canvas sits behind the hero only, as 
 The hero fills the first screen and is centred: the title, the subtitle, three actions in a row (See my projects, See my skills, Download my CV) and the quiet play link, in a column capped at 52rem. The whole map sits behind it as a backdrop at half opacity, all of it in view on a wide screen and its middle covering a tall phone screen, under a soft white pool centred on the words. Under 30rem the actions stack to full width. The pause control sits in the hero's bottom right corner and scrolls away with it.
 
 
-The skills list is an auto-fill grid of columns at least 16.5rem wide with a 2.75rem by 2.5rem gap. About is a two-column grid (photo up to 22rem, text up to 40rem) that stacks below 48rem.
+The skills section is a switchboard from 64rem up: skill tags by cluster on the left, a wire gap of clamp(5rem, 11vw, 11rem), then a column of projects (13rem to 17rem) with the readout beneath it. Below 64rem, and without JavaScript, it is the ledger: one row per project, name and dates in a 15rem column, its tags and proof lines beside them, stacking below 48rem. About is a two-column grid (photo up to 22rem, text up to 40rem) that stacks below 48rem.
 
 Every interactive target is at least 2.75rem tall. Fixed controls respect safe-area insets.
 
@@ -265,7 +272,7 @@ Round and friendly at the small scale, never sharp. The shape vocabulary comes f
 - **Nodes** are flat discs with a ring and a small port dot on the right edge. A fired node fills with orange and a soft disc halo spreads behind it; a focused node gains a second, gently pulsing outer ring.
 - **Wires** are straight, constant-width lines: 2px for structure, 3px for a signal in flight and for play-mode trails.
 - **Fish** are flat, low-poly: a two-facet body and a split tail, upper facets full colour and lower facets darker.
-- **DOM echoes:** the skill-row bullet is a hollow 0.7rem ring with a 2px border that fills orange when hovered or open. Photos are ringed like nodes, with a paper gap then a 2px violet ring.
+- **DOM echoes:** the ledger's tags carry a hollow 0.45rem ring, the node shape in small. The switchboard's wires are the scene's wires drawn flat. Photos are ringed like nodes, with a paper gap then a 2px violet ring.
 
 Corners follow size: 0.35rem on node labels, 0.75rem to 0.85rem on buttons, 1rem on the proof card, 1.4rem to 1.75rem on photos, and full circles for the pause control and node bullets.
 
@@ -286,8 +293,12 @@ Confident and warm; one per state.
 ### Cards / Containers
 - **Proof card** is the only card: up to 26rem wide, 1rem corners, tank at 0.92 alpha, a 1px tank-line ring and a deep soft shadow, padding 1rem by 1.15rem. Skill name in Signal Orange on Tank (800), proof line in Tank Ink, source in Tank Soft at 0.85rem.
 
-### Skill rows
-- A disclosure list on the tank: each row is a full-width button at least 2.75rem tall, separated by 1px tank-line hairlines, with a hollow ring bullet and the skill name in Tank Ink (600). Opening a row fills the bullet orange and reveals the proof line indented under the name, with its source beneath in Tank Soft.
+### Skills switchboard (chosen by the owner, 24 November 2026)
+- Skills on the left as tags grouped under small cluster labels; the projects that prove them on the right as buttons with the project name in the title italic and a tabular count; a wire from the end of each skill's row to its project, drawn in SVG and redrawn on resize.
+- Pointing at a skill lights its tag and project in a 2px orange ring, lights its wire orange, dims the other wires, and runs one orange signal along the wire (0.65s, in-out). Pointing at a project lights all of its wires and skills and dims the rest. Click or keyboard focus pins the choice; the pointer leaving returns to it. The first time the board scrolls into view, the first skill is chosen, so the wires explain themselves.
+- The readout under the projects says the skill, its proof line and the project with its dates, through a polite live region. It covers nothing.
+- The signal does not run under reduced motion or while motion is paused.
+- **The ledger** is the same content for phones and for no JavaScript: one row per project, busiest first, with its tags and every proof line in plain view, each shared line once. Only one of the two layouts is ever displayed, so assistive tech meets the skills once.
 
 ### Navigation
 - Sits over the hero with no bar or background. The mark is a violet ring around a small orange fish beside "danny li" in 800. Section links are lowercase, Soft Ink, 600; hover turns them violet and underlined. A skip link appears on focus as an ink pill.
