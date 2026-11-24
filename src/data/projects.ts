@@ -74,8 +74,8 @@ export const featuredProjects: Project[] = [
     alt: 'The Campsite Studios homepage, with a plan of its two projects, Minishift and Seeker',
   },
   {
-    id: 'retiremate',
-    name: 'RetireMate',
+    id: 'super-compare',
+    name: 'Super Compare',
     label: "UNSW team project for Super Consumers Australia's industry challenge",
     line: 'Compares Australian super funds for a person, from fees, returns and risk. I built the working app. Educational, not financial advice.',
     points: [
@@ -84,7 +84,7 @@ export const featuredProjects: Project[] = [
       'Meets WCAG 2.1 AA with screen reader and keyboard support, and needs no account: answers stay in the browser session.',
     ],
     stack: 'React, TypeScript, Vite, Tailwind CSS, Radix UI',
-    image: 'retiremate',
-    alt: "RetireMate's results page: super funds ranked by suitability for a demo profile",
+    image: 'super-compare',
+    alt: 'The Super Compare results page, branded RetireMate inside the app: super funds ranked by suitability for a demo profile',
   },
 ];
