@@ -87,7 +87,7 @@ test('does not scroll sideways at 320 px wide', async ({ page }) => {
 test.describe('work section', () => {
   test('features five projects, each with a screenshot and alt text', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#work .feature h3')).toHaveText(['Seeker', 'Minishift', 'Duopolis', 'Campsite Studios', 'RetireMate']);
+    await expect(page.locator('#work .feature h3')).toHaveText(['Seeker', 'Minishift', 'Duopolis', 'Campsite Studios', 'Super Compare']);
     const shots = page.locator('#work .feature img');
     await expect(shots).toHaveCount(5);
     for (const alt of await shots.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt') ?? ''))) expect(alt.length).toBeGreaterThan(10);
