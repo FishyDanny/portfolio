@@ -20,6 +20,13 @@ export type SourceLabel =
   | 'UNSW COMP3900 capstone'
   | 'UNSW ACTL3143';
 
+/** How a source of evidence is named on the page, and when the work happened. */
+export interface SourceInfo {
+  label: string;
+  /** The dates as the record gives them; absent where the record has none. */
+  when?: string;
+}
+
 export interface SkillNode {
   id: string;
   label: string;

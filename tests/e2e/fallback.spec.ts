@@ -15,8 +15,15 @@ async function expectFallback(page: Page, errors: string[]): Promise<void> {
   await expect(page.locator('html')).toHaveAttribute('data-scene', 'off', { timeout: 8_000 });
   await page.locator('#skills').scrollIntoViewIfNeeded();
   await expect(page.locator('.map-svg')).toBeVisible();
-  await expect(page.locator('[data-skill-id] button')).toHaveCount(33);
-  await expect(page.locator('.proof')).toHaveCount(33);
+  // Every proof is still reachable without the 3D scene: one press on the switchboard,
+  // or in plain view on the phone ledger.
+  if ((await page.locator('#skills').getAttribute('data-layout')) === 'board') {
+    await expect(page.locator('[data-skill-id] button')).toHaveCount(33);
+    await page.locator('[data-skill-id="n8n"] button').click();
+    await expect(page.locator('#skills .readout')).toContainText("Moved Duo Tax's Zapier workflows to self-hosted n8n.");
+  } else {
+    await expect(page.locator('#skills .ledger').getByText("Moved Duo Tax's Zapier workflows to self-hosted n8n.")).toBeVisible();
+  }
   const tankBackground = await page.locator('#skills').evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(tankBackground).not.toBe('rgba(0, 0, 0, 0)');
   expect(errors).toEqual([]);

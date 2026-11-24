@@ -34,7 +34,8 @@ test('mounts the 3D scene after the first paint, without shifting the layout', a
   expect(timings.cls).toBeLessThan(0.05);
 });
 
-test('highlights a skill in the scene when its button gets focus, without scrolling', async ({ page }) => {
+test('highlights a skill in the scene when its button gets focus, without scrolling', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'skill buttons are on the wide-screen switchboard');
   await sceneReady(page);
   await page.locator('#skills').scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => window.scrollY);

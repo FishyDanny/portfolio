@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { heroEdges, heroNodes } from '../../src/data/hero';
-import { clusters, skillEdges, skills } from '../../src/data/skills';
+import { clusters, skillEdges, skills, sources } from '../../src/data/skills';
 
 const EXCLUDED = /(C#|\bMySQL\b|\bOR-Tools\b|\bSHAP\b|computer vision|template matching|\bTFT\b|founder|discord)/i;
 const PLATFORM = /\b(YouTube|Meta|TikTok)\b/;
@@ -87,5 +87,15 @@ describe('hero graph', () => {
       expect(ids.has(edge.from), edge.from).toBe(true);
       expect(ids.has(edge.to), edge.to).toBe(true);
     }
+  });
+});
+
+describe('switchboard sources', () => {
+  it('names every source a skill cites, and dates only the ones the record dates', () => {
+    for (const skill of skills) expect(sources[skill.source]?.label, skill.source).toBeTruthy();
+    // RecipeBrowser and Campsite Studios carry no dates in USER.md, so none may be shown.
+    expect(sources.RecipeBrowser.when).toBeUndefined();
+    expect(sources['Campsite Studios'].when).toBeUndefined();
+    expect(sources['Duo Tax, 2026'].when).toBe('June to August 2026, paid role');
   });
 });

@@ -1,4 +1,4 @@
-import type { Cluster, SkillEdge, SkillNode } from './types';
+import type { Cluster, SkillEdge, SkillNode, SourceInfo, SourceLabel } from './types';
 
 export const clusters: Cluster[] = [
   { id: 'integrations', label: 'Integrations', blurb: 'Platform integrations at Duo Tax, and a trading system on live market data.' },
@@ -9,6 +9,25 @@ export const clusters: Cluster[] = [
   { id: 'ml', label: 'Data and ML', blurb: 'A road-safety risk model in Python, from data preparation to model comparison.' },
   { id: 'testing', label: 'Testing', blurb: 'Unit, end-to-end and coverage-driven testing across solo and team projects.' },
 ];
+
+/**
+ * Each source as the switchboard names it, with its dates from USER.md (the
+ * full resume, 17 November 2026). RecipeBrowser and Campsite Studios have no
+ * dates in the record, so none is shown.
+ */
+export const sources: Record<SourceLabel, SourceInfo> = {
+  'Duo Tax, 2026': { label: 'Duo Tax', when: 'June to August 2026, paid role' },
+  Minishift: { label: 'Minishift', when: 'Since January 2026' },
+  'Super Compare': { label: 'Super Compare', when: 'October 2025 to May 2026' },
+  RecipeBrowser: { label: 'RecipeBrowser' },
+  'Temp Gateway': { label: 'Temp Gateway', when: 'April 2026' },
+  'Job-Forge': { label: 'Job-Forge', when: 'April to May 2026' },
+  Seeker: { label: 'Seeker', when: 'Since July 2026' },
+  'Campsite Studios': { label: 'Campsite Studios' },
+  'Trading system': { label: 'Trading system', when: 'February to May 2025' },
+  'UNSW COMP3900 capstone': { label: 'UNSW capstone', when: 'September to December 2025' },
+  'UNSW ACTL3143': { label: 'UNSW machine learning', when: 'May to August 2025' },
+};
 
 export const skills: SkillNode[] = [
   { id: 'youtube', label: 'YouTube', cluster: 'integrations', source: 'Duo Tax, 2026', proof: "Integrated the Meta, TikTok and YouTube platforms into Duo Tax's applications." },

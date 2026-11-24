@@ -1,5 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { skills } from '../../src/data/skills';
+
+/** Skills that share one proof line (YouTube, Meta, TikTok) show it once. */
+const uniqueProofs = new Set(skills.map((s) => s.proof)).size;
 
 test.describe('page content', () => {
   test.beforeEach(async ({ page }) => {
@@ -18,18 +22,36 @@ test.describe('page content', () => {
     await expect(photo).toHaveAttribute('height', /\d+/);
   });
 
-  test('lists all 33 skills under 7 cluster headings', async ({ page }) => {
-    await expect(page.locator('[data-skill-id]')).toHaveCount(33);
-    await expect(page.locator('#skills h3')).toHaveCount(7);
+  test('on a wide screen, wires all 33 skills in 7 clusters to the work that proves them', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the switchboard is for wide screens');
+    await expect(page.locator('#skills')).toHaveAttribute('data-layout', 'board');
+    await expect(page.locator('#skills .ledger')).toBeHidden();
+    await expect(page.locator('[data-skill-id] button')).toHaveCount(33);
+    await expect(page.locator('#skills .cluster h3')).toHaveCount(7);
+    await expect(page.locator('#skills svg.wires path')).toHaveCount(33);
   });
 
-  test('reveals a skill proof line when its button is pressed', async ({ page }) => {
-    const item = page.locator('[data-skill-id="n8n"]');
-    const proof = item.getByText("Moved Duo Tax's Zapier workflows to self-hosted n8n.");
-    await expect(proof).toBeHidden();
-    await item.getByRole('button').click();
-    await expect(proof).toBeVisible();
-    await expect(item.getByRole('button')).toHaveAttribute('aria-expanded', 'true');
+  test('pressing a skill shows its proof, and a project shows everything it proves', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the switchboard is for wide screens');
+    const readout = page.locator('#skills .readout');
+    const n8n = page.locator('[data-skill-id="n8n"] button');
+    await n8n.click();
+    await expect(n8n).toHaveAttribute('aria-pressed', 'true');
+    await expect(readout).toContainText("Moved Duo Tax's Zapier workflows to self-hosted n8n.");
+    await expect(readout).toContainText('Duo Tax');
+    await expect(page.locator('#skills svg.wires path.on')).toHaveCount(1);
+    await page.locator('#skills button.source', { hasText: 'Duo Tax' }).click();
+    await expect(readout).toContainText('13 skills');
+    await expect(page.locator('#skills svg.wires path.on')).toHaveCount(13);
+  });
+
+  test('on a phone, shows every proof in plain view, grouped by where the work happened', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phone only');
+    await expect(page.locator('#skills')).toHaveAttribute('data-layout', 'ledger');
+    await expect(page.locator('#skills .board')).toBeHidden();
+    await expect(page.locator('#skills .ledger .tags li')).toHaveCount(skills.length);
+    await expect(page.locator('#skills .ledger .proof:visible')).toHaveCount(uniqueProofs);
+    await expect(page.locator('#skills .ledger .row h3').first()).toHaveText('Duo Tax');
   });
 
   test('gives public contact details only', async ({ page }) => {

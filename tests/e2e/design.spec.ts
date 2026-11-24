@@ -16,12 +16,14 @@ test('orange is kept for live signal: skill group headings are not orange', asyn
   expect(colour).not.toBe('rgb(255, 148, 71)');
 });
 
-test('focus rings on the violet sections use the light focus colour', async ({ page }) => {
+test('focus rings on the violet sections use the light focus colour', async ({ page, isMobile }) => {
   await page.goto('/');
-  const button = page.locator('[data-skill-id] button').first();
-  await button.focus();
-  const outline = await button.evaluate((el) => getComputedStyle(el).outlineColor);
-  expect(outline).toBe('rgb(255, 178, 122)');
+  if (!isMobile) {
+    const button = page.locator('[data-skill-id] button').first();
+    await button.focus();
+    const outline = await button.evaluate((el) => getComputedStyle(el).outlineColor);
+    expect(outline).toBe('rgb(255, 178, 122)');
+  }
   const link = page.locator('#contact a').first();
   await link.focus();
   expect(await link.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(255, 178, 122)');

@@ -1,40 +1,124 @@
 ---
-import { clusters, skills } from '../data/skills';
+import { clusters, skills, sources } from '../data/skills';
+import type { SkillNode, SourceLabel } from '../data/types';
 import SkillsMapSvg from './SkillsMapSvg.astro';
+
+// Sources that prove at least one skill, the busiest first.
+const sourceIds = [...new Set(skills.map((s) => s.source))].sort(
+  (a, b) => skills.filter((s) => s.source === b).length - skills.filter((s) => s.source === a).length,
+);
+const skillsFrom = (source: SourceLabel): SkillNode[] => skills.filter((s) => s.source === source);
+// Several skills share one proof line (YouTube, Meta and TikTok do); each line is shown once.
+const proofsFrom = (source: SourceLabel): { line: string; ids: string[] }[] => {
+  const lines = new Map<string, string[]>();
+  for (const s of skillsFrom(source)) lines.set(s.proof, [...(lines.get(s.proof) ?? []), s.id]);
+  return [...lines].map(([line, ids]) => ({ line, ids }));
+};
+const countOf = (source: SourceLabel): string => {
+  const n = skillsFrom(source).length;
+  return `${n} skill${n === 1 ? '' : 's'}`;
+};
 ---
 
 <section id="skills" class="skills tank-section" aria-labelledby="skills-heading">
   <div class="intro">
     <h2 id="skills-heading">every skill, with its proof</h2>
-    <p>Open any skill to see where I used it. Each line is drawn from real work, and names the project it came from.</p>
+    <p>Each skill is wired to the work that proves it.</p>
   </div>
 
   <SkillsMapSvg />
 
-  <div class="groups">
+  <!-- The ledger: every proof in plain view, grouped by where the work happened. It is the
+       layout on phones and without JavaScript; wide screens swap it for the switchboard. -->
+  <div class="ledger">
     {
-      clusters.map((cluster) => (
-        <div class="group">
-          <h3>{cluster.label}</h3>
-          <p class="blurb">{cluster.blurb}</p>
-          <ul>
-            {skills
-              .filter((skill) => skill.cluster === cluster.id)
-              .map((skill) => (
-                <li data-skill-id={skill.id}>
-                  <button type="button" aria-expanded="true" aria-controls={`proof-${skill.id}`}>
-                    <span class="node" aria-hidden="true" />
-                    {skill.label}
-                  </button>
-                  <p id={`proof-${skill.id}`} class="proof">
-                    {skill.proof} <span class="source">{skill.source}</span>
-                  </p>
-                </li>
+      sourceIds.map((source) => (
+        <section class="row" aria-labelledby={`from-${source.replace(/\W+/g, '-')}`}>
+          <div class="where">
+            <h3 id={`from-${source.replace(/\W+/g, '-')}`}>{sources[source].label}</h3>
+            <p class="when">
+              {countOf(source)}
+              {sources[source].when && <> · {sources[source].when}</>}
+            </p>
+          </div>
+          <div>
+            <ul class="tags" aria-label="Skills">
+              {skillsFrom(source).map((s) => (
+                <li>{s.label}</li>
               ))}
-          </ul>
-        </div>
+            </ul>
+            <ul class="proofs">
+              {proofsFrom(source).map((p) => (
+                <li class="proof">{p.line}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
       ))
     }
+  </div>
+
+  <!-- The switchboard: skills on the left, wired to the sources that prove them. -->
+  <div class="board" data-board>
+    <div class="grid">
+      <svg class="wires" aria-hidden="true"></svg>
+      <div class="skills-col">
+        {
+          clusters.map((cluster) => (
+            <div class="cluster">
+              <h3>{cluster.label}</h3>
+              <ul>
+                {skills
+                  .filter((s) => s.cluster === cluster.id)
+                  .map((s) => (
+                    <li data-skill-id={s.id}>
+                      <button
+                        type="button"
+                        class="skill"
+                        aria-pressed="false"
+                        data-skill={s.id}
+                        data-source={s.source}
+                        data-label={s.label}
+                        data-proof={s.proof}
+                      >
+                        {s.label}
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <div class="gap" aria-hidden="true"></div>
+      <div class="right">
+      <ul class="sources-col" aria-label="Where each skill was used">
+        {
+          sourceIds.map((source) => (
+            <li>
+              <button
+                type="button"
+                class="source"
+                aria-pressed="false"
+                data-source={source}
+                data-label={sources[source].label}
+                data-when={sources[source].when ?? ''}
+                data-skills={skillsFrom(source)
+                  .map((s) => s.label)
+                  .join(', ')}
+              >
+                {sources[source].label}
+                <span class="n">{skillsFrom(source).length}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="readout" aria-live="polite">
+        <p class="hint">Point at a skill to see what proves it, or at a project to see everything it proves.</p>
+      </div>
+      </div>
+    </div>
   </div>
 
   <div id="play" class="play-slot">
@@ -44,18 +128,165 @@ import SkillsMapSvg from './SkillsMapSvg.astro';
 </section>
 
 <script>
-  // Without JavaScript every proof stays open; with it, they start closed and open on demand.
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-skill-id] > button')) {
-    const initial = document.getElementById(button.getAttribute('aria-controls') ?? '');
-    if (initial) initial.hidden = true;
-    button.setAttribute('aria-expanded', 'false');
-    button.addEventListener('click', () => {
-      const proof = document.getElementById(button.getAttribute('aria-controls') ?? '');
-      if (!proof) return;
-      const open = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', String(!open));
-      proof.hidden = open;
-    });
+  const SVG = 'http://www.w3.org/2000/svg';
+  const section = document.getElementById('skills');
+  const board = section?.querySelector<HTMLElement>('[data-board]');
+  const grid = board?.querySelector<HTMLElement>('.grid');
+  const svg = board?.querySelector<SVGSVGElement>('svg.wires');
+  const readout = board?.querySelector<HTMLElement>('.readout');
+
+  if (section && board && grid && svg && readout) {
+    const skillButtons = [...board.querySelectorAll<HTMLButtonElement>('button.skill')];
+    const sourceButtons = [...board.querySelectorAll<HTMLButtonElement>('button.source')];
+    const sourceButton = new Map(sourceButtons.map((b) => [b.dataset.source ?? '', b]));
+    const wires = new Map<string, SVGPathElement>();
+    const pulse = document.createElementNS(SVG, 'circle');
+    pulse.setAttribute('r', '4.5');
+    pulse.classList.add('pulse');
+    const wide = window.matchMedia('(min-width: 64rem)');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // What stays lit when the pointer leaves: the last thing chosen by click or keyboard.
+    let pinned: HTMLButtonElement | null = null;
+    let frame = 0;
+
+    const draw = (): void => {
+      if (section.dataset.layout !== 'board') return;
+      const box = grid.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      svg.replaceChildren();
+      wires.clear();
+      // A wire leaves from the end of its skill's row, so it never runs behind the other tags.
+      const rowEnd = new Map<number, number>();
+      for (const b of skillButtons) {
+        const r = b.getBoundingClientRect();
+        const key = Math.round(r.top);
+        rowEnd.set(key, Math.max(rowEnd.get(key) ?? 0, r.right));
+      }
+      for (const b of skillButtons) {
+        const target = sourceButton.get(b.dataset.source ?? '');
+        if (!target) continue;
+        const a = b.getBoundingClientRect();
+        const t = target.getBoundingClientRect();
+        const x1 = (rowEnd.get(Math.round(a.top)) ?? a.right) + 6 - box.left;
+        const y1 = a.top + a.height / 2 - box.top;
+        const x2 = t.left - box.left;
+        const y2 = t.top + t.height / 2 - box.top;
+        const mid = x1 + (x2 - x1) * 0.55;
+        const path = document.createElementNS(SVG, 'path');
+        path.setAttribute('d', `M${x1.toFixed(1)},${y1.toFixed(1)} C${mid.toFixed(1)},${y1.toFixed(1)} ${mid.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`);
+        svg.append(path);
+        wires.set(b.dataset.skill ?? '', path);
+      }
+      svg.append(pulse);
+      show(pinned);
+    };
+
+    // A signal runs once along the wire, from the skill to its source.
+    const run = (path: SVGPathElement | undefined): void => {
+      cancelAnimationFrame(frame);
+      pulse.classList.remove('on');
+      if (!path || calm.matches || document.documentElement.hasAttribute('data-motion-paused')) return;
+      const length = path.getTotalLength();
+      const start = performance.now();
+      pulse.classList.add('on');
+      const tick = (now: number): void => {
+        const k = Math.min(1, (now - start) / 650);
+        const eased = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+        const point = path.getPointAtLength(eased * length);
+        pulse.setAttribute('cx', point.x.toFixed(1));
+        pulse.setAttribute('cy', point.y.toFixed(1));
+        if (k < 1) frame = requestAnimationFrame(tick);
+        else pulse.classList.remove('on');
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    const line = (...parts: (string | Node)[]): HTMLParagraphElement => {
+      const p = document.createElement('p');
+      p.append(...parts);
+      return p;
+    };
+    const strong = (text: string): HTMLElement => {
+      const s = document.createElement('strong');
+      s.textContent = text;
+      return s;
+    };
+    const muted = (text: string): HTMLParagraphElement => {
+      const p = line(text);
+      p.className = 'from';
+      return p;
+    };
+
+    // Lights a skill's wire, or every wire of a source, and writes the readout.
+    const show = (target: HTMLButtonElement | null, animate = false): void => {
+      svg.classList.toggle('focused', target !== null);
+      for (const b of [...skillButtons, ...sourceButtons]) b.classList.remove('on', 'dim');
+      for (const w of wires.values()) w.classList.remove('on');
+      if (!target) {
+        run(undefined);
+        readout.replaceChildren(line(Object.assign(document.createElement('span'), { className: 'hint', textContent: 'Point at a skill to see what proves it, or at a project to see everything it proves.' })));
+        return;
+      }
+      if (target.classList.contains('skill')) {
+        const wire = wires.get(target.dataset.skill ?? '');
+        const source = sourceButton.get(target.dataset.source ?? '');
+        target.classList.add('on');
+        source?.classList.add('on');
+        wire?.classList.add('on');
+        if (animate) run(wire);
+        const when = source?.dataset.when;
+        readout.replaceChildren(line(strong(`${target.dataset.label} `), target.dataset.proof ?? ''), muted(`${source?.dataset.label ?? ''}${when ? ` · ${when}` : ''}`));
+      } else {
+        const source = target.dataset.source;
+        target.classList.add('on');
+        run(undefined);
+        for (const b of skillButtons) {
+          const mine = b.dataset.source === source;
+          b.classList.add(mine ? 'on' : 'dim');
+          if (mine) wires.get(b.dataset.skill ?? '')?.classList.add('on');
+        }
+        const count = skillButtons.filter((b) => b.dataset.source === source).length;
+        readout.replaceChildren(line(strong(`${target.dataset.label} `), `proves ${target.dataset.skills}.`), muted(`${count} skill${count === 1 ? '' : 's'}${target.dataset.when ? ` · ${target.dataset.when}` : ''}`));
+      }
+    };
+
+    const pin = (target: HTMLButtonElement): void => {
+      pinned = target;
+      for (const b of [...skillButtons, ...sourceButtons]) b.setAttribute('aria-pressed', String(b === target));
+      show(target, true);
+    };
+
+    for (const b of [...skillButtons, ...sourceButtons]) {
+      b.addEventListener('click', () => pin(b));
+      b.addEventListener('focus', () => pin(b));
+      b.addEventListener('pointerenter', () => show(b, true));
+    }
+    grid.addEventListener('pointerleave', () => show(pinned));
+
+    const layout = (): void => {
+      section.dataset.layout = wide.matches ? 'board' : 'ledger';
+      draw();
+    };
+    wide.addEventListener('change', layout);
+    new ResizeObserver(draw).observe(grid);
+    void document.fonts.ready.then(draw);
+    layout();
+
+    // The first time the board comes into view, one signal shows what the wires do.
+    const intro = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting) || pinned) return;
+        intro.disconnect();
+        const first = skillButtons[0];
+        if (first) {
+          pinned = first;
+          first.setAttribute('aria-pressed', 'true');
+          show(first, true);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    intro.observe(grid);
   }
 </script>
 
@@ -95,78 +326,233 @@ import SkillsMapSvg from './SkillsMapSvg.astro';
     color: var(--tank-soft);
     max-width: 52ch;
   }
-  .groups {
-    margin-top: 3.5rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
-    gap: 2.75rem 2.5rem;
-  }
-  .group h3 {
-    margin: 0;
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: var(--tank-ink);
-  }
-  .blurb {
-    margin: 0.45rem 0 1rem;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    color: var(--tank-soft);
-  }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  /* Only one layout is ever displayed, so assistive tech never meets the skills twice. */
+  .board {
+    display: none;
+  }
+  .skills[data-layout='board'] .board {
+    display: block;
+  }
+  .skills[data-layout='board'] .ledger {
+    display: none;
+  }
+
+  /* The ledger */
+  .ledger {
+    margin-top: 3rem;
     border-top: 1px solid var(--tank-line);
   }
-  li {
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 0.75rem 3rem;
+    padding: 1.6rem 0;
     border-bottom: 1px solid var(--tank-line);
   }
-  button {
+  .row h3 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 2rem;
+    line-height: 1.05;
+    color: var(--tank-ink);
+  }
+  .when {
+    margin: 0.35rem 0 0;
+    color: var(--tank-soft);
+    font-size: 0.9rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+  }
+  .tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2rem;
+    padding: 0 0.7rem;
+    border-radius: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 650;
+    color: var(--tank-ink);
+    box-shadow: inset 0 0 0 1px var(--tank-line);
+  }
+  .tags li::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--violet-on-tank);
+  }
+  .proofs {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .proof {
+    max-width: 68ch;
+    line-height: 1.55;
+    color: var(--tank-ink);
+  }
+  @media (max-width: 47.99rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* The switchboard */
+  .board {
+    margin-top: 3rem;
+  }
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(5rem, 11vw, 11rem) minmax(13rem, 17rem);
+    align-items: start;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .wires :global(path) {
+    fill: none;
+    stroke: var(--tank-line);
+    stroke-width: 1.2;
+    transition:
+      stroke 0.25s var(--ease-out),
+      opacity 0.25s var(--ease-out);
+  }
+  .wires :global(path.on) {
+    stroke: var(--ember-on-tank);
+    stroke-width: 2;
+  }
+  .wires:global(.focused) :global(path:not(.on)) {
+    opacity: 0.22;
+  }
+  .wires :global(circle.pulse) {
+    fill: var(--ember-on-tank);
+    opacity: 0;
+  }
+  .wires :global(circle.pulse.on) {
+    opacity: 1;
+  }
+  .skills-col {
+    position: relative;
+    display: grid;
+    gap: 1.15rem;
+  }
+  .cluster h3 {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--tank-soft);
+  }
+  .cluster ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .skill,
+  .source {
     all: unset;
     box-sizing: border-box;
-    width: 100%;
-    min-height: 2.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    border-radius: 0.55rem;
+    background: var(--tank);
     color: var(--tank-ink);
-    font-weight: 600;
-    font-size: 1.02rem;
-    padding: 0.35rem 0;
+    font-weight: 650;
+    font-size: 0.92rem;
+    box-shadow: inset 0 0 0 1px var(--tank-line);
+    transition:
+      box-shadow 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
   }
-  button:focus-visible {
+  .skill:hover,
+  .source:hover {
+    box-shadow: inset 0 0 0 1px var(--violet-on-tank);
+  }
+  .skill:global(.on),
+  .source:global(.on) {
+    box-shadow: inset 0 0 0 2px var(--ember-on-tank);
+  }
+  .skill:global(.dim) {
+    color: var(--tank-soft);
+  }
+  .skill:focus-visible,
+  .source:focus-visible {
     outline: 3px solid var(--focus-on-tank);
     outline-offset: 2px;
   }
-  .node {
-    width: 0.7rem;
-    height: 0.7rem;
-    border-radius: 50%;
-    border: 2px solid var(--tank-soft);
-    flex: none;
-    transition:
-      background-color 0.2s var(--ease-out),
-      border-color 0.2s var(--ease-out);
-  }
-  button:hover .node,
-  button[aria-expanded='true'] .node {
-    background: var(--ember-on-tank);
-    border-color: var(--ember-on-tank);
-  }
-  .proof {
-    margin: 0 0 0.9rem 1.45rem;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--tank-ink);
+  .sources-col {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
   }
   .source {
-    display: block;
-    margin-top: 0.3rem;
-    font-size: 0.85rem;
+    width: 100%;
+    min-height: 2.75rem;
+    justify-content: space-between;
+    padding: 0 0.95rem;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.35rem;
+  }
+  .source .n {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--tank-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .right {
+    position: relative;
+  }
+  /* The readout sits under the sources, beside the wires it describes, and covers nothing. */
+  .readout {
+    margin-top: 1.25rem;
+    min-height: 8rem;
+    padding: 1rem 1.1rem;
+    border-radius: 1rem;
+    box-shadow: inset 0 0 0 1px var(--tank-line);
+    color: var(--tank-ink);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .readout :global(p) {
+    margin: 0;
+  }
+  .readout :global(strong) {
+    color: var(--ember-on-tank);
+    font-weight: 800;
+  }
+  .readout :global(.from),
+  .readout :global(.hint) {
+    margin-top: 0.25rem;
+    font-size: 0.88rem;
     color: var(--tank-soft);
   }
+
   .play-slot {
     margin-top: 4rem;
     color: var(--tank-soft);
@@ -199,5 +585,12 @@ import SkillsMapSvg from './SkillsMapSvg.astro';
   }
   :global(html:not([data-scene='on'])) .play-slot {
     display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wires :global(path),
+    .skill,
+    .source {
+      transition: none;
+    }
   }
 </style>
