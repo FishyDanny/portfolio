@@ -60,7 +60,8 @@ const countOf = (source: SourceLabel): string => {
 
   <!-- The switchboard: skills on the left, wired to the sources that prove them. -->
   <div class="board" data-board>
-    <div class="grid">
+    <p id="board-keys" class="sr-only">Use the arrow keys to move between skills and projects. Home and End go to the first and last.</p>
+    <div class="grid" role="group" aria-label="Skills and the work that proves them" aria-describedby="board-keys">
       <svg class="wires" aria-hidden="true"></svg>
       <div class="skills-col">
         {
@@ -119,11 +120,6 @@ const countOf = (source: SourceLabel): string => {
       </div>
       </div>
     </div>
-  </div>
-
-  <div id="play" class="play-slot">
-    <p>Want to explore it another way? Play mode lets you steer a fish through the map and touch each skill to see its proof.</p>
-    <button type="button" class="play-enter" data-play-enter>Play mode</button>
   </div>
 </section>
 
@@ -250,18 +246,43 @@ const countOf = (source: SourceLabel): string => {
       }
     };
 
+    // The board is one tab stop: Tab lands on the chosen item, the arrow keys move between items.
+    const items = [...skillButtons, ...sourceButtons];
+    const holdTabStop = (target: HTMLButtonElement): void => {
+      for (const b of items) b.tabIndex = b === target ? 0 : -1;
+    };
+
     const pin = (target: HTMLButtonElement): void => {
       pinned = target;
-      for (const b of [...skillButtons, ...sourceButtons]) b.setAttribute('aria-pressed', String(b === target));
+      holdTabStop(target);
+      for (const b of items) b.setAttribute('aria-pressed', String(b === target));
       show(target, true);
     };
 
-    for (const b of [...skillButtons, ...sourceButtons]) {
+    for (const b of items) {
       b.addEventListener('click', () => pin(b));
       b.addEventListener('focus', () => pin(b));
+      // Pointing only previews; it never moves the tab stop.
       b.addEventListener('pointerenter', () => show(b, true));
     }
     grid.addEventListener('pointerleave', () => show(pinned));
+    if (items[0]) holdTabStop(items[0]);
+
+    const STEPS: Record<string, (i: number) => number> = {
+      ArrowRight: (i) => Math.min(i + 1, items.length - 1),
+      ArrowDown: (i) => Math.min(i + 1, items.length - 1),
+      ArrowLeft: (i) => Math.max(i - 1, 0),
+      ArrowUp: (i) => Math.max(i - 1, 0),
+      Home: () => 0,
+      End: () => items.length - 1,
+    };
+    grid.addEventListener('keydown', (event) => {
+      const step = STEPS[event.key];
+      const at = items.indexOf(event.target as HTMLButtonElement);
+      if (!step || at < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      items[step(at)]?.focus();
+    });
 
     const layout = (): void => {
       section.dataset.layout = wide.matches ? 'board' : 'ledger';
@@ -553,39 +574,6 @@ const countOf = (source: SourceLabel): string => {
     color: var(--tank-soft);
   }
 
-  .play-slot {
-    margin-top: 4rem;
-    color: var(--tank-soft);
-    font-size: 1.05rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.5rem;
-  }
-  .play-slot p {
-    margin: 0;
-    max-width: 46ch;
-  }
-  .play-enter {
-    all: unset;
-    box-sizing: border-box;
-    cursor: pointer;
-    min-height: 3rem;
-    padding: 0 1.4rem;
-    border-radius: 0.85rem;
-    background: var(--ember-on-tank);
-    color: var(--ink);
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-  }
-  .play-enter:focus-visible {
-    outline: 3px solid var(--focus-on-tank);
-    outline-offset: 3px;
-  }
-  :global(html:not([data-scene='on'])) .play-slot {
-    display: none;
-  }
   @media (prefers-reduced-motion: reduce) {
     .wires :global(path),
     .skill,

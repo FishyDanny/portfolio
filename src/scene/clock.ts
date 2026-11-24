@@ -8,8 +8,6 @@ import { heroEdges } from '../data/hero';
 export const sceneClock = {
   /** Seconds of scene time; only advances while the page is visible and unpaused. */
   t: 0,
-  /** 0 is the white page, 1 is the violet tank. */
-  ground: 0,
   /** Where the camera is looking, used to keep the ambient fish in view. */
   focusX: 0,
   focusY: -8.5,

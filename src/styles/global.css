@@ -32,7 +32,6 @@
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     scroll-padding-block: 6rem;
-    /* Locking scroll in play mode must not make the page jump sideways. */
     scrollbar-gutter: stable;
   }
 

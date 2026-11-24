@@ -45,6 +45,35 @@ test.describe('page content', () => {
     await expect(page.locator('#skills svg.wires path.on')).toHaveCount(13);
   });
 
+  test('the switchboard is one tab stop, and the arrow keys move along it', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the switchboard is for wide screens');
+    const items = page.locator('#skills .board button');
+    await expect(items.locator('xpath=self::*[@tabindex="0"]')).toHaveCount(1);
+    await page.locator('#skills .board').scrollIntoViewIfNeeded();
+    await page.locator('#skills .intro p').click();
+    await page.keyboard.press('Tab');
+    const first = items.first();
+    await expect(first).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    const second = items.nth(1);
+    await expect(second).toBeFocused();
+    await expect(second).toHaveAttribute('aria-pressed', 'true');
+    await expect(first).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('End');
+    await expect(items.last()).toBeFocused();
+    await page.keyboard.press('Home');
+    await expect(first).toBeFocused();
+    // One Tab leaves the board for the next thing on the page.
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.closest('#skills .board') === null)).toBe(true);
+    // Coming back with Shift+Tab lands on the item last chosen.
+    await page.keyboard.press('Shift+Tab');
+    await expect(first).toBeFocused();
+    // Pointing at another item previews it without moving the tab stop.
+    await items.nth(5).hover();
+    await expect(items.nth(5)).toHaveAttribute('tabindex', '-1');
+  });
+
   test('on a phone, shows every proof in plain view, grouped by where the work happened', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'phone only');
     await expect(page.locator('#skills')).toHaveAttribute('data-layout', 'ledger');

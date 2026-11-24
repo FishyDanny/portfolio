@@ -34,17 +34,6 @@ test('mounts the 3D scene after the first paint, without shifting the layout', a
   expect(timings.cls).toBeLessThan(0.05);
 });
 
-test('highlights a skill in the scene when its button gets focus, without scrolling', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'skill buttons are on the wide-screen switchboard');
-  await sceneReady(page);
-  await page.locator('#skills').scrollIntoViewIfNeeded();
-  const before = await page.evaluate(() => window.scrollY);
-  const id = await page.locator('[data-skill-id]').nth(4).getAttribute('data-skill-id');
-  await page.locator('[data-skill-id]').nth(4).locator('button').evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
-  await expect.poll(() => page.evaluate(() => window.__scene?.get().focusedSkillId)).toBe(id);
-  expect(await page.evaluate(() => window.scrollY)).toBe(before);
-});
-
 test('does not fire a burst of signals after the tab comes back', async ({ page }) => {
   await sceneReady(page);
   const setHidden = (hidden: boolean): Promise<number> =>

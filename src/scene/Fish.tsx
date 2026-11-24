@@ -1,11 +1,11 @@
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
-import { Color, DoubleSide, type InstancedMesh, type Mesh, type MeshBasicMaterial, Object3D } from 'three';
+import { DoubleSide, type InstancedMesh, type Mesh, Object3D } from 'three';
 import { heroEdges } from '../data/hero';
 import { sceneClock } from './clock';
 import { createFishGeometry } from './fishGeometry';
 import { nodeById } from './graph';
-import { groundColour } from './colours';
+import { paletteColour } from './colours';
 import { sceneIsStill } from './store';
 
 const fishGeometry = createFishGeometry();
@@ -36,7 +36,6 @@ function seededRandom(seed: number): () => number {
 function AmbientFish({ count }: { count: number }) {
   const meshRef = useRef<InstancedMesh>(null);
   const dummy = useMemo(() => new Object3D(), []);
-  const colour = useMemo(() => new Color(), []);
   const swimmers = useMemo<Swimmer[]>(() => {
     const random = seededRandom(7);
     return Array.from({ length: count }, (_, i) => ({
@@ -54,7 +53,7 @@ function AmbientFish({ count }: { count: number }) {
     const mesh = meshRef.current;
     if (!mesh) return;
     const dt = sceneIsStill() ? 0 : Math.min(rawDelta, 0.05);
-    const { t, ground, focusX, focusY, viewWidth, viewHeight } = sceneClock;
+    const { t, focusX, focusY, viewWidth, viewHeight } = sceneClock;
     const halfW = viewWidth * 0.55;
     const halfH = viewHeight * 0.55;
     swimmers.forEach((fish, i) => {
@@ -75,13 +74,17 @@ function AmbientFish({ count }: { count: number }) {
       dummy.scale.setScalar(fish.size);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
-      if (fish.deep) groundColour(colour, 'violet-deep', 'fish-deep-on-tank', ground);
-      else groundColour(colour, 'violet', 'fish-on-tank', ground);
-      mesh.setColorAt(i, colour);
     });
     mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   });
+
+  // Each fish keeps its colour for good, so it is written once.
+  useEffect(() => {
+    const mesh = meshRef.current;
+    if (!mesh) return;
+    swimmers.forEach((fish, i) => mesh.setColorAt(i, paletteColour(fish.deep ? 'violet-deep' : 'violet')));
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  }, [swimmers]);
 
   return (
     <instancedMesh ref={meshRef} args={[fishGeometry, undefined, count]} frustumCulled={false}>
@@ -96,7 +99,7 @@ function SignalFish() {
   useFrame(() => {
     const mesh = meshRef.current;
     if (!mesh) return;
-    const { firing, ground } = sceneClock;
+    const { firing } = sceneClock;
     if (firing.edgeIndex < 0) {
       mesh.visible = false;
       return;
@@ -108,11 +111,10 @@ function SignalFish() {
     mesh.visible = true;
     mesh.position.set(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, 0.7);
     mesh.rotation.set(0, 0, Math.atan2(b.y - a.y, b.x - a.x) + (sceneIsStill() ? 0 : Math.sin(sceneClock.t * 9) * 0.1));
-    groundColour((mesh.material as MeshBasicMaterial).color, 'ember', 'ember-on-tank', ground);
   });
   return (
     <mesh ref={meshRef} geometry={fishGeometry} scale={0.42} visible={false}>
-      <meshBasicMaterial vertexColors side={DoubleSide} />
+      <meshBasicMaterial vertexColors side={DoubleSide} color={paletteColour('ember')} />
     </mesh>
   );
 }

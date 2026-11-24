@@ -15,10 +15,7 @@ export const palette = {
   ember: '#ff7a1a',
   'ember-on-tank': '#ff9447',
   code: '#e7e0ff',
-  'code-on-tank': '#2c1c6b',
   'violet-on-tank': '#8f7be0',
-  'fish-on-tank': '#6d58d6',
-  'fish-deep-on-tank': '#4c38b8',
   'ember-deep': '#e0600a',
 } as const;
 

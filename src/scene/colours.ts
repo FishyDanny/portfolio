@@ -11,8 +11,3 @@ export function paletteColour(key: PaletteKey): Color {
   }
   return colour;
 }
-
-/** Writes the colour between the paper and tank versions of a role into `out`. */
-export function groundColour(out: Color, onPaper: PaletteKey, onTank: PaletteKey, ground: number): Color {
-  return out.copy(paletteColour(onPaper)).lerp(paletteColour(onTank), ground);
-}

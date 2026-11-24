@@ -7,6 +7,8 @@ related_targets: []
 
 ## Scope and mode
 
+> Superseded in part (24 November 2026): the owner removed play mode and, earlier, the scroll story; the hero is centred. DESIGN.md is current. Do not bring play mode back from this brief.
+
 The home page, `src/pages/index.astro`. Mode: Experience (a portfolio). The work itself leads from the first viewport. Round 1 has five parts: the hero, a pinned scroll story, the skills map with proof, play mode, and about plus contact.
 
 ## Audience and job
