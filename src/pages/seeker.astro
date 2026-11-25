@@ -1,0 +1,308 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+
+// Every claim on this page traces to block:seeker in Danny's record (the Pi's USER.md).
+const title = 'Seeker, a case study: Danny Li';
+const description =
+  'How Seeker works: a job search that runs overnight, scores roles against a verified record of experience and writes tailored documents, with checks it cannot skip.';
+const canonical = new URL('/seeker', Astro.site).href;
+
+const decisions = [
+  {
+    head: 'Checks with no way around them',
+    body: 'Every model output lands through door functions with no skip option. They refuse a figure missing from the record, a claim with no cited block, and coursework placed under an employment heading.',
+  },
+  {
+    head: 'Knowing which model answered',
+    body: "Each judgement step is routed to a person's Claude Code session, an API key or a local model router, and the output records which instrument answered. The local router is only allowed to select from the person's own recorded sentences, so a small model can pick a worse sentence but cannot invent one.",
+  },
+  {
+    head: 'Cost stopped before it is spent',
+    body: "Each research and writing call reserves its maximum cost against one daily ceiling for the host before it is sent, and every model response is metered per profile, retries included.",
+  },
+  {
+    head: 'One place that decides who sees what',
+    body: "Per-account profile ownership is enforced in one server function. A profile the caller doesn't own answers 404, so the server doesn't confirm that it exists.",
+  },
+  {
+    head: 'Your own Claude can do the thinking',
+    body: "Seeker exposes 20 MCP tools, so a person's own Claude can do the judgement steps with no API key stored on the server.",
+  },
+];
+const stack = ['TypeScript', 'Node.js', 'Express', 'React', 'Vite', 'Playwright', 'Docker', 'OpenAI API', 'Claude Code', 'MCP'];
+---
+
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/media/seeker-demo-poster.jpg', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="mark" href="/" aria-label="Danny Li, home">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"></circle>
+          <path d="M6.5 12c2.2-3 6.2-3 8.6 0-2.4 3-6.4 3-8.6 0zm8.6 0 2.9-2.2v4.4z" fill="var(--ember)"></path>
+        </svg>
+        <span>danny li</span>
+      </a>
+      <a class="back" href="/#work">All my work</a>
+    </header>
+
+    <main class="case">
+      <p class="kicker">Case study · personal project, July 2026 to now</p>
+      <h1>Seeker</h1>
+      <p class="lede">
+        A job search that runs overnight. Each night it reads new job ads, scores every role against a verified record
+        of my experience, and writes a tailored resume and cover letter for the roles worth sending. I designed and
+        shipped it, and it runs in Docker on a Raspberry Pi.
+      </p>
+
+      <figure class="player">
+        <video controls playsinline preload="none" poster="/media/seeker-demo-poster.jpg" width="1920" height="1080" aria-label="Seeker demo" data-demo="seeker">
+          <source src="/media/seeker-demo.mp4" type="video/mp4" />
+          <track kind="captions" src="/media/seeker-demo.vtt" srclang="en-AU" label="English" default />
+        </video>
+        <figcaption>The two-minute demo, with a made-up job seeker and made-up employers. The repository is private.</figcaption>
+      </figure>
+
+      <section>
+        <h2>The problem</h2>
+        <p>
+          Applying well takes hours per role: reading the ad, deciding whether it fits, then rewriting a resume and a
+          letter around it. Handing that to a language model is fast, but a model will happily claim experience the person
+          never had. So the rule came first: Seeker may only say what the person's record says, and it refuses rather
+          than guesses.
+        </p>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Collect.</strong> Scrapers built on Playwright read the job boards each night.</li>
+          <li><strong>Score.</strong> Every role is scored against the person's verified career record.</li>
+          <li><strong>Write.</strong> Roles that clear the bar get a resume and cover letter written for that ad, from the record alone.</li>
+          <li><strong>Review.</strong> A reviewer model reads held documents and approves them or plans a revision. It writes no sentence itself, quotes each problem it names, and is limited per role and per cycle.</li>
+          <li><strong>Decide.</strong> A React dashboard is where the person triages roles and picks up documents.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Decisions worth asking me about</h2>
+        <div class="decisions">
+          {
+            decisions.map((d) => (
+              <article>
+                <h3>{d.head}</h3>
+                <p>{d.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section>
+        <h2>What it is not</h2>
+        <ul class="limits">
+          <li>
+            It has no standing eval suite. It has re-runnable benchmarks and a calibration step: the deterministic scorer
+            was benchmarked against 355 model-written evaluations.
+          </li>
+          <li>It is a personal tool. It has no customers and earns nothing.</li>
+          <li>I built it with AI coding assistants throughout. I designed it, set its rules and directed the build.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Built with</h2>
+        <ul class="tools">{stack.map((tool) => <li>{tool}</li>)}</ul>
+        <p class="note">Covered by 281 test files, counted on 17 November 2026.</p>
+      </section>
+
+      <p class="next"><a href="/#work">See my other projects</a></p>
+    </main>
+    <Footer />
+    <script>
+      import { send, trackDemos } from '../scripts/track';
+      trackDemos();
+      send({ name: 'case_study_view', target: 'seeker' });
+    </script>
+  </body>
+</html>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.6rem clamp(1rem, 6.6vw, 6rem);
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .mark svg {
+    color: var(--violet);
+  }
+  .back,
+  .next a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 650;
+    color: var(--violet);
+  }
+  .case {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 2rem clamp(1rem, 6.6vw, 2rem) 7rem;
+  }
+  .kicker {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: var(--violet);
+  }
+  h1 {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(3.4rem, 9vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    margin: 1.25rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+  .player {
+    margin: 2.5rem 0 0;
+  }
+  .player video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
+    background: var(--ink);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 1.4rem 3rem rgb(27 16 53 / 0.14);
+  }
+  .player figcaption,
+  .note {
+    margin-top: 0.7rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  section {
+    margin-top: 3.5rem;
+  }
+  h2 {
+    margin: 0 0 1rem;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2rem, 4.4vw, 2.8rem);
+    line-height: 1.05;
+  }
+  section > p,
+  .steps li,
+  .limits li {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  section > p {
+    margin: 0;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .steps li::marker {
+    color: var(--violet);
+    font-weight: 700;
+  }
+  .decisions {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .decisions article {
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--line);
+  }
+  .decisions h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 750;
+  }
+  .decisions p {
+    margin: 0.45rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .limits {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .limits li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .limits li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    border: 2px solid var(--violet);
+  }
+  .tools {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .tools li {
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.55rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    background: var(--lilac);
+  }
+  .next {
+    margin: 4rem 0 0;
+  }
+</style>

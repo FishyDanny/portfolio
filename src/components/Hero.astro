@@ -27,10 +27,15 @@ const sparks = [
       }
     </h1>
     <p class="thesis">I make systems talk</p>
+    <!-- Who, where and what for, in the first screen: a recruiter decides here. Facts from About. -->
+    <p class="who">
+      Software engineer in Sydney, available now. UNSW Computer Science and Actuarial Studies, looking for graduate
+      software, data or actuarial roles.
+    </p>
     <div class="actions">
       <a class="primary" href="#work">See my projects</a>
       <a class="ghost" href="#skills">See my skills</a>
-      <a class="ghost" href="/danny-li-cv.pdf" download>
+      <a class="ghost" href="/danny-li-cv.pdf" download data-cv="hero">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         Download my CV <span class="meta">(PDF)</span>
       </a>
@@ -322,6 +327,14 @@ const sparks = [
     letter-spacing: -0.005em;
     color: var(--violet);
     margin: 0.6rem 0 0;
+  }
+  .who {
+    margin: 1.1rem 0 0;
+    max-width: 34rem;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-wrap: balance;
   }
   .actions {
     display: flex;

@@ -12,6 +12,10 @@ describe('publishing', () => {
     expect(robots).toContain('Sitemap: https://danny.campsitestudios.net/sitemap.xml');
   });
 
+  it('lists the Seeker case study in the sitemap', () => {
+    expect(readFileSync(publicFile('sitemap.xml'), 'utf8')).toContain('<loc>https://danny.campsitestudios.net/seeker</loc>');
+  });
+
   it('lists the home page in the sitemap', () => {
     expect(existsSync(publicFile('sitemap.xml'))).toBe(true);
     expect(readFileSync(publicFile('sitemap.xml'), 'utf8')).toContain('<loc>https://danny.campsitestudios.net/</loc>');

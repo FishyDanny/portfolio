@@ -60,8 +60,14 @@ const host = (url: string): string => url.replace('https://', '');
                   aria-controls={`project-${project.id}`}
                 >
                   {project.video ? `Watch the ${project.name} demo` : `More about ${project.name}`}
+                  {project.video && ' '}
                   {project.video && <span class="len">({project.video.length})</span>}
                 </button>
+                {project.caseStudy && (
+                  <a class="visit" href={project.caseStudy}>
+                    Read the case study
+                  </a>
+                )}
                 {project.url && (
                   <a class="visit" href={project.url}>
                     Visit {host(project.url)}
@@ -99,7 +105,7 @@ const host = (url: string): string => url.replace('https://', '');
             </header>
             {video ? (
               <figure class="player">
-                <video controls playsinline muted preload="none" poster={`/media/${video.file}-poster.jpg`} width="1920" height="1080" aria-label={`${project.name} demo`}>
+                <video controls playsinline muted preload="none" poster={`/media/${video.file}-poster.jpg`} width="1920" height="1080" aria-label={`${project.name} demo`} data-demo={project.id}>
                   <source src={`/media/${video.file}.mp4`} type="video/mp4" />
                   <track kind="captions" src={`/media/${video.file}.vtt`} srclang="en-AU" label="English" default />
                 </video>
@@ -135,6 +141,13 @@ const host = (url: string): string => url.replace('https://', '');
                 </ul>
               </section>
             </div>
+            {project.caseStudy && (
+              <p class="out">
+                <a class="visit" href={project.caseStudy}>
+                  Read the full case study
+                </a>
+              </p>
+            )}
             {project.url && (
               <p class="out">
                 <a class="visit" href={project.url}>
@@ -153,6 +166,10 @@ const host = (url: string): string => url.replace('https://', '');
 </section>
 
 <script>
+  import { PROJECT_IDS } from '../lib/events';
+  import { send, trackDemos } from '../scripts/track';
+
+  trackDemos();
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   // The control that opened a project, so closing it puts focus back there.
   let opener: HTMLElement | null = null;
@@ -162,6 +179,8 @@ const host = (url: string): string => url.replace('https://', '');
     if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
     opener = from.matches('button') ? from : document.querySelector<HTMLElement>(`button.watch[data-open="${id}"]`);
     dialog.showModal();
+    const project = PROJECT_IDS.find((known) => known === id);
+    if (project) send({ name: 'project_open', target: project });
     const video = dialog.querySelector('video');
     // It plays muted with captions on; under reduced motion or with motion paused it waits for the visitor.
     if (video && !calm.matches && !document.documentElement.hasAttribute('data-motion-paused')) {
@@ -192,19 +211,8 @@ const host = (url: string): string => url.replace('https://', '');
   .work {
     position: relative;
     background: var(--paper);
-    padding: calc(6rem + clamp(2.5rem, 6vw, 4.5rem)) clamp(1rem, 6.6vw, 6rem) 6rem;
-  }
-  /* The page surfaces from the tank here: a water line rather than a cut or a fade. */
-  .work::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 0;
-    right: 0;
-    height: clamp(2.5rem, 6vw, 4.5rem);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V36C1260 70 1080 70 900 46C720 22 540 18 360 38C180 58 90 60 0 48Z' fill='%23170b40'/%3E%3C/svg%3E")
-      top / 100% 100% no-repeat;
-    pointer-events: none;
+    /* Work follows the hero on the same white ground, so it needs no water line. */
+    padding: 5rem clamp(1rem, 6.6vw, 6rem) 8rem;
   }
   .intro h2 {
     margin: 0;
@@ -371,11 +379,11 @@ const host = (url: string): string => url.replace('https://', '');
     all: unset;
     box-sizing: border-box;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
+    /* Inline text rather than flex, so a long name wraps as a sentence and the length stays with it. */
+    display: inline-block;
     min-height: 2.75rem;
-    padding: 0 1.1rem;
+    padding: 0.6rem 1.1rem;
+    line-height: 1.55rem;
     border-radius: 0.85rem;
     font-weight: 700;
     color: var(--ink);
@@ -391,6 +399,7 @@ const host = (url: string): string => url.replace('https://', '');
     outline-offset: 3px;
   }
   .len {
+    white-space: nowrap;
     font-weight: 500;
     color: var(--ink-soft);
     font-variant-numeric: tabular-nums;
