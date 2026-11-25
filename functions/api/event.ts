@@ -72,7 +72,8 @@ export async function onRequestPost({ request, env }: EventContext): Promise<Res
     .first<{ n: number }>();
   if ((hit?.n ?? 0) > PER_MINUTE) return reply(429, { 'Retry-After': String(60 - Math.floor((Date.now() / 1000) % 60)) });
 
-  const day = new Date().toISOString().slice(0, 10);
+  // Counted by Sydney's calendar day, which is where the reader is.
+  const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
   await env.DB.batch([
     env.DB.prepare('INSERT INTO events (day, name, target, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (day, name, target) DO UPDATE SET n = n + 1').bind(
       day,
