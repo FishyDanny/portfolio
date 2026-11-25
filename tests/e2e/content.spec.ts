@@ -124,10 +124,57 @@ test.describe('work section', () => {
     await expect(page.locator('#work .feature').filter({ hasText: 'Seeker' })).toContainText('demo data');
   });
 
-  test('links Seeker to its public demo on Campsite Studios', async ({ page }) => {
+  test('clicking a screenshot opens the project with its demo playing muted, captions on', async ({ page }) => {
     await page.goto('/');
     const seeker = page.locator('#work .feature').filter({ has: page.locator('h3', { hasText: /^Seeker$/ }) });
-    await expect(seeker.getByRole('link', { name: /Watch the two-minute demo/ })).toHaveAttribute('href', 'https://campsitestudios.net/projects#seeker');
+    await seeker.locator('.shot').click();
+    const dialog = page.getByRole('dialog', { name: 'Seeker' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused();
+    const video = dialog.locator('video');
+    await expect(video.locator('source')).toHaveAttribute('src', '/media/seeker-demo.mp4');
+    await expect(video.locator('track')).toHaveAttribute('src', '/media/seeker-demo.vtt');
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => ({ playing: !v.paused, muted: v.muted, captions: v.textTracks[0]?.mode }))).toEqual({ playing: true, muted: true, captions: 'showing' });
+    await expect(dialog.getByRole('heading', { name: "What it's for" })).toBeVisible();
+    await expect(dialog.getByRole('heading', { name: 'Worth asking me about' })).toBeVisible();
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
+    const serious = (await new AxeBuilder({ page }).include('#project-seeker').analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(serious.map((v) => v.id)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    // Closed, the dialog leaves the accessibility tree, so its video is found by id.
+    expect(await page.locator('#project-seeker video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await expect(seeker.getByRole('button', { name: 'Watch the Seeker demo (2 min)' })).toBeFocused();
+  });
+
+  test('every project opens from its button; Duopolis shows its sign-in page and says why there is no demo', async ({ page }) => {
+    await page.goto('/');
+    for (const name of ['Seeker', 'Minishift', 'Campsite Studios', 'Super Compare']) {
+      await page.getByRole('button', { name: new RegExp(`^Watch the ${name} demo`) }).click();
+      const dialog = page.getByRole('dialog', { name });
+      await expect(dialog.locator('video')).toHaveCount(1);
+      await dialog.getByRole('button', { name: 'Close' }).click();
+      await expect(dialog).toBeHidden();
+    }
+    await page.getByRole('button', { name: 'More about Duopolis' }).click();
+    const duopolis = page.getByRole('dialog', { name: 'Duopolis' });
+    await expect(duopolis.locator('video')).toHaveCount(0);
+    await expect(duopolis).toContainText('client data');
+    // A click on the dimmed page outside the sheet closes it.
+    await page.mouse.click(5, 5);
+    await expect(duopolis).toBeHidden();
+  });
+
+  test.describe('with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('a demo waits for the visitor instead of playing on its own', async ({ page }) => {
+      await page.goto('/');
+      await page.getByRole('button', { name: /^Watch the Minishift demo/ }).click();
+      const video = page.getByRole('dialog', { name: 'Minishift' }).locator('video');
+      await expect(video).toBeVisible();
+      await page.waitForTimeout(800);
+      expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    });
   });
 
   test('has no list of smaller products, and links Minishift to Campsite Studios', async ({ page }) => {
