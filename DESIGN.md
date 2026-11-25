@@ -225,7 +225,8 @@ Shadows are few and soft, and each one belongs to a specific element.
 
 ### Shadow Vocabulary
 - **Signal glow** (`box-shadow: 0 0.35rem 1.1rem rgb(255 122 26 / 0.3)`, deepening on hover): only under the orange primary action on paper.
-- **Floating control** (`box-shadow: 0 0 0 2px var(--line), 0 0.4rem 1rem rgb(27 16 53 / 0.12)`): the pause control on paper.
+- **Floating control** (`box-shadow: 0 0 0 2px var(--line), 0 0.4rem 1rem rgb(27 16 53 / 0.12)`): the pause control on paper, and the demo badge on each project screenshot.
+- **Project sheet** (`box-shadow: 0 0 0 1px var(--line), 0 2rem 5rem rgb(27 16 53 / 0.35)`): the project modal, the one surface that floats over the page, on a backdrop of ink at 0.72.
 
 ### Named Rules
 **The Water Line Rule.** Where paper and tank meet as page sections (into About and back down into contact), the edge is a gentle wave the height of clamp(2.5rem, 6vw, 4.5rem), never a straight cut or a fade.
@@ -261,6 +262,13 @@ Confident and warm; one per state.
 - The readout under the projects says the skill, its proof line and the project with its dates, through a polite live region. It covers nothing.
 - The signal does not run under reduced motion or while motion is paused.
 - **The ledger** is the same content for phones and for no JavaScript: one row per project, busiest first, with its tags and every proof line in plain view, each shared line once. Only one of the two layouts is ever displayed, so assistive tech meets the skills once.
+
+### Project modal (asked for by the owner, 25 November 2026)
+- Each work card's screenshot opens its project: a pointer click on the screenshot, or the outlined "Watch the [project] demo (length)" button beside it, which is the keyboard's way in. A small paper badge on the screenshot says "Watch the demo · length" and turns violet on hover.
+- The modal is a native dialog on paper, up to 64rem wide, 1.25rem corners, with the project's label in violet and its name in the title italic, a round close button, then the demo, then three parts: What it's for, Built with (lilac tool chips with 0.55rem corners) and Worth asking me about (ringed bullets). A visit link closes it when the project has an address.
+- The demo plays muted with captions on as the modal opens; under reduced motion or with motion paused it waits for the visitor. Videos load only when a modal opens. Closing pauses it and returns focus to the card's button. Escape, the close button and a click on the dimmed page all close it, and the page behind does not scroll.
+- Every word in a modal traces to Danny's record, like the cards. A project with no demo (Duopolis, a sign-in portal holding client data) shows its screenshot and says why.
+- The demos share the Campsite Studios demo look: a title card, the recording framed in a browser window on plan paper, an end card and synthesised music. A project that isn't a Campsite product carries Danny's name on its cards and tape instead of the studio's. `docs/media/` holds the recorder and producer.
 
 ### Navigation
 - Sits over the hero with no bar or background. The mark is a violet ring around a small orange fish beside "danny li" in 800. Section links are lowercase, Soft Ink, 600; hover turns them violet and underlined. A skip link appears on focus as an ink pill.
