@@ -38,6 +38,8 @@ export interface Project {
   url?: string;
   video?: ProjectVideo;
   detail: ProjectDetail;
+  /** A written case study on this site. */
+  caseStudy?: string;
   /** File name in src/assets/projects, without the extension. */
   image: string;
   alt: string;
@@ -55,6 +57,7 @@ export const featuredProjects: Project[] = [
     ],
     stack: 'TypeScript, Playwright, React, Express',
     video: { file: 'seeker-demo', length: '2 min', note: 'Shown with a made-up job seeker and made-up employers.' },
+    caseStudy: '/seeker',
     detail: {
       purpose: 'An autonomous job search for one person. Each night it reads new job ads, scores every role against a verified record of their experience, and writes a tailored resume and cover letter for the roles worth applying to.',
       tools: ['TypeScript', 'Node.js', 'Express', 'React', 'Vite', 'Playwright', 'Docker', 'OpenAI API', 'Claude Code', 'MCP'],

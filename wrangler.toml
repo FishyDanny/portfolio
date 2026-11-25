@@ -1,0 +1,12 @@
+# Cloudflare Pages settings for the dannyli project. The dashboard held nothing but the
+# compatibility date when this file was added (26 November 2026), so this file now owns them.
+name = "dannyli"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-17"
+
+# Anonymous counts of CV downloads, demo plays and case study views (functions/api/event.ts).
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-events"
+database_id = "1f9cd4f3-54ab-4a25-97c0-ab88530ffb09"
+migrations_dir = "migrations"

@@ -208,9 +208,9 @@ Interface text (buttons, nav, skill names) uses 600 to 700 at about 1 to 1.05rem
 
 ## Layout
 
-The page is one column of sections. The 3D canvas sits behind the hero only, as tall as the hero (the larger of 100svh and 36rem), and scrolls away with it. Content sits inside a horizontal gutter (clamp(1rem, 6.6vw, 6rem)) shared by the nav, hero, skills, About and contact, so every left edge lines up. Sections breathe at 6rem to 7rem of vertical padding.
+The page is one column of sections, in this order since 26 November 2026: hero, work, skills, about, contact. Work comes before skills because the projects and their demos are the stronger proof; the white work section meets the skills tank at a water line, and About surfaces from it at another. The 3D canvas sits behind the hero only, as tall as the hero (the larger of 100svh and 36rem), and scrolls away with it. Content sits inside a horizontal gutter (clamp(1rem, 6.6vw, 6rem)) shared by the nav, hero, skills, About and contact, so every left edge lines up. Sections breathe at 6rem to 7rem of vertical padding.
 
-The hero fills the first screen and is centred: the title, the subtitle, three actions in a row (See my projects, See my skills, Download my CV), in a column capped at 52rem. The whole map sits behind it as a backdrop at half opacity, all of it in view on a wide screen and its middle covering a tall phone screen, under a soft white pool centred on the words. Under 30rem the actions stack to full width. The pause control sits in the hero's bottom right corner and scrolls away with it.
+The hero fills the first screen and is centred: the title, the subtitle, one Soft Ink line saying who Danny is, where, that he is available and which roles he wants (1.1rem, up to 34rem wide), three actions in a row (See my projects, See my skills, Download my CV), in a column capped at 52rem. The whole map sits behind it as a backdrop at half opacity, all of it in view on a wide screen and its middle covering a tall phone screen, under a soft white pool centred on the words. Under 30rem the actions stack to full width. The pause control sits in the hero's bottom right corner and scrolls away with it.
 
 
 The skills section is a switchboard from 64rem up: skill tags by cluster on the left, a wire gap of clamp(5rem, 11vw, 11rem), then a column of projects (13rem to 17rem) with the readout beneath it. Below 64rem, and without JavaScript, it is the ledger: one row per project, name and dates in a 15rem column, its tags and proof lines beside them, stacking below 48rem. About is a two-column grid (photo up to 22rem, text up to 40rem) that stacks below 48rem.
@@ -269,6 +269,13 @@ Confident and warm; one per state.
 - The demo plays muted with captions on as the modal opens; under reduced motion or with motion paused it waits for the visitor. Videos load only when a modal opens. Closing pauses it and returns focus to the card's button. Escape, the close button and a click on the dimmed page all close it, and the page behind does not scroll.
 - Every word in a modal traces to Danny's record, like the cards. A project with no demo (Duopolis, a sign-in portal holding client data) shows its screenshot and says why.
 - The demos share the Campsite Studios demo look: a title card, the recording framed in a browser window on plan paper, an end card and synthesised music. A project that isn't a Campsite product carries Danny's name on its cards and tape instead of the studio's. `docs/media/` holds the recorder and producer.
+
+### Case study page (/seeker, 26 November 2026)
+- A reading page in a 50rem column on paper: a violet kicker, the name in the title italic at up to 6rem, a lede, the demo, then sections with italic headings (The problem, How it works, Decisions worth asking me about, What it is not, Built with). Decisions sit on a 3px Wire Lilac rule. The footer is the home page's.
+- Every claim traces to Danny's record, and the page says what Seeker is not.
+
+### Counting
+- The site counts CV downloads, demo plays and quarters watched, projects opened and the case study read, anonymously, through one Pages Function. The footer says so in one line. Nothing is sent when the browser asks not to be tracked.
 
 ### Navigation
 - Sits over the hero with no bar or background. The mark is a violet ring around a small orange fish beside "danny li" in 800. Section links are lowercase, Soft Ink, 600; hover turns them violet and underlined. A skip link appears on focus as an ink pill.

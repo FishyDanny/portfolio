@@ -33,3 +33,7 @@ playwright-report/
 # local workflow state
 .superpowers/
 .impeccable/questions/
+
+# local secrets for wrangler pages dev
+.dev.vars
+.wrangler/

@@ -187,6 +187,49 @@ test.describe('work section', () => {
   });
 });
 
+test('the first screen says who he is, where, that he is available, and which roles he wants', async ({ page }) => {
+  await page.goto('/');
+  const who = page.locator('#top .who');
+  await expect(who).toContainText('Software engineer in Sydney, available now');
+  await expect(who).toContainText('UNSW Computer Science and Actuarial Studies');
+  await expect(who).toContainText('graduate software, data or actuarial roles');
+  const box = await who.boundingBox();
+  expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+});
+
+test('work comes before skills, on the page and in the navigation', async ({ page }) => {
+  await page.goto('/');
+  const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map((s) => s.id));
+  expect(order).toEqual(['top', 'work', 'skills', 'about']);
+  await expect(page.locator('.site-nav nav a')).toHaveText(['work', 'skills', 'about', 'contact']);
+});
+
+test('the Seeker case study has its own page, linked from the card and the modal', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  const seeker = page.locator('#work .feature').filter({ has: page.locator('h3', { hasText: /^Seeker$/ }) });
+  await expect(seeker.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', '/seeker');
+  await expect(page.locator('#project-seeker a[href="/seeker"]')).toHaveCount(1);
+  await page.goto('/seeker');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Seeker');
+  for (const name of ['The problem', 'How it works', 'Decisions worth asking me about', 'What it is not', 'Built with']) {
+    await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+  }
+  await expect(page.locator('video[data-demo="seeker"] track')).toHaveAttribute('src', '/media/seeker-demo.vtt');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://danny.campsitestudios.net/seeker');
+  await expect(page.getByRole('link', { name: 'See my other projects' })).toHaveAttribute('href', '/#work');
+  const serious = (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  expect(serious.map((v) => v.id)).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('says plainly what the site counts', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#contact')).toContainText('counts CV downloads and demo plays');
+  await expect(page.locator('a[data-cv]')).toHaveCount(2);
+});
+
 test('about me is his pitch: UNSW, Duo Tax, Koala Living, Sydney, available now, all in the past tense', async ({ page }) => {
   await page.goto('/');
   const about = page.locator('#about');

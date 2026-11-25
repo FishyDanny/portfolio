@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (static output) with one React island running React Three Fiber, GSAP ScrollTrigger and Tailwind CSS 4. Deployed to Cloudflare Pages. Chosen by Danny over Next.js and plain Vite: it gives a fast first paint, with the 3D scene loading after it.
+Astro (static output) with one React island running React Three Fiber, and Tailwind CSS 4 under its own tokens. A Pages Function with D1 counts CV downloads and demo plays anonymously. Deployed to Cloudflare Pages. Chosen by Danny over Next.js and plain Vite: it gives a fast first paint, with the 3D scene loading after it.
 
 ## Users
 
@@ -22,7 +22,7 @@ Danny Li's personal portfolio. It has two jobs, in order:
 
 Success is a hiring manager who remembers the site and trusts what it says enough to book an interview.
 
-Round 1 covers the hero, a scroll-driven skills story, the skills map and a play mode. Project case studies come in round 2.
+Round 1 (17 November 2026) covered the hero, a scroll-driven skills story, the skills map and a play mode. By 26 November the scroll story and play mode were gone, by the owner's choice: the hero says who Danny is and what roles he wants, work comes first with a recorded demo per project, the skills are a switchboard, and Seeker has a case study page.
 
 ## Positioning
 
