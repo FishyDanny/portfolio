@@ -41,11 +41,11 @@ export const skills: SkillNode[] = [
   { id: 'scraping', label: 'Playwright scraping', cluster: 'automation', source: 'Seeker', proof: 'Seeker scrapes job boards nightly with Playwright and scores every role against verified experience.' },
   { id: 'ocr', label: 'OCR', cluster: 'automation', source: 'Duo Tax, 2026', proof: 'Worked with OCR at Duo Tax.' },
 
-  { id: 'react', label: 'React', cluster: 'frontend', source: 'Super Compare', proof: 'Built Super Compare, a superannuation comparison tool, in React and TypeScript.' },
+  { id: 'react', label: 'React', cluster: 'frontend', source: 'Super Compare', proof: 'Forked Super Compare, a superannuation comparison tool, from a UNSW team project and added its retirement projection and tax breakdown in React and TypeScript.' },
   { id: 'typescript', label: 'TypeScript', cluster: 'frontend', source: 'Minishift', proof: 'Took a university group project on alone and kept building it into Minishift, a rostering SaaS in TypeScript, React and Express.' },
   { id: 'nextjs', label: 'Next.js', cluster: 'frontend', source: 'RecipeBrowser', proof: 'Built RecipeBrowser on the Next.js App Router, with session auth and recipe remixing.' },
-  { id: 'tailwind', label: 'Tailwind CSS', cluster: 'frontend', source: 'Super Compare', proof: 'Styled Super Compare with Tailwind CSS and Radix UI.' },
-  { id: 'a11y', label: 'Accessibility', cluster: 'frontend', source: 'Super Compare', proof: 'Met WCAG 2.1 AA with screen-reader and keyboard support on Super Compare.' },
+  { id: 'tailwind', label: 'Tailwind CSS', cluster: 'frontend', source: 'Super Compare', proof: 'Built the screens I added to Super Compare in Tailwind CSS and Radix UI.' },
+  { id: 'a11y', label: 'Accessibility', cluster: 'frontend', source: 'Super Compare', proof: 'Added screen-reader and keyboard support to Super Compare, to WCAG 2.1 AA.' },
 
   { id: 'express', label: 'Node and Express', cluster: 'backend', source: 'Minishift', proof: "Hardened Minishift's Express server with Helmet, auth rate limiting and request ids." },
   { id: 'postgres', label: 'PostgreSQL', cluster: 'backend', source: 'Minishift', proof: 'Moved Minishift off Supabase onto self-hosted PostgreSQL, Redis and JWT auth.' },

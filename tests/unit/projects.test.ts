@@ -27,11 +27,13 @@ describe('projects data', () => {
     expect(featuredProjects.find((p) => p.id === 'minishift')!.url).toBe('https://minishift.campsitestudios.net');
   });
 
-  it('names Super Compare as a UNSW team project, says which part was his, and carries its disclaimer', () => {
+  it('names Super Compare as a personal project forked from a UNSW team project, and carries its disclaimer', () => {
     const superCompare = featuredProjects.find((p) => p.id === 'super-compare')!;
-    expect(superCompare.label).toMatch(/UNSW team project/);
-    expect(superCompare.label).toMatch(/Super Consumers Australia/);
-    expect(superCompare.line).toMatch(/I built the working app/);
+    expect(superCompare.label).toBe('Personal project, forked from a UNSW team project');
+    expect(superCompare.line).toMatch(/forked it from a UNSW team project/);
+    expect(superCompare.line).not.toMatch(/I built the working app/);
+    expect(superCompare.detail.purpose).toMatch(/came from the team version/);
+    expect(JSON.stringify(superCompare)).not.toMatch(/Super Consumers|Lovable/i);
     expect(superCompare.line).toMatch(/not financial advice/);
     expect(superCompare.url).toBeUndefined();
   });
