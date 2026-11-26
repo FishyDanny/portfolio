@@ -149,7 +149,6 @@ export const featuredProjects: Project[] = [
     line: 'Compares Australian super funds for a person, from fees, returns and risk. I forked it from a UNSW team project and kept building it alone. Educational, not financial advice.',
     points: [
       'Added the retirement projection, with compound growth adjusted for inflation, and an interactive breakdown of the 15% contributions tax.',
-      'Narrowed it to five major funds, with their data checked against a schema.',
       'Added screen reader and keyboard support to WCAG 2.1 AA, and its 26 test files.',
     ],
     stack: 'React, TypeScript, Vite, Tailwind CSS, Radix UI',
@@ -160,7 +159,6 @@ export const featuredProjects: Project[] = [
       tools: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS', 'Radix UI'],
       talk: [
         'Retirement projections with compound growth adjusted for inflation, and an interactive breakdown of the 15% contributions tax.',
-        'Five major funds, with their data checked against a schema.',
         'Screen reader and keyboard support, to WCAG 2.1 AA.',
         'Its 26 test files. The team version had none.',
       ],
