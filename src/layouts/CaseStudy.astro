@@ -1,0 +1,328 @@
+---
+/**
+ * The shared shape of a case study page: a kicker, the name, a lede, the demo, then the problem,
+ * how it works, the decisions worth asking about, its limits and its tools. Each page passes its
+ * own copy, and every claim in that copy traces to one block of Danny's record (the Pi's USER.md).
+ */
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import type { CaseStudyId } from '../lib/events';
+
+export interface CaseStudyPoint {
+  head: string;
+  body: string;
+}
+
+export interface CaseStudyVideo {
+  /** Base name in public/media: <file>.mp4, <file>.vtt and <file>-poster.jpg. */
+  file: string;
+  caption: string;
+}
+
+export interface CaseStudySection {
+  heading: string;
+  text: string;
+}
+
+interface Props {
+  id: CaseStudyId;
+  name: string;
+  description: string;
+  kicker: string;
+  lede: string;
+  video: CaseStudyVideo;
+  problem: CaseStudySection;
+  /** An ordered walk through the product, when there is one to give. */
+  steps?: { heading: string; items: CaseStudyPoint[] };
+  decisions: CaseStudyPoint[];
+  limits: string[];
+  stack: string[];
+  note?: string;
+  visit?: { href: string; label: string };
+}
+
+const { id, name, description, kicker, lede, video, problem, steps, decisions, limits, stack, note, visit } = Astro.props;
+const title = `${name}, a case study: Danny Li`;
+const canonical = new URL(`/${id}`, Astro.site).href;
+---
+
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(`/media/${video.file}-poster.jpg`, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="mark" href="/" aria-label="Danny Li, home">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"></circle>
+          <path d="M6.5 12c2.2-3 6.2-3 8.6 0-2.4 3-6.4 3-8.6 0zm8.6 0 2.9-2.2v4.4z" fill="var(--ember)"></path>
+        </svg>
+        <span>danny li</span>
+      </a>
+      <a class="back" href="/#work">All my work</a>
+    </header>
+
+    <main class="case" data-case={id}>
+      <p class="kicker">{kicker}</p>
+      <h1>{name}</h1>
+      <p class="lede">{lede}</p>
+
+      <figure class="player">
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster={`/media/${video.file}-poster.jpg`}
+          width="1920"
+          height="1080"
+          aria-label={`${name} demo`}
+          data-demo={id}
+        >
+          <source src={`/media/${video.file}.mp4`} type="video/mp4" />
+          <track kind="captions" src={`/media/${video.file}.vtt`} srclang="en-AU" label="English" default />
+        </video>
+        <figcaption>{video.caption}</figcaption>
+      </figure>
+
+      <section>
+        <h2>{problem.heading}</h2>
+        <p>{problem.text}</p>
+      </section>
+
+      {
+        steps && (
+          <section>
+            <h2>{steps.heading}</h2>
+            <ol class="steps">
+              {steps.items.map((step) => (
+                <li>
+                  <strong>{step.head}</strong> {step.body}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      <section>
+        <h2>Decisions worth asking me about</h2>
+        <div class="decisions">
+          {
+            decisions.map((d) => (
+              <article>
+                <h3>{d.head}</h3>
+                <p>{d.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section>
+        <h2>What it is not</h2>
+        <ul class="limits">{limits.map((limit) => <li>{limit}</li>)}</ul>
+      </section>
+
+      <section>
+        <h2>Built with</h2>
+        <ul class="tools">{stack.map((tool) => <li>{tool}</li>)}</ul>
+        {note && <p class="note">{note}</p>}
+      </section>
+
+      <p class="next">
+        {visit && <a href={visit.href}>{visit.label}</a>}
+        <a href="/#work">See my other projects</a>
+      </p>
+    </main>
+    <Footer />
+    <script>
+      import { send, trackDemos } from '../scripts/track';
+      import { CASE_STUDY_IDS, type CaseStudyId } from '../lib/events';
+      trackDemos();
+      const id = document.querySelector<HTMLElement>('main[data-case]')?.dataset.case;
+      if (CASE_STUDY_IDS.includes(id as CaseStudyId)) send({ name: 'case_study_view', target: id as CaseStudyId });
+    </script>
+  </body>
+</html>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.6rem clamp(1rem, 6.6vw, 6rem);
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .mark svg {
+    color: var(--violet);
+  }
+  .back,
+  .next a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 650;
+    color: var(--violet);
+  }
+  .case {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 2rem clamp(1rem, 6.6vw, 2rem) 7rem;
+  }
+  .kicker {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: var(--violet);
+  }
+  h1 {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(3.4rem, 9vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .lede {
+    margin: 1.25rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+  .player {
+    margin: 2.5rem 0 0;
+  }
+  .player video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
+    background: var(--ink);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 1.4rem 3rem rgb(27 16 53 / 0.14);
+  }
+  .player figcaption,
+  .note {
+    margin-top: 0.7rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  section {
+    margin-top: 3.5rem;
+  }
+  h2 {
+    margin: 0 0 1rem;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2rem, 4.4vw, 2.8rem);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  section > p,
+  .steps li,
+  .limits li {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  section > p {
+    margin: 0;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .steps li::marker {
+    color: var(--violet);
+    font-weight: 700;
+  }
+  .decisions {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .decisions article {
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--line);
+  }
+  .decisions h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 750;
+  }
+  .decisions p {
+    margin: 0.45rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .limits {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .limits li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .limits li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    border: 2px solid var(--violet);
+  }
+  .tools {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .tools li {
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.55rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    background: var(--lilac);
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 4rem 0 0;
+  }
+</style>
