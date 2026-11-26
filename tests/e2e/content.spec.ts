@@ -207,7 +207,7 @@ test('work comes before skills, on the page and in the navigation', async ({ pag
 const caseStudies = [
   { id: 'seeker', name: 'Seeker', video: 'seeker-demo', sections: ['The problem', 'How it works'] },
   { id: 'minishift', name: 'Minishift', video: 'minishift-demo', sections: ['Where it started'] },
-  { id: 'super-compare', name: 'Super Compare', video: 'super-compare-demo', sections: ['The problem', 'How it works'] },
+  { id: 'super-compare', name: 'Super Compare', video: 'super-compare-demo', sections: ['Where it started', 'How it works'] },
 ];
 
 for (const study of caseStudies) {
@@ -261,9 +261,14 @@ test('the Minishift case study claims none of the capstone team figures', async 
   expect(text).toContain('team of five');
 });
 
-test('the Super Compare case study says it is not financial advice', async ({ page }) => {
+test('the Super Compare case study says it is not financial advice, and that it was forked from a team project', async ({ page }) => {
   await page.goto('/super-compare');
-  await expect(page.locator('main')).toContainText('not financial advice');
+  const main = page.locator('main');
+  await expect(main).toContainText('not financial advice');
+  await expect(main).toContainText('forked from a UNSW team project');
+  await expect(main).toContainText('came from the team version');
+  const text = await main.innerText();
+  expect(text).not.toMatch(/Super Consumers|Lovable/i);
 });
 
 test('says plainly what the site counts', async ({ page }) => {

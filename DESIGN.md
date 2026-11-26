@@ -272,7 +272,8 @@ Confident and warm; one per state.
 
 ### Case study pages (/seeker, /minishift, /super-compare)
 - One layout, `src/layouts/CaseStudy.astro`, takes each page's copy. A reading page in a 50rem column on paper: a violet kicker, the name in the title italic at up to 6rem, a lede, the demo, then sections with italic headings (the problem, or where it started; how it works, when there is a product walk to give; Decisions worth asking me about; What it is not; Built with). Decisions sit on a 3px Wire Lilac rule. The footer is the home page's.
-- Every claim traces to one block of Danny's record, and each page says what the project is not. Minishift's page separates the five-person capstone from the solo work and carries none of the capstone's figures.
+- Every claim traces to one block of Danny's record, and each page says what the project is not. Minishift's page separates the five-person capstone from the solo work and carries none of the capstone's figures. Super Compare is a personal project forked from a UNSW team project: its card and page say so, and claim only what the repository history shows arriving after the fork (the projection, the tax breakdown, the five-fund data checks, accessibility and the tests), never the team version's questionnaire or suitability score.
+- Nothing names the industry challenge or the tool the team version was started in.
 
 ### Counting
 - The site counts CV downloads, demo plays and quarters watched, projects opened and the case studies read, anonymously, through one Pages Function. The footer says so in one line. Nothing is sent when the browser asks not to be tracked.
