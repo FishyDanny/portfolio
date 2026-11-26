@@ -1,7 +1,7 @@
 /**
  * Anonymous counts of what visitors do: CV downloads, demos played and how far, projects opened,
  * the case study read. No cookies and nothing about the visitor; a visitor who asks not to be
- * tracked (Do Not Track or Global Privacy Control) sends nothing at all.
+ * tracked (Do Not Track or Global Privacy Control) sends nothing at all, and nor does an automated browser.
  */
 import { CV_PLACES, DEMO_IDS, PROGRESS, type CvPlace, type DemoId, type SiteEvent } from '../lib/events';
 
@@ -9,9 +9,13 @@ interface PrivacyNavigator extends Navigator {
   globalPrivacyControl?: boolean;
 }
 
+/**
+ * True when the visitor asked not to be tracked, or when the browser is driven by automation
+ * (navigator.webdriver), so test runs against the live site never land in the counts.
+ */
 const optedOut = (): boolean => {
   const nav = navigator as PrivacyNavigator;
-  return nav.doNotTrack === '1' || nav.globalPrivacyControl === true;
+  return nav.webdriver === true || nav.doNotTrack === '1' || nav.globalPrivacyControl === true;
 };
 
 export function send(event: SiteEvent): void {
