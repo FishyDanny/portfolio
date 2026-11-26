@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (static output) with one React island running React Three Fiber, and Tailwind CSS 4 under its own tokens. A Pages Function with D1 counts CV downloads and demo plays anonymously. Deployed to Cloudflare Pages. Chosen by Danny over Next.js and plain Vite: it gives a fast first paint, with the 3D scene loading after it.
+Astro (static output) with one React island running React Three Fiber, and Tailwind CSS 4 under its own tokens. A Pages Function with D1 counts CV downloads, demo plays and project opens anonymously. Deployed to Cloudflare Pages. Chosen by Danny over Next.js and plain Vite: it gives a fast first paint, with the 3D scene loading after it.
 
 ## Users
 

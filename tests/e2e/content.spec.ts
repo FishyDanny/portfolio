@@ -268,7 +268,7 @@ test('the Super Compare case study says it is not financial advice', async ({ pa
 
 test('says plainly what the site counts', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#contact')).toContainText('counts CV downloads and demo plays');
+  await expect(page.locator('#contact')).toContainText('counts CV downloads, demo plays and which projects are opened');
   await expect(page.locator('a[data-cv]')).toHaveCount(2);
 });
 

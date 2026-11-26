@@ -7,7 +7,7 @@ My personal site, live at [danny.campsitestudios.net](https://danny.campsitestud
 - **Astro** renders every page as static HTML: the hero, the work, the skills and their proof, about and contact.
 - **React Three Fiber** (Three.js) draws the backdrop in a single React island. A small shell loads the 3D chunk only after the page has painted and the browser is idle.
 - **Tailwind CSS 4** under my own design tokens, and Bricolage Grotesque, Cormorant Garamond and Martian Mono, self-hosted.
-- **A Cloudflare Pages Function and D1** count CV downloads and demo plays, anonymously.
+- **A Cloudflare Pages Function and D1** count CV downloads, demo plays and project opens, anonymously.
 - **Vitest** for the logic and **Playwright** (with axe) for the pages.
 - Deployed on **Cloudflare Pages**.
 
