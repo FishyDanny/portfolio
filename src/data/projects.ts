@@ -82,6 +82,7 @@ export const featuredProjects: Project[] = [
     ],
     stack: 'TypeScript, React, Express, PostgreSQL, Redis, Stripe',
     url: 'https://minishift.campsitestudios.net',
+    caseStudy: '/minishift',
     video: { file: 'minishift-demo', length: '1 min', note: 'Shown with a fictional cafe and its sample week of staff.' },
     detail: {
       purpose: 'Rostering for Australian shift teams. It began as a five-person university project; after the course ended I took it on alone and have kept building it.',
@@ -152,6 +153,7 @@ export const featuredProjects: Project[] = [
       'Meets WCAG 2.1 AA with screen reader and keyboard support, and needs no account: answers stay in the browser session.',
     ],
     stack: 'React, TypeScript, Vite, Tailwind CSS, Radix UI',
+    caseStudy: '/super-compare',
     video: { file: 'super-compare-demo', length: '1 min', note: 'Run locally with a made-up profile. The app itself is branded RetireMate.' },
     detail: {
       purpose: "Compares Australian super funds for one person, from fees, returns and risk. A UNSW team project for Super Consumers Australia's industry challenge, where I built the working app. Educational, not financial advice.",

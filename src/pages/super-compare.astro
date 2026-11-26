@@ -1,0 +1,59 @@
+---
+import CaseStudy from '../layouts/CaseStudy.astro';
+
+// Every claim on this page traces to block:super-compare in Danny's record (the Pi's USER.md).
+// It is educational and not financial advice, and the page says so.
+---
+
+<CaseStudy
+  id="super-compare"
+  name="Super Compare"
+  description="How Super Compare works: five major Australian super funds compared on fees, returns and risk, scored against one person, with retirement projections. Educational, not financial advice."
+  kicker="Case study · October 2025 to May 2026"
+  lede="Compares five major Australian super funds for one person. It puts each fund’s fees, returns and risk in one explanatory interface, scores every fund against the person’s age, risk profile and preferences, and projects their balance at retirement. It is educational, not financial advice."
+  video={{
+    file: 'super-compare-demo',
+    caption: 'Run locally with a made-up profile. The app itself is branded RetireMate. It has no public address, and the repository is private.',
+  }}
+  problem={{
+    heading: 'The problem',
+    text: 'Choosing a super fund means weighing fees, returns and risk that are hard to compare side by side, for a decision that compounds over decades. Super Compare puts those figures for five major funds in one place, explains them, and asks for no account.',
+  }}
+  steps={{
+    heading: 'How it works',
+    items: [
+      { head: 'Tell it about you.', body: 'Your age, your risk profile and what you care about in a fund.' },
+      { head: 'Compare.', body: 'Fees, returns and risk for five major funds, in one explanatory interface.' },
+      { head: 'Score.', body: 'Each fund gets a suitability score against your answers.' },
+      {
+        head: 'Project.',
+        body: 'A compound-interest projection to retirement, adjusted for inflation, with an interactive breakdown of the 15% contributions tax.',
+      },
+    ],
+  }}
+  decisions={[
+    {
+      head: 'No account to make',
+      body: 'Answers are held in session storage instead of an account, so there is nothing to sign up for and they last only as long as the browser session.',
+    },
+    {
+      head: 'Usable by screen reader and keyboard',
+      body: 'It meets WCAG 2.1 AA, with screen reader and keyboard navigation support.',
+    },
+    {
+      head: 'Showing the tax',
+      body: 'Contributions are taxed at 15% on the way in. An interactive breakdown shows that step instead of hiding it inside one number.',
+    },
+    {
+      head: 'Projections adjusted for inflation',
+      body: 'The retirement projection compounds returns and adjusts for inflation, so a balance decades away is not read as if it were money today.',
+    },
+  ]}
+  limits={[
+    'It is not financial advice, and it has no regulatory standing. It says it is educational.',
+    'It covers five major funds, not the whole market.',
+    'It is not published: there is no public address to visit.',
+  ]}
+  stack={['React 18', 'TypeScript', 'Vite', 'Tailwind CSS', 'Radix UI']}
+  note="Covered by 26 test files."
+/>

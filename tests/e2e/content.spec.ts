@@ -182,7 +182,7 @@ test.describe('work section', () => {
     await expect(page.locator('#work .more')).toHaveCount(0);
     await expect(page.locator('#work').getByText("more i've shipped")).toHaveCount(0);
     const minishift = page.locator('#work .feature').filter({ has: page.locator('h3', { hasText: /^Minishift$/ }) });
-    await expect(minishift.locator('a.visit')).toHaveAttribute('href', 'https://minishift.campsitestudios.net');
+    await expect(minishift.getByRole('link', { name: /^Visit minishift/ })).toHaveAttribute('href', 'https://minishift.campsitestudios.net');
     await expect(page.locator('#work a[href*="s72-minishift"]')).toHaveCount(0);
   });
 });
@@ -204,24 +204,50 @@ test('work comes before skills, on the page and in the navigation', async ({ pag
   await expect(page.locator('.site-nav nav a')).toHaveText(['work', 'skills', 'about', 'contact']);
 });
 
-test('the Seeker case study has its own page, linked from the card and the modal', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
-  const seeker = page.locator('#work .feature').filter({ has: page.locator('h3', { hasText: /^Seeker$/ }) });
-  await expect(seeker.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', '/seeker');
-  await expect(page.locator('#project-seeker a[href="/seeker"]')).toHaveCount(1);
-  await page.goto('/seeker');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Seeker');
-  for (const name of ['The problem', 'How it works', 'Decisions worth asking me about', 'What it is not', 'Built with']) {
-    await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
-  }
-  await expect(page.locator('video[data-demo="seeker"] track')).toHaveAttribute('src', '/media/seeker-demo.vtt');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://danny.campsitestudios.net/seeker');
-  await expect(page.getByRole('link', { name: 'See my other projects' })).toHaveAttribute('href', '/#work');
-  const serious = (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-  expect(serious.map((v) => v.id)).toEqual([]);
-  expect(errors).toEqual([]);
+const caseStudies = [
+  { id: 'seeker', name: 'Seeker', video: 'seeker-demo', sections: ['The problem', 'How it works'] },
+  { id: 'minishift', name: 'Minishift', video: 'minishift-demo', sections: ['Where it started'] },
+  { id: 'super-compare', name: 'Super Compare', video: 'super-compare-demo', sections: ['The problem', 'How it works'] },
+];
+
+for (const study of caseStudies) {
+  test(`the ${study.name} case study has its own page, linked from the card and the modal`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    const events: string[] = [];
+    await page.route('**/api/event', async (route) => {
+      events.push(route.request().postData() ?? '');
+      await route.fulfill({ status: 204 });
+    });
+    await page.goto('/');
+    const card = page.locator('#work .feature').filter({ has: page.locator('h3', { hasText: new RegExp(`^${study.name}$`) }) });
+    await expect(card.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', `/${study.id}`);
+    await expect(page.locator(`#project-${study.id} a[href="/${study.id}"]`)).toHaveCount(1);
+    await page.goto(`/${study.id}`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(study.name);
+    for (const name of [...study.sections, 'Decisions worth asking me about', 'What it is not', 'Built with']) {
+      await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+    }
+    await expect(page.locator(`video[data-demo="${study.id}"] track`)).toHaveAttribute('src', `/media/${study.video}.vtt`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://danny.campsitestudios.net/${study.id}`);
+    await expect(page.getByRole('link', { name: 'See my other projects' })).toHaveAttribute('href', '/#work');
+    await expect.poll(() => events.some((e) => e.includes('case_study_view') && e.includes(`"${study.id}"`))).toBe(true);
+    const serious = (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(serious.map((v) => v.id)).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('the Minishift case study claims none of the capstone team figures', async ({ page }) => {
+  await page.goto('/minishift');
+  const text = await page.locator('main').innerText();
+  expect(text).not.toMatch(/100%|50\+/);
+  expect(text).toContain('team of five');
+});
+
+test('the Super Compare case study says it is not financial advice', async ({ page }) => {
+  await page.goto('/super-compare');
+  await expect(page.locator('main')).toContainText('not financial advice');
 });
 
 test('says plainly what the site counts', async ({ page }) => {

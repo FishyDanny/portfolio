@@ -1,0 +1,52 @@
+---
+import CaseStudy from '../layouts/CaseStudy.astro';
+
+// Every claim on this page traces to block:minishift-saas in Danny's record (the Pi's USER.md),
+// apart from where it started, which is block:roster-management-capstone. The two never share a
+// figure: the capstone's coverage and team-size numbers describe the coursework version only.
+---
+
+<CaseStudy
+  id="minishift"
+  name="Minishift"
+  description="How Minishift grew from a five-person university project into a rostering product I have built alone since January 2026: a self-hosted backend, Stripe billing, and a hardened server."
+  kicker="Case study · personal project, January 2026 to now"
+  lede="Rostering for Australian shift teams. It began as a five-person university project, and when the course ended I took it on alone. Since January 2026 I have kept building it as a side business: a backend I run myself, billing, a hardened server and a rebuilt interface."
+  video={{ file: 'minishift-demo', caption: 'Shown with a fictional cafe and its sample week of staff.' }}
+  problem={{
+    heading: 'Where it started',
+    text: 'Minishift began as my COMP3900 capstone at UNSW in September 2025: a rostering system built with a team of five, for ICC Sydney as the industry client. That version was the team’s work. Everything below is what I have done alone since January 2026, and it is the part I can speak to line by line.',
+  }}
+  decisions={[
+    {
+      head: 'Running the backend myself',
+      body: 'I moved the backend off Supabase onto self-hosted PostgreSQL, Redis and JWT auth, so the database and sign-in are mine to run rather than a platform’s.',
+    },
+    {
+      head: 'Billing that decides what you can use',
+      body: 'I added Stripe billing with subscription gating across tiers, so what a team can use follows its subscription.',
+    },
+    {
+      head: 'Hardening the server',
+      body: 'The Express server runs behind Helmet, rate-limits its auth routes, and has a written position on CSRF rather than an assumed one.',
+    },
+    {
+      head: 'Being able to see what went wrong',
+      body: 'A structured logger, one central error handler and a request id carried through each request, so a single failure can be followed through the logs.',
+    },
+    {
+      head: 'More than a roster',
+      body: 'I built HR and activity-monitoring modules, and rebuilt the interface onto design tokens with an app shell, API keys and a marketing site.',
+    },
+    {
+      head: 'Writing it down',
+      body: 'Product, architecture, deployment, pricing, go-to-market and hardening documentation sits alongside the code.',
+    },
+  ]}
+  limits={[
+    'It has no revenue.',
+    'The capstone was a team of five. This page claims only what I have built alone since January 2026, and none of the coursework version’s results.',
+  ]}
+  stack={['TypeScript', 'React', 'Express', 'PostgreSQL', 'Redis', 'JWT', 'Stripe', 'Docker', 'Jest', 'Cypress']}
+  visit={{ href: 'https://minishift.campsitestudios.net', label: 'Visit minishift.campsitestudios.net' }}
+/>
