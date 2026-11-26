@@ -214,6 +214,8 @@ for (const study of caseStudies) {
   test(`the ${study.name} case study has its own page, linked from the card and the modal`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    // Automated browsers send nothing, so this one passes as a person to check the count is sent.
+    await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
     const events: string[] = [];
     await page.route('**/api/event', async (route) => {
       events.push(route.request().postData() ?? '');
@@ -237,6 +239,20 @@ for (const study of caseStudies) {
     expect(errors).toEqual([]);
   });
 }
+
+test('an automated browser is never counted, so test runs against the live site stay out of the numbers', async ({ page }) => {
+  const events: string[] = [];
+  await page.route('**/api/event', async (route) => {
+    events.push(route.request().postData() ?? '');
+    await route.fulfill({ status: 204 });
+  });
+  await page.goto('/seeker');
+  await page.goto('/');
+  await page.locator('#work .shot[data-open]').first().click();
+  await expect(page.locator('dialog.project[open]')).toHaveCount(1);
+  await page.waitForTimeout(500);
+  expect(events).toEqual([]);
+});
 
 test('the Minishift case study claims none of the capstone team figures', async ({ page }) => {
   await page.goto('/minishift');
