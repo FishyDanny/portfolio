@@ -270,12 +270,12 @@ Confident and warm; one per state.
 - Every word in a modal traces to Danny's record, like the cards. A project with no demo (Duopolis, a sign-in portal holding client data) shows its screenshot and says why.
 - The demos share the Campsite Studios demo look: a title card, the recording framed in a browser window on plan paper, an end card and synthesised music. A project that isn't a Campsite product carries Danny's name on its cards and tape instead of the studio's. `docs/media/` holds the recorder and producer.
 
-### Case study page (/seeker, 26 November 2026)
-- A reading page in a 50rem column on paper: a violet kicker, the name in the title italic at up to 6rem, a lede, the demo, then sections with italic headings (The problem, How it works, Decisions worth asking me about, What it is not, Built with). Decisions sit on a 3px Wire Lilac rule. The footer is the home page's.
-- Every claim traces to Danny's record, and the page says what Seeker is not.
+### Case study pages (/seeker, /minishift, /super-compare)
+- One layout, `src/layouts/CaseStudy.astro`, takes each page's copy. A reading page in a 50rem column on paper: a violet kicker, the name in the title italic at up to 6rem, a lede, the demo, then sections with italic headings (the problem, or where it started; how it works, when there is a product walk to give; Decisions worth asking me about; What it is not; Built with). Decisions sit on a 3px Wire Lilac rule. The footer is the home page's.
+- Every claim traces to one block of Danny's record, and each page says what the project is not. Minishift's page separates the five-person capstone from the solo work and carries none of the capstone's figures.
 
 ### Counting
-- The site counts CV downloads, demo plays and quarters watched, projects opened and the case study read, anonymously, through one Pages Function. The footer says so in one line. Nothing is sent when the browser asks not to be tracked.
+- The site counts CV downloads, demo plays and quarters watched, projects opened and the case studies read, anonymously, through one Pages Function. The footer says so in one line. Nothing is sent when the browser asks not to be tracked.
 
 ### Navigation
 - Sits over the hero with no bar or background. The mark is a violet ring around a small orange fish beside "danny li" in 800. Section links are lowercase, Soft Ink, 600; hover turns them violet and underlined. A skip link appears on focus as an ink pill.
