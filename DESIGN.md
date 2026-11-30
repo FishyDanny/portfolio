@@ -145,6 +145,7 @@ The owner pinned the core of this world, and those decisions are binding: the pa
 - An italic serif for titles, one grotesque for all other text; monospace only in the drifting code layer.
 - Ringed nodes, even wires and flat low-poly fish as the shape vocabulary.
 - One 3D scene, as a faded backdrop behind the hero only.
+- One video backdrop, behind the work section (owner's choice, 30 November 2026): Danny's Blender campfire loop at 0.18 opacity on paper, held in view while the section scrolls, with its edges faded into the paper. It is decorative and silent, and it has its own pause in the section's top right as well as obeying the site-wide one. It loads only once the section is in view, and holds its poster frame under reduced motion or when the browser asks to save data. Keep it at 0.18 or below: at that opacity even a black frame leaves the paper light enough for violet labels to meet 4.5:1.
 
 ## Colors
 

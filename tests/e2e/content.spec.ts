@@ -305,3 +305,38 @@ test('declares its canonical address and a share card', async ({ page }) => {
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Danny Li/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:\/\/danny\.campsitestudios\.net\//);
 });
+
+test.describe('campfire backdrop behind the work', () => {
+  test('is decorative, waits until the section is in view, plays there and has its own pause', async ({ page }) => {
+    await page.goto('/');
+    const backdrop = page.locator('#work .campfire');
+    await expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+    const video = page.locator('#work .campfire-video');
+    // Nothing is fetched while the hero is on screen.
+    expect(await video.evaluate((v: HTMLVideoElement) => v.currentSrc)).toBe('');
+    await page.locator('#work-heading').scrollIntoViewIfNeeded();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.muted && v.loop)).toBe(true);
+    const pause = page.getByRole('button', { name: 'Pause the campfire animation' });
+    await pause.click();
+    await expect(pause).toHaveAttribute('aria-pressed', 'true');
+    expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await pause.click();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(false);
+    // Scrolled well past, it stops.
+    await page.locator('#about').scrollIntoViewIfNeeded();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  });
+
+  test.describe('under reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('holds its still frame and offers no pause', async ({ page }) => {
+      await page.goto('/');
+      await page.locator('#work-heading').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(500);
+      const video = page.locator('#work .campfire-video');
+      expect(await video.evaluate((v: HTMLVideoElement) => ({ src: v.currentSrc, paused: v.paused }))).toEqual({ src: '', paused: true });
+      await expect(video).toHaveAttribute('poster', '/media/campfire-loop-poster.jpg');
+      await expect(page.locator('#work .campfire-toggle')).toBeHidden();
+    });
+  });
+});
