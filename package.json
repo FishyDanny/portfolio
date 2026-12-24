@@ -12,6 +12,7 @@
     "astro": "astro",
     "check": "astro check",
     "lint": "eslint .",
+    "check:lh": "node scripts/check-lighthouse.mjs",
     "test": "vitest run",
     "e2e": "playwright test"
   },
@@ -39,6 +40,7 @@
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "eslint-plugin-react-hooks": "7.1.1",
+    "lighthouse": "13.9.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "8.77.0",
     "vitest": "^5.1.0"

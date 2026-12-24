@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Color } from 'three';
 import { palette } from '../styles/palette';
@@ -91,7 +91,24 @@ export default function SceneRoot() {
   const paused = useSceneState((s) => s.paused);
   const reducedMotion = useSceneState((s) => s.reducedMotion);
   const offscreen = useSceneState((s) => s.offscreen);
+  const [stage, setStage] = useState(0);
   useDocumentLinks();
+  useEffect(() => {
+    let t2 = 0;
+    let t3 = 0;
+    const t1 = window.setTimeout(() => {
+      setStage(1);
+      t2 = window.setTimeout(() => {
+        setStage(2);
+        t3 = window.setTimeout(() => setStage(3), 60);
+      }, 60);
+    }, 60);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, []);
   const narrow = window.matchMedia('(max-width: 47.99rem)').matches;
   const ui = document.getElementById('scene-ui');
 
@@ -104,9 +121,9 @@ export default function SceneRoot() {
         dpr={[1, 1.25]}
         frameloop={reducedMotion || paused || offscreen ? 'demand' : 'always'}
         camera={{ fov: FOV_DEGREES, near: 0.1, far: 500, position: [0, -8, 30] }}
-        // The backdrop is faded to half opacity under a white pool, so on dense screens smoothing costs
-        // more than it shows (side by side at 2x, no difference was visible). Standard screens keep it.
-        gl={{ antialias: window.devicePixelRatio < 1.5, alpha: false, powerPreference: 'high-performance' }}
+        // The backdrop is faded to half opacity under a white pool, so on dense or narrow screens smoothing
+        // costs more than it shows (side by side at 2x, no difference was visible). Wide 1x screens keep it.
+        gl={{ antialias: window.devicePixelRatio < 1.5 && !narrow, alpha: false, powerPreference: 'high-performance' }}
         onCreated={({ scene, gl }) => {
           scene.background = new Color(palette.paper);
           setSceneAttribute('on');
@@ -116,9 +133,9 @@ export default function SceneRoot() {
         <Clock />
         <RedrawOnChange />
         <CameraRig />
-        <CodeLayer />
-        <MapGraph />
-        <Fish count={narrow ? 6 : 11} />
+        {stage >= 1 && <MapGraph />}
+        {stage >= 2 && <Fish count={narrow ? 6 : 11} />}
+        {stage >= 3 && <CodeLayer />}
       </Canvas>
     </>
   );
