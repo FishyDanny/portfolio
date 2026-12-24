@@ -73,7 +73,8 @@ function useDocumentLinks(): void {
     const hero = document.getElementById('top');
     const watcher = hero
       ? new IntersectionObserver(([entry]) => {
-          const offscreen = !entry!.isIntersecting;
+          if (!entry) return;
+          const offscreen = !entry.isIntersecting;
           if (offscreen !== getSceneState().offscreen) setSceneState({ offscreen });
         })
       : null;

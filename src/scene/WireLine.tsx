@@ -1,6 +1,6 @@
 import { useThree } from '@react-three/fiber';
 import { forwardRef, useEffect, useImperativeHandle, useMemo } from 'react';
-import type { InterleavedBuffer, InterleavedBufferAttribute } from 'three';
+import type { InterleavedBufferAttribute } from 'three';
 import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
@@ -58,11 +58,11 @@ export default WireLine;
 export function writeSegments(line: Line2, segments: ArrayLike<number>, count: number): void {
   const start = line.geometry.attributes.instanceStart as InterleavedBufferAttribute | undefined;
   if (!start) return;
-  const buffer = start.data as InterleavedBuffer;
+  const buffer = start.data;
   const array = buffer.array as Float32Array;
   const capacity = array.length / 6;
   const used = Math.min(count, capacity);
-  for (let i = 0; i < used * 6; i++) array[i] = segments[i]!;
+  for (let i = 0; i < used * 6; i++) array[i] = segments[i] ?? 0;
   array.fill(0, used * 6);
   buffer.needsUpdate = true;
   line.geometry.instanceCount = used;

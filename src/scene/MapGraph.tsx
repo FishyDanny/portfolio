@@ -4,8 +4,6 @@ import {
   CircleGeometry,
   Color,
   type InstancedMesh,
-  type InterleavedBuffer,
-  type InterleavedBufferAttribute,
   type Mesh,
   type MeshBasicMaterial,
   Object3D,
@@ -102,22 +100,24 @@ function PipelineWires() {
     const { firing } = sceneClock;
     if (firing.edgeIndex !== shown.current) {
       shown.current = firing.edgeIndex;
-      const attribute = wires.geometry.attributes.instanceColorStart as InterleavedBufferAttribute;
-      const buffer = attribute.data as InterleavedBuffer;
-      const array = buffer.array as Float32Array;
-      heroWires.forEach((edge, i) => {
-        const lit = firing.edgeIndex === -1 || edge.heroIndex < firing.edgeIndex;
-        const colour = paletteColour(lit ? 'violet' : 'line');
-        for (const offset of [0, 3]) colour.toArray(array, i * 6 + offset);
-      });
-      buffer.needsUpdate = true;
+      const attribute = wires.geometry.attributes.instanceColorStart;
+      if (attribute && 'data' in attribute) {
+        const buffer = attribute.data;
+        const array = buffer.array as Float32Array;
+        heroWires.forEach((edge, i) => {
+          const lit = firing.edgeIndex === -1 || edge.heroIndex < firing.edgeIndex;
+          const colour = paletteColour(lit ? 'violet' : 'line');
+          for (const offset of [0, 3]) colour.toArray(array, i * 6 + offset);
+        });
+        buffer.needsUpdate = true;
+      }
     }
 
     const signal = signalRef.current;
     if (!signal) return;
     signal.visible = firing.edgeIndex >= 0;
     if (firing.edgeIndex < 0) return;
-    const edge = heroEdges[firing.edgeIndex]!;
+    const edge = heroEdges[firing.edgeIndex];
     const a = nodeById.get(edge.from)!.position;
     const b = nodeById.get(edge.to)!.position;
     const k = easeInOut(firing.t);
@@ -130,7 +130,7 @@ function PipelineWires() {
     writeSegments(signal, segment, 1);
   });
 
-  const start = nodeById.get(heroEdges[0]!.from)!.position;
+  const start = nodeById.get(heroEdges[0].from)!.position;
   return (
     <>
       <primitive object={wires} />
@@ -250,9 +250,9 @@ function FiringWatcher() {
     const { firing, t } = sceneClock;
     const before = previous.current;
     if (firing.edgeIndex !== before.edgeIndex || firing.cycle !== before.cycle) {
-      if (before.edgeIndex >= 0) lastFired.set(heroEdges[before.edgeIndex]!.to, t);
+      if (before.edgeIndex >= 0) lastFired.set(heroEdges[before.edgeIndex].to, t);
       if (firing.edgeIndex >= 0) {
-        const source = heroEdges[firing.edgeIndex]!.from;
+        const source = heroEdges[firing.edgeIndex].from;
         if ((lastFired.get(source) ?? -Infinity) < t - 1) lastFired.set(source, t);
       }
       previous.current = { edgeIndex: firing.edgeIndex, cycle: firing.cycle };

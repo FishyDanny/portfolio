@@ -18,7 +18,8 @@ async function scrollHeroTo(page: Page, share: number): Promise<void> {
 const sceneTime = (page: Page): Promise<number> => page.evaluate(() => window.__scene!.time!());
 
 test.describe('scene robustness', () => {
-  test.beforeEach(({}, info) => {
+  test.beforeEach(({ browserName }, info) => {
+    void browserName;
     test.skip(info.project.name === 'no-webgl', 'needs WebGL');
   });
 
@@ -47,7 +48,8 @@ test.describe('scene robustness', () => {
 
 test.describe('reduced motion while scrolling', () => {
   test.use({ reducedMotion: 'reduce' });
-  test.beforeEach(({}, info) => {
+  test.beforeEach(({ browserName }, info) => {
+    void browserName;
     test.skip(info.project.name === 'no-webgl', 'needs WebGL');
   });
 

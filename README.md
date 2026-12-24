@@ -1,15 +1,15 @@
 # Danny Li, portfolio
 
-My personal site, live at [danny.campsitestudios.net](https://danny.campsitestudios.net). The first screen sits over a live map of everything I work with, where a pipeline of platforms and tools fires in sequence and a small orange fish carries each signal. Below it are five projects with recorded demos, every skill wired to the work that proves it, a case study of Seeker, and how to reach me.
+My personal site, live at [danny.campsitestudios.net](https://danny.campsitestudios.net). The first screen sits over a live map of everything I work with, where a pipeline of platforms and tools fires in sequence and a small orange fish carries each signal. Below it are five projects with recorded demos, every skill wired to the work that proves it, written case studies, and how to reach me.
 
 ## Stack
 
-- **Astro** renders every page as static HTML: the hero, the work, the skills and their proof, about and contact.
+- **Astro** renders every page as static HTML: the hero, the work, the skills and their proof, about, case studies, privacy and accessibility, and 404.
 - **React Three Fiber** (Three.js) draws the backdrop in a single React island. A small shell loads the 3D chunk only after the page has painted and the browser is idle.
 - **Tailwind CSS 4** under my own design tokens, and Bricolage Grotesque, Cormorant Garamond and Martian Mono, self-hosted.
-- **A Cloudflare Pages Function and D1** count CV downloads, demo plays and project opens, anonymously.
-- **Vitest** for the logic and **Playwright** (with axe) for the pages.
-- Deployed on **Cloudflare Pages**.
+- **A Cloudflare Pages Function and D1** count CV downloads, demo plays, project opens and case study views anonymously.
+- **Vitest** for unit tests, **ESLint** (`typescript-eslint`) for linting, and **Playwright** (with `@axe-core/playwright`) for end-to-end checks.
+- Deployed on **Cloudflare Pages** (`dannyli` project, direct upload via Wrangler).
 
 ## How it fits together
 
@@ -27,17 +27,53 @@ My personal site, live at [danny.campsitestudios.net](https://danny.campsitestud
 - **No WebGL, or a failed download.** A still SVG of the map takes the scene's place.
 - **Keyboard first.** The switchboard is one tab stop with arrow keys, and closing a project returns focus to where you were.
 
-## Commands
+## Runbook
+
+### Setup & local verification
 
 ```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build
-npm run check    # astro check (TypeScript)
-npm test         # unit tests
-npm run e2e      # Playwright, against a production build on port 4329
+npm ci                                  # clean install from package-lock.json
+npm run dev                             # http://localhost:4321
+npm run check                           # astro check (TypeScript + Astro)
+npm run lint                            # ESLint (typescript-eslint + astro + react-hooks)
+npm test                                # Vitest unit tests
+npm run build                           # static build to dist/ + sync CSP script hashes
+npm run e2e                             # Playwright (max 3 workers; against port 4329)
+node scripts/check-links.mjs            # crawl internal & external links in dist/
+node scripts/check-ci.mjs               # verify .github/workflows/ci.yml SHA pins & permissions
+node ../docs/check-skill-sources.mts    # verify all skills against USER.md
 ```
 
-To run the counter locally: put `IP_SALT=<any random string>` in `.dev.vars`, then `npx wrangler d1 migrations apply portfolio-events --local` and `npx wrangler pages dev dist`.
-
 `?debug` on the URL exposes a small `window.__scene` handle that the end-to-end tests use.
+
+### Local D1 & event counts
+
+1. Put `IP_SALT=<any random string>` in `.dev.vars` (gitignored; never commit).
+2. Apply local migrations only (`--local`):
+   ```bash
+   npx wrangler d1 migrations apply portfolio-events --local
+   npx wrangler pages dev dist
+   ```
+   Never run `wrangler d1 execute --remote` or remote migrations without explicit approval.
+3. Production secrets (configured in Cloudflare Pages, name only): `IP_SALT`.
+4. Read anonymous event counts from the private wrapper:
+   ```bash
+   node ../docs/read-events.mjs
+   ```
+
+### Deploy & rollback
+
+Cloudflare Pages project `dannyli` uses Wrangler direct upload (not Git-connected; pushing a branch does not deploy).
+
+- **Preview deploy (branch):**
+  ```bash
+  npm run build
+  npx wrangler pages deploy dist --project-name dannyli --branch <branch-name>
+  ```
+- **Production deploy (only with Danny's explicit approval):**
+  ```bash
+  npm run build
+  npx wrangler pages deploy dist --project-name dannyli --branch main
+  ```
+- **Rollback:** Redeploy the previous known-good deployment from the Cloudflare Pages dashboard (`dannyli` project) or re-upload the baseline commit (`e303896`, deployment ID `0ab69bf3-f5f0-489b-b5eb-c570d3e8fa01`, `https://0ab69bf3.dannyli-15k.pages.dev`).
+- **Backups:** Source and media live in the private GitHub repository `FishyDanny/portfolio`. The D1 `portfolio-events` database holds anonymous daily aggregate counters only (restorable/queryable via Cloudflare D1 Time Travel).

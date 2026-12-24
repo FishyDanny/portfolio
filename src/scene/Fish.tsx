@@ -104,7 +104,7 @@ function SignalFish() {
       mesh.visible = false;
       return;
     }
-    const edge = heroEdges[firing.edgeIndex]!;
+    const edge = heroEdges[firing.edgeIndex];
     const a = nodeById.get(edge.from)!.position;
     const b = nodeById.get(edge.to)!.position;
     const k = easeInOut(firing.t);

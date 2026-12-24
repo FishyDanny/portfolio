@@ -39,7 +39,7 @@ function drawCode(): HTMLCanvasElement {
     for (let row = 0; row < rows; row++) {
       if ((row + c * 2) % 4 === 3) continue;
       const indent = ((row * 173 + c * 59) % 4) * 44;
-      const line = fitToWidth(ctx, codeLines[(row * 7 + c * 11) % codeLines.length]!, column.width - indent);
+      const line = fitToWidth(ctx, codeLines[(row * 7 + c * 11) % codeLines.length], column.width - indent);
       ctx.fillText(line, column.x + indent, row * LINE_PX + LINE_PX * 0.75);
     }
   });

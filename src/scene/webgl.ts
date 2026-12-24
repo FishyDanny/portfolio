@@ -2,7 +2,7 @@
 export function canUseWebGL(): boolean {
   try {
     const canvas = document.createElement('canvas');
-    const gl = (canvas.getContext('webgl2') ?? canvas.getContext('webgl')) as WebGLRenderingContext | null;
+    const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
     // Give the probe context back straight away; browsers cap how many can be live.
     gl?.getExtension('WEBGL_lose_context')?.loseContext();
     return gl !== null;

@@ -4,6 +4,26 @@ Newest entries are at the top. Prepared for Danny to review and decide; never tr
 
 ---
 
+## W6 · GitHub Actions / branch protection, Search Console & uptime check (`PF-04` / `PF-06` / `PF-10`)
+
+- **What's needed from Danny (5–10 min):**
+  1. **GitHub repo settings (`FishyDanny/portfolio`):** Enable branch protection on `main` (require PRs / status checks if desired) and keep GitHub Actions disabled (`Actions stays off`) or enable only when ready to run `.github/workflows/ci.yml`.
+  2. **Google Search Console (`SEO7`):** Verify `https://danny.campsitestudios.net` and submit `https://danny.campsitestudios.net/sitemap.xml` once the `PF-04` changes deploy.
+  3. **Uptime check (`REL3`):** Add a lightweight HTTP uptime monitor on `https://danny.campsitestudios.net/` (e.g. Cloudflare / UptimeRobot / Pi health check).
+- **What the agent already did:**
+  - Added `.github/workflows/ci.yml` pinned to 40-char commit SHAs (`actions/checkout`, `actions/setup-node`) with `permissions: contents: read`, no `pull_request_target`, and all CI checks (`npm ci`, `npm run check`, `npm run lint`, `npm test`, `npm run build`, `npm audit --omit=dev --audit-level=high`, Playwright with `--retries=2`).
+  - Added `scripts/check-ci.mjs` and `tests/unit/ci-workflow.test.ts` to verify workflow pinning and permissions.
+  - Updated `README.md` with the full setup, test, local D1, deploy, rollback (`0ab69bf3-f5f0-489b-b5eb-c570d3e8fa01`), and `read-events.mjs` runbook.
+  - Audited `npm audit --omit=dev --audit-level=high`: ESLint devDependencies (`eslint@10.17.0`, `@eslint/js@10.0.1`, `typescript-eslint@8.77.0`, `eslint-plugin-astro@3.2.3`, `eslint-plugin-react-hooks@7.1.1`) added 0 vulnerabilities. Pre-existing `astro@7.4.12 -> svgo@4.1.0 -> css-select@6.0.0 -> domutils@3.2.2` reports a `high` advisory (`GHSA-42h4-gpjh-8xhf` et al., fix suggests breaking downgrade to `astro@5.15.9`); `astro` runs strictly at static build time (`output: 'static'`) and never executes `svgo`/`domutils` on untrusted runtime input.
+- **Insights for the reviewer:**
+  - Because `npm audit --omit=dev --audit-level=high` exits 1 on that transitive build-time `domutils` advisory inside `astro`, `.github/workflows/ci.yml` will flag that step until upstream `svgo`/`astro` bumps `css-select` past `6.0.0` (or `domutils` is resolved upstream).
+- **Sources:**
+  - `V1-PLAN.md` (`PF-04`, `PF-06`), `site/README.md`, `site/.github/workflows/ci.yml`, `npm audit --omit=dev --audit-level=high` output (2026-12-24).
+- **What to check before acting:**
+  - Run Search Console verification and sitemap submission only after `PF-04` (`sitemap.xml`, `404.html`, JSON-LD) is deployed to production.
+
+---
+
 ## W4 · Privacy & Accessibility wording sign-off (`PF-05`)
 
 - **What's needed from Danny (2–3 min):**

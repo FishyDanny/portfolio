@@ -12,7 +12,7 @@ test('mounts the 3D scene after the first paint, without shifting the layout', a
     const lcp = await new Promise<number>((resolve) => {
       new PerformanceObserver((list) => {
         const entries = list.getEntries();
-        resolve(entries[entries.length - 1]!.startTime);
+        resolve(entries[entries.length - 1].startTime);
       }).observe({ type: 'largest-contentful-paint', buffered: true });
     });
     const cls = await new Promise<number>((resolve) => {

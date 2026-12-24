@@ -7,7 +7,7 @@ import { BufferGeometry, Float32BufferAttribute } from 'three';
 export function createFishGeometry(): BufferGeometry {
   const light = [1, 1, 1];
   const dark = [0.72, 0.72, 0.78];
-  const triangles: { points: number[][]; shade: number[] }[] = [
+  const triangles: { points: [number, number][]; shade: number[] }[] = [
     { points: [[1, 0], [0.1, 0.52], [-0.75, 0]], shade: light },
     { points: [[1, 0], [-0.75, 0], [0.05, -0.48]], shade: dark },
     { points: [[-0.7, 0], [-1.32, 0.46], [-1.12, 0]], shade: light },
@@ -17,7 +17,7 @@ export function createFishGeometry(): BufferGeometry {
   const colours: number[] = [];
   for (const triangle of triangles) {
     for (const [x, y] of triangle.points) {
-      positions.push(x!, y!, 0);
+      positions.push(x, y, 0);
       colours.push(...triangle.shade);
     }
   }
