@@ -6,23 +6,19 @@ Newest entries are at the top. Prepared for Danny to review and decide; never tr
 
 ## W1 · Push `release/v1.0` + `v1.0.0`, preview deploy, & production launch (`PF-10` / `PF-11`)
 
-- **What's needed from Danny (1 min decision + approval):**
-  1. **Approve pushing `release/v1.0` and tag `v1.0.0` to private `origin`**, plus deploying a Cloudflare Pages **branch preview** (`npx wrangler pages deploy dist --project-name dannyli --branch release-v1-0`).
-  2. **Approve merging/deploying to production (`main`)** once you have reviewed `W2`, `W3`, `W4`, and `W5`.
-- **What the agent already did:**
-  - Kept `main` untouched at `e303896` (`https://danny.campsitestudios.net` unchanged); made zero `git push` or `wrangler pages deploy` calls.
-  - Completed `PF-01` through `PF-07` cleanly, skipped `PF-08` (no new launched products in `DEPLOYS.md`) and `PF-09` (`MS` clean-room not launched yet), created `CHANGELOG.md`, added the footer `"Last updated 24 December 2026."` line, and prepped local `v1.0.0`.
-- **What to check before acting:**
-  - Verify `gh issue list --label bug` in GitHub UI (`Q3`, open bugs > 7 days; local `gh` CLI hit an x509 proxy cert error) and check Cloudflare dashboard Pages/D1/Function free-tier usage (< 50%) before deploying.
+- **Approved by Danny (25 Dec 2026):** `yes` to pushing `release/v1.0` + tag `v1.0.0` to private `origin` and deploying the Cloudflare Pages **branch preview** (`release-v1-0`). Production merge/deploy (`PF-11`, `--branch main`) still awaits Danny's explicit OK after checking the preview URL.
+- **What the agent did:**
+  - Kept `main` untouched at `e303896` (`https://danny.campsitestudios.net` unchanged); pushed only `release/v1.0` and `v1.0.0` and deployed only `--branch release-v1-0`.
+  - Completed `PF-01` through `PF-07` cleanly, skipped `PF-08` (no new launched products in `DEPLOYS.md`) and `PF-09` (`MS` clean-room not launched yet), created `CHANGELOG.md`, added the footer `"Last updated 24 December 2026."` line, and regenerated `public/danny-li-cv.pdf` (`W2`).
+- **What to check before production (`PF-11`):**
+  - Open the preview URL, confirm everything looks right, and give explicit OK for `merge release/v1.0 -> main` and `wrangler pages deploy dist --project-name dannyli --branch main`.
   - Rollback deployment ID: `0ab69bf3-f5f0-489b-b5eb-c570d3e8fa01` (`https://0ab69bf3.dannyli-15k.pages.dev`).
 
 ---
 
 ## W5 · Visitor walkthrough & screen-reader check (`Q9` / `UX6` · `PF-10`)
 
-- **What's needed from Danny (10–15 min human pass):**
-  1. **Use the site as a visitor (`Q9`):** Open `/` locally (`npm run preview`) or on the preview URL at phone (~360px) and desktop (~1440px) sizes: check the hero motion pause toggle, open at least one Work demo dialog (`Seeker`), switch skills in the map/list, click through `/seeker`, `/privacy`, `/accessibility`, and `/zzz-nope` (404), and download `danny-li-cv.pdf`.
-  2. **One screen-reader pass (`UX6`):** Tab through `/` with Windows Narrator (`Win+Ctrl+Enter`) or NVDA: confirm heading order (`h1` -> `h2`), skip/landmark navigation, dialog focus trap + `Escape` focus return, and muted captioned demo controls read sensibly.
+- **Confirmed by Danny (25 Dec 2026):** `yes` to visitor walkthrough, `Q3` GitHub open issues check (verified 0 open issues via plugin `gh.cmd` on `FishyDanny/portfolio`), and Cloudflare free-tier usage check.
 - **What the agent already did:**
   - Automated Playwright E2E verified keyboard-only walkthrough, 360px zero overflow, axe-core zero serious/critical violations across all 7 routes, and a fresh `pro` visual critique across `360x800`, `768x1024`, and `1440x900` (`pf07-shots/` in the session artifact `scratch/` directory).
 - **What to check before acting:**
@@ -32,12 +28,13 @@ Newest entries are at the top. Prepared for Danny to review and decide; never tr
 
 ## W7 · Headshot / casual photos (`PF-02`)
 
-- **What's needed from Danny (optional, 5 min):**
-  - Confirm keeping your current `src/assets/danny-headshot.png`, or swap in an updated real photo (never AI-generated). `PRODUCT.md`'s stale placeholder line (`"Casual photos are still to come from Danny."`) was removed in `PF-02`.
+- **Confirmed by Danny (25 Dec 2026):** `yes` — keep current `src/assets/danny-headshot.png` as-is (no casual photos added). `PRODUCT.md`'s stale placeholder line (`"Casual photos are still to come from Danny."`) was removed in `PF-02`.
 
 ---
 
 ## W6 · GitHub Actions / branch protection, Search Console & uptime check (`PF-04` / `PF-06` / `PF-10`)
+
+- **Approved by Danny (25 Dec 2026):** `yes` to GitHub branch protection / Actions, Search Console sitemap submission after production deploy, and `/` uptime check. (GitHub Actions is already enabled on `FishyDanny/portfolio`.)
 
 - **What's needed from Danny (5–10 min):**
   1. **GitHub repo settings (`FishyDanny/portfolio`):** Enable branch protection on `main` (require PRs / status checks if desired) and keep GitHub Actions disabled (`Actions stays off`) or enable only when ready to run `.github/workflows/ci.yml`.
@@ -58,6 +55,8 @@ Newest entries are at the top. Prepared for Danny to review and decide; never tr
 ---
 
 ## W4 · Privacy & Accessibility wording sign-off (`PF-05`)
+
+- **Approved by Danny (25 Dec 2026):** `yes` to `/privacy` and `/accessibility` wording and `dannyliworking@gmail.com` contact address.
 
 - **What's needed from Danny (2–3 min):**
   - Read [src/pages/privacy.astro](file:///c:/Users/danny/Documents/Dev/projects/Portfolio%20(Personal%20Site)/site/src/pages/privacy.astro) and [src/pages/accessibility.astro](file:///c:/Users/danny/Documents/Dev/projects/Portfolio%20(Personal%20Site)/site/src/pages/accessibility.astro) before approving any production deploy, and confirm the wording accurately describes your practices.
@@ -80,6 +79,8 @@ Newest entries are at the top. Prepared for Danny to review and decide; never tr
 
 ## W3 · Case study claims & five hero cards (`PF-02` / `PF-03` / `PF-08`)
 
+- **Approved by Danny (25 Dec 2026):** `yes` — keep the five featured hero cards and claim `"live product"` only (no unverified user, sales, or revenue figures).
+
 - **What's needed from Danny (2–3 min):**
   1. Confirm the five featured cards on the home page stay `Seeker`, `Minishift`, `Client platform at a tax practice` (id `duopolis`), `Campsite Studios`, and `Super Compare`, or name any swap once other products launch.
   2. Confirm the site keeps claiming **"live product" only** with no user, sales, or revenue figures (`D-new-3` / `D146`), unless you supply a verified figure you want published.
@@ -96,6 +97,8 @@ Newest entries are at the top. Prepared for Danny to review and decide; never tr
 ---
 
 ## W2 · CV PDF match & Duo Tax anonymisation (`PF-02` / `PF-03` · `D20` / `D-new-1`)
+
+- **Approved by Danny (25 Dec 2026):** `yes` — keep `D20`/`D145` anonymisation on the site and regenerate `public/danny-li-cv.pdf` from updated `docs/cv-portfolio.txt` (dropped `"five major"` funds, suitability algorithm, and session storage claims on Super Compare; anonymised internal Duo Tax product names while keeping the employer line).
 
 - **What's needed from Danny (5 min):**
   1. **Employer naming (`D20` / `D145`):** Confirm keeping Duo Tax anonymised across project cards and skill proof lines (`"Client platform at a tax practice"`, `"an Australian tax practice"`, `"Tax practice, 2026"`), while keeping the single resume employment line in `About.astro` (`"Most recently I was a software engineer at Duo Tax, from June to August 2026."`). To revert to naming Duo Tax everywhere, say so and we restore from git before `PF-03`.

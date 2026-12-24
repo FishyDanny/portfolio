@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - **Truth audit & tax practice anonymisation (`PF-02`, `PF-03`):** Removed placeholder copy in `PRODUCT.md` and unverified claims; anonymised the client platform card (`id: duopolis`), proof lines, and neutral preview image as an Australian tax practice while retaining the factual employment line in `About.astro`; split `src/data/skillGraph.ts` so source labels stay out of client WebGL bundles.
+- **Public CV alignment (`W2`):** Regenerated `public/danny-li-cv.pdf` from updated `docs/cv-portfolio.txt` to match `/super-compare` post-fork claims (dropping `"five major"` funds, suitability algorithm, and session storage) and anonymise internal Duo Tax product names while keeping the employment line.
 - **Mobile & dialog performance (`PF-07`):** Deferred hidden `<dialog>` video poster fetches via `data-poster`, paused dialog videos synchronously on `cancel`, staged/optimized `CodeLayer.tsx`, skipped MSAA on narrow viewports in `SceneRoot.tsx`, and moved WebGL startup/chunk load after initial idle settle in `SceneShell.tsx`.
 
 ### Skipped
