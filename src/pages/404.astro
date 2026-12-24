@@ -1,0 +1,16 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+---
+
+<InfoPage
+  title="Page not found: Danny Li"
+  heading="nothing at this address."
+  description="No page sits at this URL on Danny Li's portfolio."
+  noindex={true}
+>
+  <p class="lede">The page you asked for is not here, or the address may have a typo.</p>
+  <div class="actions">
+    <a class="primary" href="/">Go to the home page</a>
+    <a class="ghost" href="/#work">See selected work</a>
+  </div>
+</InfoPage>

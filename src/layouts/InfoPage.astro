@@ -1,0 +1,203 @@
+---
+/**
+ * Shared layout for plain reading and status pages (/404, /privacy, /accessibility)
+ * inside The Signal Tank world: paper ground, Cormorant italic display title,
+ * Bricolage Grotesque body at a calm reading measure, and the site footer.
+ */
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import headshot from '../assets/danny-headshot.png';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const { title, heading, description, canonicalPath, noindex = false } = Astro.props;
+const siteOrigin = Astro.site?.origin ?? 'https://danny.campsitestudios.net';
+const canonical = canonicalPath ? new URL(canonicalPath, siteOrigin).href : undefined;
+const shareImage = new URL(
+  (await getImage({ src: headshot, width: 600, height: 600, fit: 'cover', position: 'top', format: 'png' })).src,
+  siteOrigin,
+).href;
+---
+
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="top">
+      <a class="mark" href="/" aria-label="Danny Li, home">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"></circle>
+          <path d="M6.5 12c2.2-3 6.2-3 8.6 0-2.4 3-6.4 3-8.6 0zm8.6 0 2.9-2.2v4.4z" fill="var(--ember)"></path>
+        </svg>
+        <span>danny li</span>
+      </a>
+      <a class="back" href="/">Back to home</a>
+    </header>
+
+    <main id="main-content" class="info">
+      <h1>{heading}</h1>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.75rem 1rem;
+    border-radius: 0.6rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.6rem clamp(1rem, 6.6vw, 6rem);
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .mark svg {
+    color: var(--violet);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 650;
+    color: var(--violet);
+  }
+  .info {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 2.5rem clamp(1rem, 6.6vw, 2rem) 7rem;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .info :global(.lede) {
+    margin: 1.25rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 62ch;
+  }
+  .info :global(section) {
+    margin-top: 3rem;
+  }
+  .info :global(h2) {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .info :global(p) {
+    margin: 0 0 1rem;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 65ch;
+  }
+  .info :global(ul) {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+    max-width: 65ch;
+  }
+  .info :global(li) {
+    position: relative;
+    padding-left: 1.4rem;
+    font-size: 1.06rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .info :global(li::before) {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    border: 2px solid var(--violet);
+  }
+  .info :global(.actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.25rem;
+    margin-top: 2.25rem;
+  }
+  .info :global(.primary),
+  .info :global(.ghost) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: 0.85rem;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .info :global(.primary) {
+    background: var(--ember);
+    box-shadow: 0 0.35rem 1.1rem rgb(255 122 26 / 0.3);
+  }
+  .info :global(.ghost) {
+    background: var(--paper);
+    box-shadow: inset 0 0 0 2px var(--violet);
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+---
+
+<InfoPage
+  title="Accessibility: Danny Li"
+  heading="accessibility"
+  description="Accessibility standards, keyboard navigation, reduced-motion support and fallbacks on Danny Li's portfolio."
+  canonicalPath="/accessibility"
+>
+  <p class="lede">
+    This site is designed to meet WCAG 2.2 AA so every project, skill and proof line is readable by keyboard, screen
+    reader, and low-bandwidth browsers.
+  </p>
+
+  <section>
+    <h2>what is built in</h2>
+    <ul>
+      <li>Text contrast of at least 4.5:1 and focus rings of at least 3:1 across both white and violet grounds.</li>
+      <li>
+        Honours <code>prefers-reduced-motion</code> across the hero title, 3D backdrop, campfire loop and demo autoplay,
+        plus dedicated pause buttons for the hero scene and the work backdrop.
+      </li>
+      <li>
+        Every interactive part works from the keyboard: skip links on the home and info pages, one-tab-stop arrow
+        navigation on the skills switchboard, and project dialogs that return focus to their trigger on close.
+      </li>
+      <li>
+        The 3D canvas is marked <code>aria-hidden="true"</code>; every skill and proof line lives in semantic HTML, and
+        when WebGL or JavaScript is unavailable the site shows a plain proof ledger and a still SVG map.
+      </li>
+      <li>Every recorded demo video ships with English captions (<code>.vtt</code>), and modal demos start muted.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>testing and contact</h2>
+    <p>
+      Automated accessibility checks run via <code>@axe-core/playwright</code> across desktop and mobile viewports
+      alongside keyboard checks.
+    </p>
+    <p>
+      If you hit a barrier on any page or need a document in another format, email{' '}
+      <a href="mailto:dannyliworking@gmail.com">dannyliworking@gmail.com</a>.
+    </p>
+  </section>
+</InfoPage>

@@ -4,6 +4,27 @@ Newest entries are at the top. Prepared for Danny to review and decide; never tr
 
 ---
 
+## W4 · Privacy & Accessibility wording sign-off (`PF-05`)
+
+- **What's needed from Danny (2–3 min):**
+  - Read [src/pages/privacy.astro](file:///c:/Users/danny/Documents/Dev/projects/Portfolio%20(Personal%20Site)/site/src/pages/privacy.astro) and [src/pages/accessibility.astro](file:///c:/Users/danny/Documents/Dev/projects/Portfolio%20(Personal%20Site)/site/src/pages/accessibility.astro) before approving any production deploy, and confirm the wording accurately describes your practices.
+- **What the agent already did:**
+  - Added `/privacy` (`src/pages/privacy.astro`) and `/accessibility` (`src/pages/accessibility.astro`) using a shared `InfoPage.astro` layout and linked both in `src/components/Footer.astro` on every page.
+  - Disclosed: operator `"Danny Li, a sole trader in Australia"`, aggregate daily counts (`cv_download`, `demo_play`, `demo_progress`, `project_open`, `case_study_view`), no cookies, no third-party trackers, one-way salted SHA-256 IP hash kept for per-minute rate limiting and pruned once older than one hour when the next accepted count arrives, and Do Not Track / Global Privacy Control honouring.
+- **Insights for the reviewer:**
+  - Although a sole trader with annual turnover under A$3 million is generally a small business operator exempt from the APPs (unless an exception such as health service provision or trading in personal information applies), disclosing the transient salted IP hash in plain English avoids ambiguity and supports transparency.
+  - Ensure the description stays accurate if you later add any third-party scripts or embeds (currently zero; `D-new-2` keeps the Campsite Hub widget off).
+- **Sources (read 2026-12-24):**
+  - *Privacy Act 1988* (Cth) s 6(1) (`personal information`): *"information or an opinion about an identified individual, or an individual who is reasonably identifiable"*.
+  - *Privacy Act 1988* (Cth) s 6C / s 6D (small business operator $3M annual turnover threshold; OAIC sole trader guidance on `oaic.gov.au`, read 2026-12-24).
+  - OAIC Australian Privacy Principles (`oaic.gov.au`, read 2026-12-24) — **APP 1.3** (clearly expressed, up-to-date privacy policy) and **APP 5** (notification of collection, identity, contact, purposes, and third-party disclosures).
+- **What to check before acting:**
+  - Confirm `dannyliworking@gmail.com` is the contact address you want listed on `/privacy` and `/accessibility`, and confirm no other analytics or cookies are injected (check Cloudflare Web Analytics settings if `cloudflareinsights.com` is enabled in the dashboard).
+- **Disclaimer:**
+  - Prepared by an AI agent as information, not legal, tax or financial advice. Have a qualified person review before relying on it.
+
+---
+
 ## W3 · Case study claims & five hero cards (`PF-02` / `PF-03` / `PF-08`)
 
 - **What's needed from Danny (2–3 min):**
