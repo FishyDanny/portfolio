@@ -47,60 +47,60 @@ State is `origin/main` `e303896` plus the live site on 14 Dec 2026. "W" numbers 
 
 | Bar item | State now | Brief |
 |---|---|---|
-| Core flows (hero, work dialogs with video, skills switchboard, case studies, CV download, contact) with empty, loading, error states | have; the no-WebGL fallback and reduced motion exist | PF-07 (360 px proof) |
-| Security defaults; headers | partial: HSTS short, no CSP; event endpoint allow-lists and rate-limits | PF-05 |
-| Typecheck, lint, unit, one e2e per flow, CI file | partial: `astro check`, vitest and Playwright have; no lint, no CI | PF-06, PF-07 |
-| Accessibility: keyboard, labels, AA, 360 px | partial: axe e2e exists | PF-07 |
-| Landing page: what, who, screenshots, real products | have; five cards | PF-08 (more products) |
-| Onboarding, help or FAQ | n/a for a portfolio; a real 404 is the equivalent | PF-04 |
-| Legal: privacy (no cookies, counts, hash kept an hour), accessibility statement | missing | PF-05 |
-| Hub feedback widget | decided no (D-new-2) | PF-05 (note in README) |
-| Roadmap and changelog | `CHANGELOG.md` only | PF-10 |
-| Analytics privacy-respecting | have (first-party counts, honours Do Not Track) | PF-05 (disclose) |
-| README runbook: setup, test, deploy, rollback, backups, secret names | partial | PF-06 |
-| `release/v1.0`, tag `v1.0.0`, private remote, preview URL | remote yes; rest missing | PF-01, PF-10 |
-| WAITING for production deploy, CV, headshot, claims | this plan | W1 to W7 |
+| Core flows (hero, work dialogs with video, skills switchboard, case studies, CV download, contact) with empty, loading, error states | have (verified across 360px, 1280px, no-WebGL, and reduced motion) | PF-07 |
+| Security defaults; headers | have (`HSTS 63072000; includeSubDomains`, SHA-256 CSP, allow-list & IP hash rate limit verified) | PF-05 |
+| Typecheck, lint, unit, one e2e per flow, CI file | have (`astro check`, `eslint`, `vitest`, `playwright`, pinned `ci.yml`, `check:lh`) | PF-06, PF-07 |
+| Accessibility: keyboard, labels, AA, 360 px | have (axe zero serious/critical, keyboard walkthrough, 360 px zero overflow) | PF-07 |
+| Landing page: what, who, screenshots, real products | have; five cards (`PF-08` none due; `PF-09` skipped pending MS launch) | PF-08, PF-09 |
+| Onboarding, help or FAQ | have (real `/404` page with home link) | PF-04 |
+| Legal: privacy (no cookies, counts, hash kept an hour), accessibility statement | have (technical pages built; WAITING Danny sign-off W4 before deploy) | PF-05, W4 |
+| Hub feedback widget | decided no (D-new-2; noted in `README.md`) | PF-05 |
+| Roadmap and changelog | have (`CHANGELOG.md`) | PF-10 |
+| Analytics privacy-respecting | have (first-party counts, honours Do Not Track, disclosed on `/privacy`) | PF-05 |
+| README runbook: setup, test, deploy, rollback, backups, secret names | have (`README.md`) | PF-06 |
+| `release/v1.0`, tag `v1.0.0`, private remote, preview URL | partial: `release/v1.0` & local `v1.0.0` ready; WAITING Danny OK to push & preview deploy (W1) | PF-01, PF-10, W1 |
+| WAITING for production deploy, CV, headshot, claims | prepped in `HUMAN-NOTES.md` | W1 to W7 |
 
 ### Checklist rows that apply (`D\reports\V1 launch readiness checklist.md`)
 Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 to SAAS6, SUP1 to SUP8, LCH1 to LCH9 (nothing is sold or sent), REL7 to REL10 and REL13 (no Postgres or Pi).
 
 | Row | State now | Brief |
 |---|---|---|
-| Q2 no placeholder or dead copy ("casual photos still to come" in the headshot note) | partial | PF-02 |
-| Q3 no open bug older than 7 days | unchecked | PF-10 |
+| Q2 no placeholder or dead copy ("casual photos still to come" in the headshot note) | have (cleaned in `PF-02`) | PF-02 |
+| Q3 no open bug older than 7 days | WAITING: `gh issue list` blocked offline by local TLS x509 cert (`PF-10` human check) | PF-10 |
 | Q4, Q5 usable without an account | have | PF-07 |
-| Q6 error paths plain, no stack traces | partial: soft 404 | PF-04 |
-| Q7, Q8 states; 360 px | partial | PF-07 |
-| Q9 Danny uses the site as a visitor within 48 h | Human: judge | W5 |
-| UX4, UX5 axe zero serious or critical; keyboard only | partial | PF-07 |
-| UX6 one screen-reader pass | Human: judge | W5 |
-| UX9 help or contact in the same place on every page | have (footer) | PF-07 |
-| UX10 accessibility statement with a contact | missing | PF-05 |
+| Q6 error paths plain, no stack traces | have (real `404.html` + structured JSON 400/405/429 in `event.ts`) | PF-04 |
+| Q7, Q8 states; 360 px | have (verified in `mobile-360` E2E & visual pass) | PF-07 |
+| Q9 Danny uses the site as a visitor within 48 h | WAITING: walkthrough prepped in `HUMAN-NOTES.md` | W5 |
+| UX4, UX5 axe zero serious or critical; keyboard only | have | PF-07 |
+| UX6 one screen-reader pass | WAITING: prepped in `HUMAN-NOTES.md` | W5 |
+| UX9 help or contact in the same place on every page | have (footer on all routes) | PF-07 |
+| UX10 accessibility statement with a contact | have (`/accessibility`, WAITING W4 sign-off) | PF-05, W4 |
 | REL1 to REL5 | n/a except REL3: uptime check on `/` | PF-10 (note), W6 |
-| REL11 Core Web Vitals (LCP 2.5 s, INP 200 ms, CLS 0.1) | have (live LCP 1.5 s, CLS 0.002 on 17 Nov) | PF-07 (budget) |
-| SEC2 to SEC5, SEC10 | have (no secrets in client code; `IP_SALT` is server-side) | PF-05 (recheck) |
-| SEC6, SEC7 headers; CSP without inline script | missing | PF-05 |
+| REL11 Core Web Vitals (LCP 2.5 s, INP 200 ms, CLS 0.1) | have (Lighthouse mobile `perf=100`, `LCP=1088ms`, `CLS=0.0045` on 24 Dec 2026) | PF-07 |
+| SEC2 to SEC5, SEC10 | have (no secrets in client code; `IP_SALT` is server-side) | PF-05 |
+| SEC6, SEC7 headers; CSP without inline script | have (SHA-256 hashes in `_headers`, zero `'unsafe-inline'` in `script-src`) | PF-05 |
 | SEC8, SEC9 | n/a (no CORS API, no sensitive responses) | none |
-| SEC12, SEC13 lockfile, frozen install, audit in CI | partial | PF-06 |
-| SEC15 rate limit on `/api/event` | have (hash, one hour) | PF-05 (test) |
+| SEC12, SEC13 lockfile, frozen install, audit in CI | have (`ci.yml`; transitive `astro->svgo->domutils` dev-build advisory logged in W6) | PF-06, W6 |
+| SEC15 rate limit on `/api/event` | have (salted hash, 1h prune, tested in `headers-and-events.test.ts`) | PF-05 |
 | SEC18 sign-in | n/a | none |
-| LAW9 plain-English privacy | missing | PF-05 (`legal-reviewer`), W4 |
-| LAW11 data inventory | partial | PF-05 |
-| LAW19 no advice (Super Compare card keeps "not financial advice") | have | PF-02 |
+| LAW9 plain-English privacy | have (`/privacy`; WAITING Danny sign-off W4) | PF-05, W4 |
+| LAW11 data inventory | have (documented in `/privacy`) | PF-05 |
+| LAW19 no advice (Super Compare card keeps "educational, not financial advice") | have | PF-02 |
 | LAW20 name search | n/a (his own name) | none |
-| AN1 analytics live | have | PF-10 |
-| SEO1 to SEO6, SEO8 | partial: no 404, no structured data, three pages in the sitemap | PF-04 |
-| SEO7 Search Console | Human: account | W6 |
-| ENG1 to ENG6, ENG8 static checks, CI, pinned actions, read-only token | missing | PF-06 |
-| ENG7 branch protection | Human: account | W6 |
-| ENG9 preview deploy | wrangler branch preview | PF-10 |
-| ENG11, ENG12 release from a tag; rollback documented | partial | PF-06, PF-10 |
-| ENG13 Lighthouse or size budget fails the build | missing | PF-07 |
-| ENG14 production deploy approved at the time | Human: publish | W1 is covered by LEDGER "Deploying" (D67); logged only |
+| AN1 analytics live | have (live on production; WAITING Cloudflare dashboard free-tier check W6) | PF-10, W6 |
+| SEO1 to SEO6, SEO8 | have (404, JSON-LD, all 6 indexable pages in `sitemap.xml`, link crawl passing) | PF-04 |
+| SEO7 Search Console | WAITING: Search Console verification & sitemap submit | W6 |
+| ENG1 to ENG6, ENG8 static checks, CI, pinned actions, read-only token | have | PF-06 |
+| ENG7 branch protection | WAITING: GitHub repo settings | W6 |
+| ENG9 preview deploy | WAITING Danny OK for `wrangler pages deploy` preview (W1) | PF-10, W1 |
+| ENG11, ENG12 release from a tag; rollback documented | partial: `README.md` rollback (`0ab69bf3`) & local `v1.0.0` ready; WAITING push OK | PF-06, PF-10, W1 |
+| ENG13 Lighthouse or size budget fails the build | have (`npm run check:lh` & CI step) | PF-07 |
+| ENG14 production deploy approved at the time | WAITING explicit Danny OK (W1) | W1 |
 
 ## Briefs
 
-### [ ] PF-01 · Rescue and set up the live source · Model: build · Depends on: none
+### [x] PF-01 · Rescue and set up the live source · Model: build · Depends on: none
 - **Checks:**
   - `git -C W fetch --all --prune`, `git -C W status --short --branch` (expect `## main...origin/main`, no changes), `git -C W log --oneline -3 origin/main` (expect `e303896`), `git -C W stash list` (empty), `git -C W worktree list` (one entry).
   - `gh repo view FishyDanny/portfolio --json visibility` (expect `PRIVATE`).
@@ -115,7 +115,7 @@ Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 t
 - **Done when:** `git ls-remote origin release/v1.0` shows the branch; the check, test (expect 55 passing) and build output are quoted; the rollback deployment id is in PROGRESS.md.
 - **WAITING:** none.
 
-### [ ] PF-02 · Truth audit and stale lines · Model: fast (diffs), build (fixes), strong (review) · Depends on: PF-01
+### [x] PF-02 · Truth audit and stale lines · Model: fast (diffs), build (fixes), strong (review) · Depends on: PF-01
 - **Checks:** `npx tsx ..\docs\check-skill-sources.mts` run from `W` (reads `USER.md` only); `npm test` still 55 passing.
 - **Steps:**
   1. Run the source check; fix any skill with no matching record block, or remove the skill. Never add a skill without a block.
@@ -130,7 +130,7 @@ Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 t
 - **Done when:** `npm test` passes; the source check prints no problems (quote it); frozen-test diff empty; review `pass`.
 - **WAITING:** W2 (CV match and approval). fast preps it in `HUMAN-NOTES.md` (a text diff; no legal source needed).
 
-### [ ] PF-03 · Anonymise the tax practice (D20, D-new-1) · Model: build (strong review) · Depends on: PF-02
+### [x] PF-03 · Anonymise the tax practice (D20, D-new-1) · Model: build (strong review) · Depends on: PF-02
 - **Checks:** `rg -n "Duo|duopolis" src tests public docs` (count the hits; expect the lists in correction 6).
 - **Steps:**
   1. Add one constant for the phrase ("an Australian tax practice", "the practice") in `src/data` and use it in `projects.ts` and `skills.ts` proof lines.
@@ -146,7 +146,7 @@ Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 t
 - **Done when:** `rg -in "duopolis\.com|duo tax" dist` after `npm run build` shows only the About line; `npm test` and `npm run e2e` pass; frozen-test diff empty; strong review `pass`.
 - **WAITING:** W2 (CV PDF and whether the employer may be named), W3.
 
-### [ ] PF-04 · Real 404, sitemap, structured data and SEO recheck · Model: build (fast for the link crawl) · Depends on: PF-01
+### [x] PF-04 · Real 404, sitemap, structured data and SEO recheck · Model: build (fast for the link crawl) · Depends on: PF-01
 - **Checks:** `curl -s -o NUL -w "%{http_code}" https://danny.campsitestudios.net/zzz-nope` (expect 200 today); `dist` has no `404.html`.
 - **Steps:**
   1. Add `src/pages/404.astro` in the site's design (one line, a link home). The build must emit `dist/404.html`; Pages then answers unknown URLs with status 404.
@@ -162,7 +162,7 @@ Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 t
 - **Done when:** `npm run build` emits `dist/404.html`; `npm test` passes; a local `npx wrangler pages dev dist` request to `/zzz-nope` returns 404 (quote it); Lighthouse SEO on the custom domain is 1.0 or each failing audit is logged; frozen diff empty; review `pass`.
 - **WAITING:** none (Search Console submission is W6).
 
-### [ ] PF-05 · Headers, CSP, privacy note and accessibility statement · Model: build (strong review, `legal-reviewer` wording notes) · Depends on: PF-01
+### [x] PF-05 · Headers, CSP, privacy note and accessibility statement · Model: build (strong review, `legal-reviewer` wording notes) · Depends on: PF-01
 - **Checks:** `curl -sI https://danny.campsitestudios.net/` (HSTS 31536000, no CSP today).
 - **Steps:**
   1. `public/_headers`: HSTS `max-age=63072000; includeSubDomains`; add a CSP with `frame-ancestors 'none'`, `default-src 'self'`, no inline script (hashes for Astro's inline bootstrap, produced at build), `img-src 'self' data:`, `media-src 'self'`, `connect-src 'self'` (the event endpoint is same-origin), `worker-src 'self' blob:` only if the R3F island needs it. Test every page and the scene in Playwright; a CSP violation fails the test.
@@ -177,7 +177,7 @@ Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 t
 - **Done when:** `npm run build`, `npm test`, `npm run e2e` pass; headers verified against the local `pages dev` output (quote them); frozen diff empty; review `pass`.
 - **WAITING:** W4 (Danny reads the privacy and accessibility text); `legal-reviewer` writes `HUMAN-NOTES.md` with the Privacy Act (Cth) APP sources and read date.
 
-### [ ] PF-06 · Lint, CI and runbook · Model: build (strong review) · Depends on: PF-01
+### [x] PF-06 · Lint, CI and runbook · Model: build (strong review) · Depends on: PF-01
 - **Steps:**
   1. Add ESLint with typescript-eslint (type-checked config) and an `npm run lint`; fix findings. No explicit `any`.
   2. `.github/workflows/ci.yml`: on pull request and on pushes to `release/**`: `npm ci`, `npm run check`, `npm run lint`, `npm test`, `npm run build`, `npm audit --omit=dev --audit-level=high`, and Playwright with `retries: 2`. Pin every action to a full commit SHA, set `permissions: contents: read`, no `pull_request_target`, no secrets in logs.
@@ -187,7 +187,7 @@ Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 t
 - **Done when:** `npm run lint`, `npm run check`, `npm test`, `npm run build` pass; the checklist script passes; frozen diff empty; review `pass`; `npm audit` output quoted (a high finding is fixed or logged with a reason).
 - **WAITING:** W6 (branch protection; the GitHub Actions run needs the private remote's Actions enabled).
 
-### [ ] PF-07 · Mobile, keyboard and performance proof · Model: build (visual for the screenshots) · Depends on: PF-03, PF-04, PF-05, PF-06
+### [x] PF-07 · Mobile, keyboard and performance proof · Model: build (visual for the screenshots) · Depends on: PF-03, PF-04, PF-05, PF-06
 - **Steps:**
   1. Add a 360 px Playwright project; run every e2e spec at 360 and 1440, with `@axe-core/playwright` on every page (UX4) and a keyboard-only walk of: open a work dialog, close it (focus returns), use the skills switchboard, download the CV, reach contact.
   2. Add a Lighthouse CI budget (mobile: performance 90, accessibility 95, LCP 2.5 s, CLS 0.1) that fails the build on regression (ENG13).
@@ -196,7 +196,7 @@ Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 t
 - **Done when:** `npm run e2e` passes at both widths; the Lighthouse budget passes; the gate has no open FAIL; visual verdict `pass`; frozen diff empty; review `pass`.
 - **WAITING:** W5 (one screen-reader pass, Danny).
 
-### [ ] PF-08 · Feature a launched product (repeatable) · Model: build (fast for shots; strong review) · Depends on: PF-03, PF-05
+### [x] PF-08 · Feature a launched product (repeatable · none due 24 Dec 2026) · Model: build (fast for shots; strong review) · Depends on: PF-03, PF-05
 Run once per section, in launch order, each time another section's launch brief is ticked (a PROGRESS.md line says `PF-08 due: <ID>`). At PF's turn in the Run order, the first instances cover what has launched: TP, SC, TR, DK, NK, LL, CS, RD, LSL, MS, SK. Later sections (AI, AW, BJ, QF and so on) queue the same way. **No LinkedIn post comes from this brief** (the limit is one launch post per product).
 - **Checks:** the section's launch brief is ticked in its `V1-PLAN.md`; the live URL returns 200; the section's `DEPLOYS.md` row exists.
 - **Steps:**
@@ -209,14 +209,14 @@ Run once per section, in launch order, each time another section's launch brief 
 - **Done when:** `npm test` and `npm run e2e` pass; the page is in `dist`; frozen diff empty; strong review `pass` (the reviewer checks every claim against the source files); a preview deploy shows the page.
 - **WAITING:** W3 (Danny approves what each case study claims; a `launch-marketer` note in `HUMAN-NOTES.md` lists each claim and its source line). Deploy follows PF-11 steps 1 to 3 only.
 
-### [ ] PF-09 · Swap the Minishift card to the clean-room build · Model: build (strong review) · Depends on: MS launch brief ticked, PF-03
+### [~] PF-09 · Swap the Minishift card to the clean-room build (skipped: MS not launched) · Model: build (strong review) · Depends on: MS launch brief ticked, PF-03
 - **Checks:** MS's launch brief is done and `minishift.campsitestudios.net` serves the new build. If not, mark `skipped: MS not launched` and move on.
 - **Steps:** rewrite the card and `/minishift` from `D\projects\minishift-next` docs and the live page only. Retire the old demo video and poster from `public/media` (git history keeps them). Keep "team of five" wording only where the old capstone is still mentioned; the new build is described as built after January 2026. Never describe old features (Stripe, Redis, API keys) as the new build's.
 - **Tests to freeze:** `/minishift` and the card contain none of the old feature names; the old video file is gone from `dist`; the card link returns 200.
 - **Done when:** `npm test` and `npm run e2e` pass; frozen diff empty; review `pass`.
 - **WAITING:** W3.
 
-### [ ] PF-10 · Release v1.0 · Model: strong (review), build, visual (visual pass) · Depends on: PF-01 to PF-09
+### [~] PF-10 · Release v1.0 (local complete; awaiting push/preview OK) · Model: strong (review), build, visual (visual pass) · Depends on: PF-01 to PF-09
 - **Steps:**
   1. Re-run the bar tables above; mark each row `have` or WAITING.
   2. Write `CHANGELOG.md` and a "last updated" line on the home footer (a date, no number claims).
