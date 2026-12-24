@@ -3,6 +3,7 @@
  * skills: only what the source supports. Each project's details, in the card
  * and in its modal, trace to a block of Danny's record.
  */
+import { TAX_PRACTICE, THE_PRACTICE } from './skills';
 
 /** A recorded demo in public/media: <file>.mp4, <file>.vtt and <file>-poster.jpg. */
 export interface ProjectVideo {
@@ -99,24 +100,23 @@ export const featuredProjects: Project[] = [
   },
   {
     id: 'duopolis',
-    name: 'Duopolis',
-    label: 'Built at Duo Tax',
-    line: "A client platform where Duo Tax's property clients view their reports and track expenses and events.",
-    points: ["Part of moving the company off bought software onto systems built and maintained in-house."],
+    name: 'Client platform at a tax practice',
+    label: 'Built at a tax practice',
+    line: `A client platform where property clients of ${TAX_PRACTICE} view their reports and track expenses and events.`,
+    points: ['Part of moving the company off bought software onto systems built and maintained in-house.'],
     stack: 'TypeScript, React',
-    url: 'https://duopolis.com.au',
     detail: {
-      purpose: "A client platform where Duo Tax's property clients view their reports and track expenses and events. I built it as a software engineer at Duo Tax.",
+      purpose: `A client platform where property clients of ${TAX_PRACTICE} view their reports and track expenses and events. I built it as a software engineer at ${THE_PRACTICE}.`,
       tools: ['TypeScript', 'React'],
       talk: [
         'Part of moving the company off bought software onto systems built and maintained in-house.',
         "In the same role I moved the company's Zapier workflows to self-hosted n8n and replaced WPForms with an in-house forms system.",
         'I also built the marketing system that replaced HubSpot and AgencyAnalytics for the marketing team.',
       ],
-      noVideo: 'Duopolis is a sign-in portal holding client data, so there is no demo to show. This is its sign-in page.',
+      noVideo: 'This client platform is a sign-in portal holding client data, so there is no demo to show. This is a neutral view of its portal overview.',
     },
     image: 'duopolis',
-    alt: 'The Duopolis sign-in page for property clients',
+    alt: 'The property client portal overview: Every property, every number, one portal',
   },
   {
     id: 'campsite',

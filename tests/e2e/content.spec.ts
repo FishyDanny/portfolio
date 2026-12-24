@@ -37,10 +37,10 @@ test.describe('page content', () => {
     const n8n = page.locator('[data-skill-id="n8n"] button');
     await n8n.click();
     await expect(n8n).toHaveAttribute('aria-pressed', 'true');
-    await expect(readout).toContainText("Moved Duo Tax's Zapier workflows to self-hosted n8n.");
-    await expect(readout).toContainText('Duo Tax');
+    await expect(readout).toContainText('Moved Zapier workflows at an Australian tax practice to self-hosted n8n.');
+    await expect(readout).toContainText('Tax practice, 2026');
     await expect(page.locator('#skills svg.wires path.on')).toHaveCount(1);
-    await page.locator('#skills button.source', { hasText: 'Duo Tax' }).click();
+    await page.locator('#skills button.source', { hasText: 'Tax practice, 2026' }).click();
     await expect(readout).toContainText('13 skills');
     await expect(page.locator('#skills svg.wires path.on')).toHaveCount(13);
   });
@@ -80,7 +80,7 @@ test.describe('page content', () => {
     await expect(page.locator('#skills .board')).toBeHidden();
     await expect(page.locator('#skills .ledger .tags li')).toHaveCount(skills.length);
     await expect(page.locator('#skills .ledger .proof:visible')).toHaveCount(uniqueProofs);
-    await expect(page.locator('#skills .ledger .row h3').first()).toHaveText('Duo Tax');
+    await expect(page.locator('#skills .ledger .row h3').first()).toHaveText('Tax practice, 2026');
   });
 
   test('gives public contact details only', async ({ page }) => {
@@ -116,11 +116,11 @@ test('does not scroll sideways at 320 px wide', async ({ page }) => {
 test.describe('work section', () => {
   test('features five projects, each with a screenshot and alt text', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#work .feature h3')).toHaveText(['Seeker', 'Minishift', 'Duopolis', 'Campsite Studios', 'Super Compare']);
+    await expect(page.locator('#work .feature h3')).toHaveText(['Seeker', 'Minishift', 'Client platform at a tax practice', 'Campsite Studios', 'Super Compare']);
     const shots = page.locator('#work .feature img');
     await expect(shots).toHaveCount(5);
     for (const alt of await shots.evaluateAll((imgs) => imgs.map((i) => i.getAttribute('alt') ?? ''))) expect(alt.length).toBeGreaterThan(10);
-    await expect(page.locator('#work .feature').filter({ hasText: 'Duopolis' })).toContainText('Built at Duo Tax');
+    await expect(page.locator('#work .feature').filter({ hasText: 'Client platform at a tax practice' })).toContainText('Built at a tax practice');
     await expect(page.locator('#work .feature').filter({ hasText: 'Seeker' })).toContainText('demo data');
   });
 
@@ -147,7 +147,7 @@ test.describe('work section', () => {
     await expect(seeker.getByRole('button', { name: 'Watch the Seeker demo (2 min)' })).toBeFocused();
   });
 
-  test('every project opens from its button; Duopolis shows its sign-in page and says why there is no demo', async ({ page }) => {
+  test('every project opens from its button; the tax-practice card shows its neutral portal overview and says why there is no demo', async ({ page }) => {
     await page.goto('/');
     for (const name of ['Seeker', 'Minishift', 'Campsite Studios', 'Super Compare']) {
       await page.getByRole('button', { name: new RegExp(`^Watch the ${name} demo`) }).click();
@@ -156,8 +156,8 @@ test.describe('work section', () => {
       await dialog.getByRole('button', { name: 'Close' }).click();
       await expect(dialog).toBeHidden();
     }
-    await page.getByRole('button', { name: 'More about Duopolis' }).click();
-    const duopolis = page.getByRole('dialog', { name: 'Duopolis' });
+    await page.getByRole('button', { name: 'More about Client platform at a tax practice' }).click();
+    const duopolis = page.getByRole('dialog', { name: 'Client platform at a tax practice' });
     await expect(duopolis.locator('video')).toHaveCount(0);
     await expect(duopolis).toContainText('client data');
     // A click on the dimmed page outside the sheet closes it.
