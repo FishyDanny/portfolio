@@ -242,7 +242,7 @@ Run once per section, in launch order, each time another section's launch brief 
 
 | ID | Action for Danny | Agent that preps it and where |
 |---|---|---|
-| W1 | Nothing to approve: the production deploy runs under LEDGER "Deploying" (D67). Danny can create `D\ledger\STOP` to pause it. | none |
+| W1 | Explicit OK to push `release/v1.0` + tag `v1.0.0`, run Cloudflare preview deploy (`release-v1-0`), and later deploy `main` to production (`PF-11`). | `PF-10`, `HUMAN-NOTES.md` |
 | W2 | Confirm the CV PDF matches the record, and say whether the employer may be named on the site (D20, D-new-1). | fast, `HUMAN-NOTES.md` (a diff of PDF text against the site and `USER.md` blocks) |
 | W3 | Approve each case study's claims; supply any user or sales figure he wants shown (default: none, D-new-3); pick the five hero cards. | `launch-marketer`, `HUMAN-NOTES.md` (claim, source line, prices read on the date) |
 | W4 | Read the privacy and accessibility text before the production deploy. | `legal-reviewer`, `HUMAN-NOTES.md` with sources: Privacy Act 1988 (Cth) APPs, OAIC page, read date; the disclaimer line |

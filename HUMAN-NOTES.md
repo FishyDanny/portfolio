@@ -87,7 +87,7 @@ Newest entries are at the top. Prepared for Danny to review and decide; never tr
   - Verified all 33 skills in `src/data/skills.ts` against `USER.md` via `node ../docs/check-skill-sources.mts` (`ok 33 skills`).
   - Verified `src/data/projects.ts` and `src/pages/{seeker,minishift,super-compare}.astro` carry no unverified user/revenue counts, keep Super Compare marked as a personal project forked from a UNSW team project ("educational, not financial advice"), and keep Minishift's 5-person capstone separate from post-January 2026 solo work.
 - **Insights for the reviewer:**
-  - None of the Wave 1/2 products (`TP`, `SC`, `TR`, `DK`, `NK`, `LL`, `RD`, `LSL`, `MS`, `SK`) have completed their launch briefs in `DEPLOYS.md` yet, so `PF-08` has no new case studies queued yet and `PF-09` (Minishift clean-room swap) stays skipped until `MS` launches (`D-new-4`).
+  - Only `CS` (14 Dec 2026 deposit-terms deploy) has a launch/deploy entry in `DEPLOYS.md` and it is already featured; none of the remaining Wave 1/2 products (`TP`, `SC`, `TR`, `DK`, `NK`, `LL`, `RD`, `LSL`, `MS`, `SK`) have completed their launch briefs yet, so `PF-08` has no new case studies queued and `PF-09` (Minishift clean-room swap) stays skipped until `MS` launches (`D-new-4`).
 - **Sources:**
   - `V1-PLAN.md` (`D-new-3`, `D-new-4`, `PF-08`, `PF-09`), `docs/skill-sources.json`, and `C:\Users\danny\Documents\Dev\ledger\DEPLOYS.md` (checked 2026-12-24).
 - **What to check before acting:**
