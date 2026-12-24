@@ -4,6 +4,39 @@ Newest entries are at the top. Prepared for Danny to review and decide; never tr
 
 ---
 
+## W1 · Push `release/v1.0` + `v1.0.0`, preview deploy, & production launch (`PF-10` / `PF-11`)
+
+- **What's needed from Danny (1 min decision + approval):**
+  1. **Approve pushing `release/v1.0` and tag `v1.0.0` to private `origin`**, plus deploying a Cloudflare Pages **branch preview** (`npx wrangler pages deploy dist --project-name dannyli --branch release-v1-0`).
+  2. **Approve merging/deploying to production (`main`)** once you have reviewed `W2`, `W3`, `W4`, and `W5`.
+- **What the agent already did:**
+  - Kept `main` untouched at `e303896` (`https://danny.campsitestudios.net` unchanged); made zero `git push` or `wrangler pages deploy` calls.
+  - Completed `PF-01` through `PF-07` cleanly, skipped `PF-08` (no new launched products in `DEPLOYS.md`) and `PF-09` (`MS` clean-room not launched yet), created `CHANGELOG.md`, added the footer `"Last updated 24 December 2026."` line, and prepped local `v1.0.0`.
+- **What to check before acting:**
+  - Verify `gh issue list --label bug` in GitHub UI (`Q3`, open bugs > 7 days; local `gh` CLI hit an x509 proxy cert error) and check Cloudflare dashboard Pages/D1/Function free-tier usage (< 50%) before deploying.
+  - Rollback deployment ID: `0ab69bf3-f5f0-489b-b5eb-c570d3e8fa01` (`https://0ab69bf3.dannyli-15k.pages.dev`).
+
+---
+
+## W5 · Visitor walkthrough & screen-reader check (`Q9` / `UX6` · `PF-10`)
+
+- **What's needed from Danny (10–15 min human pass):**
+  1. **Use the site as a visitor (`Q9`):** Open `/` locally (`npm run preview`) or on the preview URL at phone (~360px) and desktop (~1440px) sizes: check the hero motion pause toggle, open at least one Work demo dialog (`Seeker`), switch skills in the map/list, click through `/seeker`, `/privacy`, `/accessibility`, and `/zzz-nope` (404), and download `danny-li-cv.pdf`.
+  2. **One screen-reader pass (`UX6`):** Tab through `/` with Windows Narrator (`Win+Ctrl+Enter`) or NVDA: confirm heading order (`h1` -> `h2`), skip/landmark navigation, dialog focus trap + `Escape` focus return, and muted captioned demo controls read sensibly.
+- **What the agent already did:**
+  - Automated Playwright E2E verified keyboard-only walkthrough, 360px zero overflow, axe-core zero serious/critical violations across all 7 routes, and a fresh `pro` visual critique across `360x800`, `768x1024`, and `1440x900` (`pf07-shots/` in the session artifact `scratch/` directory).
+- **What to check before acting:**
+  - Confirm `home`, `work` dialogs, `/privacy`, `/accessibility`, and `/404` feel clear in your own voice before `PF-11` production deploy.
+
+---
+
+## W7 · Headshot / casual photos (`PF-02`)
+
+- **What's needed from Danny (optional, 5 min):**
+  - Confirm keeping your current `src/assets/danny-headshot.png`, or swap in an updated real photo (never AI-generated). `PRODUCT.md`'s stale placeholder line (`"Casual photos are still to come from Danny."`) was removed in `PF-02`.
+
+---
+
 ## W6 · GitHub Actions / branch protection, Search Console & uptime check (`PF-04` / `PF-06` / `PF-10`)
 
 - **What's needed from Danny (5–10 min):**
