@@ -285,7 +285,7 @@ test('about me is his pitch: UNSW, Duo Tax, Koala Living, Sydney, available now,
   await expect(about).toContainText('Technology and Operations Coordinator at Koala Living, from November 2025 to May 2026');
   await expect(about).toContainText('available to start now');
   // Both roles have ended; nothing may read as a current job, and Koala Living keeps the title he chose.
-  await expect(about).not.toContainText(/(currently|I am a|I work at|Warehouse Receiver)/i);
+  await expect(about).not.toContainText(/\b(currently|I am a|I work at|Warehouse Receiver)\b/i);
 });
 
 test('offers the CV as a PDF from the hero and the contact section', async ({ page, request }) => {

@@ -25,8 +25,8 @@ describe('layoutMap', () => {
     const points = [...unique.entries()];
     for (let i = 0; i < points.length; i++) {
       for (let j = i + 1; j < points.length; j++) {
-        const [idA, a] = points[i]!;
-        const [idB, b] = points[j]!;
+        const [idA, a] = points[i];
+        const [idB, b] = points[j];
         expect(distance(a, b), `${idA} to ${idB}`).toBeGreaterThanOrEqual(0.9);
       }
     }

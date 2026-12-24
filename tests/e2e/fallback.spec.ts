@@ -30,7 +30,8 @@ async function expectFallback(page: Page, errors: string[]): Promise<void> {
 }
 
 test.describe('with WebGL', () => {
-  test.beforeEach(({}, info) => {
+  test.beforeEach(({ browserName }, info) => {
+    void browserName;
     test.skip(info.project.name === 'no-webgl', 'needs WebGL');
   });
 
@@ -67,7 +68,8 @@ test('falls back to the still map when the scene script never starts', async ({ 
 });
 
 test.describe('with reduced motion', () => {
-  test.beforeEach(({}, info) => {
+  test.beforeEach(({ browserName }, info) => {
+    void browserName;
     test.skip(info.project.name === 'no-webgl', 'needs WebGL');
   });
   test.use({ reducedMotion: 'reduce' });
@@ -87,7 +89,8 @@ test.describe('with reduced motion', () => {
 });
 
 test.describe('without WebGL', () => {
-  test.beforeEach(({}, info) => {
+  test.beforeEach(({ browserName }, info) => {
+    void browserName;
     test.skip(info.project.name !== 'no-webgl', 'runs in the no-webgl project only');
   });
 
