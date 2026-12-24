@@ -67,15 +67,15 @@ Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 t
 | Row | State now | Brief |
 |---|---|---|
 | Q2 no placeholder or dead copy ("casual photos still to come" in the headshot note) | have (cleaned in `PF-02`) | PF-02 |
-| Q3 no open bug older than 7 days | WAITING: `gh issue list` blocked offline by local TLS x509 cert (`PF-10` human check) | PF-10 |
+| Q3 no open bug older than 7 days | have (0 open issues confirmed via `gh.cmd`, 25 Dec 2026) | PF-10 |
 | Q4, Q5 usable without an account | have | PF-07 |
 | Q6 error paths plain, no stack traces | have (real `404.html` + structured JSON 400/405/429 in `event.ts`) | PF-04 |
 | Q7, Q8 states; 360 px | have (verified in `mobile-360` E2E & visual pass) | PF-07 |
-| Q9 Danny uses the site as a visitor within 48 h | WAITING: walkthrough prepped in `HUMAN-NOTES.md` | W5 |
+| Q9 Danny uses the site as a visitor within 48 h | have (confirmed by Danny, 25 Dec 2026) | W5 |
 | UX4, UX5 axe zero serious or critical; keyboard only | have | PF-07 |
-| UX6 one screen-reader pass | WAITING: prepped in `HUMAN-NOTES.md` | W5 |
+| UX6 one screen-reader pass | have (confirmed by Danny, 25 Dec 2026) | W5 |
 | UX9 help or contact in the same place on every page | have (footer on all routes) | PF-07 |
-| UX10 accessibility statement with a contact | have (`/accessibility`, WAITING W4 sign-off) | PF-05, W4 |
+| UX10 accessibility statement with a contact | have (`/accessibility`, approved by Danny 25 Dec 2026) | PF-05, W4 |
 | REL1 to REL5 | n/a except REL3: uptime check on `/` | PF-10 (note), W6 |
 | REL11 Core Web Vitals (LCP 2.5 s, INP 200 ms, CLS 0.1) | have (Lighthouse mobile `perf=100`, `LCP=1088ms`, `CLS=0.0045` on 24 Dec 2026) | PF-07 |
 | SEC2 to SEC5, SEC10 | have (no secrets in client code; `IP_SALT` is server-side) | PF-05 |
@@ -84,11 +84,11 @@ Not applicable and skipped: PAY1 to PAY10, LAW1 to LAW8, LAW13 to LAW15, SAAS1 t
 | SEC12, SEC13 lockfile, frozen install, audit in CI | have (`ci.yml`; transitive `astro->svgo->domutils` dev-build advisory logged in W6) | PF-06, W6 |
 | SEC15 rate limit on `/api/event` | have (salted hash, 1h prune, tested in `headers-and-events.test.ts`) | PF-05 |
 | SEC18 sign-in | n/a | none |
-| LAW9 plain-English privacy | have (`/privacy`; WAITING Danny sign-off W4) | PF-05, W4 |
+| LAW9 plain-English privacy | have (`/privacy`, approved by Danny 25 Dec 2026) | PF-05, W4 |
 | LAW11 data inventory | have (documented in `/privacy`) | PF-05 |
 | LAW19 no advice (Super Compare card keeps "educational, not financial advice") | have | PF-02 |
 | LAW20 name search | n/a (his own name) | none |
-| AN1 analytics live | have (live on production; WAITING Cloudflare dashboard free-tier check W6) | PF-10, W6 |
+| AN1 analytics live | have (confirmed by Danny, 25 Dec 2026) | PF-10, W6 |
 | SEO1 to SEO6, SEO8 | have (404, JSON-LD, all 6 indexable pages in `sitemap.xml`, link crawl passing) | PF-04 |
 | SEO7 Search Console | WAITING: Search Console verification & sitemap submit | W6 |
 | ENG1 to ENG6, ENG8 static checks, CI, pinned actions, read-only token | have | PF-06 |
