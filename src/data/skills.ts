@@ -1,7 +1,10 @@
 import type { Cluster, SkillEdge, SkillNode, SourceInfo, SourceLabel } from './types';
 
+export const TAX_PRACTICE = 'an Australian tax practice';
+export const THE_PRACTICE = 'the practice';
+
 export const clusters: Cluster[] = [
-  { id: 'integrations', label: 'Integrations', blurb: 'Platform integrations at Duo Tax, and a trading system on live market data.' },
+  { id: 'integrations', label: 'Integrations', blurb: `Platform integrations at ${TAX_PRACTICE}, and a trading system on live market data.` },
   { id: 'automation', label: 'Automation', blurb: 'Workflows moved off Zapier, a forms system built in-house, and nightly scraping.' },
   { id: 'frontend', label: 'Front end', blurb: 'Interfaces in React and Next.js, with WCAG 2.1 AA met on Super Compare.' },
   { id: 'backend', label: 'Back end and data', blurb: 'APIs, databases and billing, including a move off Supabase to self-hosted PostgreSQL.' },
@@ -16,7 +19,7 @@ export const clusters: Cluster[] = [
  * dates in the record, so none is shown.
  */
 export const sources: Record<SourceLabel, SourceInfo> = {
-  'Duo Tax, 2026': { label: 'Duo Tax', when: 'June to August 2026, paid role' },
+  'Duo Tax, 2026': { label: 'Tax practice, 2026', when: 'June to August 2026, paid role' },
   Minishift: { label: 'Minishift', when: 'Since January 2026' },
   'Super Compare': { label: 'Super Compare', when: 'October 2025 to May 2026' },
   RecipeBrowser: { label: 'RecipeBrowser' },
@@ -30,16 +33,16 @@ export const sources: Record<SourceLabel, SourceInfo> = {
 };
 
 export const skills: SkillNode[] = [
-  { id: 'youtube', label: 'YouTube', cluster: 'integrations', source: 'Duo Tax, 2026', proof: "Integrated the Meta, TikTok and YouTube platforms into Duo Tax's applications." },
-  { id: 'meta', label: 'Meta', cluster: 'integrations', source: 'Duo Tax, 2026', proof: "Integrated the Meta, TikTok and YouTube platforms into Duo Tax's applications." },
-  { id: 'tiktok', label: 'TikTok', cluster: 'integrations', source: 'Duo Tax, 2026', proof: "Integrated the Meta, TikTok and YouTube platforms into Duo Tax's applications." },
-  { id: 'crm', label: 'CRM', cluster: 'integrations', source: 'Duo Tax, 2026', proof: 'Worked on replacing what Duo Tax bought from AgencyAnalytics and HubSpot with a bespoke system.' },
+  { id: 'youtube', label: 'YouTube', cluster: 'integrations', source: 'Duo Tax, 2026', proof: `Integrated the Meta, TikTok and YouTube platforms into applications at ${TAX_PRACTICE}.` },
+  { id: 'meta', label: 'Meta', cluster: 'integrations', source: 'Duo Tax, 2026', proof: `Integrated the Meta, TikTok and YouTube platforms into applications at ${TAX_PRACTICE}.` },
+  { id: 'tiktok', label: 'TikTok', cluster: 'integrations', source: 'Duo Tax, 2026', proof: `Integrated the Meta, TikTok and YouTube platforms into applications at ${TAX_PRACTICE}.` },
+  { id: 'crm', label: 'CRM', cluster: 'integrations', source: 'Duo Tax, 2026', proof: `Worked on replacing what ${TAX_PRACTICE} bought from AgencyAnalytics and HubSpot with a bespoke system.` },
   { id: 'ibkr', label: 'Interactive Brokers API', cluster: 'integrations', source: 'Trading system', proof: 'Built a Python trading system on real-time market data, validated in paper trading.' },
 
-  { id: 'n8n', label: 'n8n', cluster: 'automation', source: 'Duo Tax, 2026', proof: "Moved Duo Tax's Zapier workflows to self-hosted n8n." },
-  { id: 'forms', label: 'Bespoke forms', cluster: 'automation', source: 'Duo Tax, 2026', proof: 'Replaced WPForms with an in-house forms system at Duo Tax.' },
+  { id: 'n8n', label: 'n8n', cluster: 'automation', source: 'Duo Tax, 2026', proof: `Moved Zapier workflows at ${TAX_PRACTICE} to self-hosted n8n.` },
+  { id: 'forms', label: 'Bespoke forms', cluster: 'automation', source: 'Duo Tax, 2026', proof: `Replaced WPForms with an in-house forms system at ${TAX_PRACTICE}.` },
   { id: 'scraping', label: 'Playwright scraping', cluster: 'automation', source: 'Seeker', proof: 'Seeker scrapes job boards nightly with Playwright and scores every role against verified experience.' },
-  { id: 'ocr', label: 'OCR', cluster: 'automation', source: 'Duo Tax, 2026', proof: 'Worked with OCR at Duo Tax.' },
+  { id: 'ocr', label: 'OCR', cluster: 'automation', source: 'Duo Tax, 2026', proof: `Worked with OCR at ${TAX_PRACTICE}.` },
 
   { id: 'react', label: 'React', cluster: 'frontend', source: 'Super Compare', proof: 'Forked Super Compare, a superannuation comparison tool, from a UNSW team project and added its retirement projection and tax breakdown in React and TypeScript.' },
   { id: 'typescript', label: 'TypeScript', cluster: 'frontend', source: 'Minishift', proof: 'Took a university group project on alone and kept building it into Minishift, a rostering SaaS in TypeScript, React and Express.' },
@@ -49,15 +52,15 @@ export const skills: SkillNode[] = [
 
   { id: 'express', label: 'Node and Express', cluster: 'backend', source: 'Minishift', proof: "Hardened Minishift's Express server with Helmet, auth rate limiting and request ids." },
   { id: 'postgres', label: 'PostgreSQL', cluster: 'backend', source: 'Minishift', proof: 'Moved Minishift off Supabase onto self-hosted PostgreSQL, Redis and JWT auth.' },
-  { id: 'mongodb', label: 'MongoDB', cluster: 'backend', source: 'Duo Tax, 2026', proof: "Worked with MongoDB and Redis on Duo Tax's systems." },
-  { id: 'redis', label: 'Redis', cluster: 'backend', source: 'Duo Tax, 2026', proof: "Worked with MongoDB and Redis on Duo Tax's systems." },
+  { id: 'mongodb', label: 'MongoDB', cluster: 'backend', source: 'Duo Tax, 2026', proof: `Worked with MongoDB and Redis on systems at ${TAX_PRACTICE}.` },
+  { id: 'redis', label: 'Redis', cluster: 'backend', source: 'Duo Tax, 2026', proof: `Worked with MongoDB and Redis on systems at ${TAX_PRACTICE}.` },
   { id: 'stripe', label: 'Stripe', cluster: 'backend', source: 'Minishift', proof: "Added Stripe billing with subscription gating across Minishift's tiers." },
   { id: 'prisma', label: 'Prisma', cluster: 'backend', source: 'RecipeBrowser', proof: 'Used Prisma over PostgreSQL in RecipeBrowser and Temp Gateway.' },
 
-  { id: 'aws', label: 'AWS (EC2, Lambda, S3)', cluster: 'cloud', source: 'Duo Tax, 2026', proof: 'Deployed Duo Tax work to AWS.' },
-  { id: 'railway', label: 'Railway', cluster: 'cloud', source: 'Duo Tax, 2026', proof: 'Deployed Duo Tax work to Railway.' },
-  { id: 'cloudflare', label: 'Cloudflare', cluster: 'cloud', source: 'Duo Tax, 2026', proof: 'Set up Cloudflare at Duo Tax.' },
-  { id: 'azure', label: 'Azure AD', cluster: 'cloud', source: 'Duo Tax, 2026', proof: 'Set up Azure AD for a project at Duo Tax.' },
+  { id: 'aws', label: 'AWS (EC2, Lambda, S3)', cluster: 'cloud', source: 'Duo Tax, 2026', proof: `Deployed work at ${TAX_PRACTICE} to AWS.` },
+  { id: 'railway', label: 'Railway', cluster: 'cloud', source: 'Duo Tax, 2026', proof: `Deployed work at ${TAX_PRACTICE} to Railway.` },
+  { id: 'cloudflare', label: 'Cloudflare', cluster: 'cloud', source: 'Duo Tax, 2026', proof: `Set up Cloudflare at ${TAX_PRACTICE}.` },
+  { id: 'azure', label: 'Azure AD', cluster: 'cloud', source: 'Duo Tax, 2026', proof: `Set up Azure AD for a project at ${TAX_PRACTICE}.` },
   { id: 'actions', label: 'GitHub Actions', cluster: 'cloud', source: 'Campsite Studios', proof: 'Wrote the CI/CD workflow templates every Campsite Studios project starts from.' },
 
   { id: 'sklearn', label: 'scikit-learn', cluster: 'ml', source: 'UNSW ACTL3143', proof: 'A Random Forest reached 0.8062 AUC-ROC on 57,430 road-fatality records.' },

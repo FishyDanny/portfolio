@@ -45,7 +45,7 @@ The site is a living network where signals fire between nodes and a fish carries
 - **Employment:** dates and title exactly as on the resume.
 - **Evidence only:** a skill appears only when real work evidences it.
 - **Public contact:** email `dannyliworking@gmail.com`, linkedin.com/in/dannyxyli and github.com/FishyDanny. No phone number or street address.
-- **Public repo:** the repository is public, so nothing private goes in it.
+- **Private repo:** the repository (`FishyDanny/portfolio`) is private, and nothing secret goes in it.
 
 ## Brand Commitments
 
@@ -58,7 +58,7 @@ The site is a living network where signals fire between nodes and a fish carries
 ## Evidence on Hand
 
 - **Facts:** the employment and project facts from Danny's own records, written in `src/data/skills.ts` as proof lines with a source label.
-- **Headshot:** `src/assets/danny-headshot.png`. Casual photos are still to come from Danny.
+- **Headshot:** `src/assets/danny-headshot.png`.
 - **What doesn't exist:** no testimonials, client quotes, usage figures or awards. None may be invented.
 
 ## Product Principles

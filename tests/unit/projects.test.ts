@@ -45,9 +45,9 @@ describe('projects data', () => {
     }
   });
 
-  it('marks Duopolis as built at Duo Tax and keeps numbers out of it', () => {
+  it('marks the tax practice project as built at a tax practice and keeps numbers out of it', () => {
     const duopolis = featuredProjects.find((p) => p.id === 'duopolis')!;
-    expect(duopolis.label).toBe('Built at Duo Tax');
+    expect(duopolis.label).toBe('Built at a tax practice');
     // n8n is a product name, not a figure.
     for (const text of textOf(duopolis)) expect(/\d/.test(text.replace(/\bn8n\b/g, '')), text).toBe(false);
   });

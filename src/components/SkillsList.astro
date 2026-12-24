@@ -18,6 +18,11 @@ const countOf = (source: SourceLabel): string => {
   const n = skillsFrom(source).length;
   return `${n} skill${n === 1 ? '' : 's'}`;
 };
+const sourceSlug = (source: SourceLabel): string =>
+  sources[source].label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 ---
 
 <section id="skills" class="skills tank-section" aria-labelledby="skills-heading">
@@ -33,9 +38,9 @@ const countOf = (source: SourceLabel): string => {
   <div class="ledger">
     {
       sourceIds.map((source) => (
-        <section class="row" aria-labelledby={`from-${source.replace(/\W+/g, '-')}`}>
+        <section class="row" aria-labelledby={`from-${sourceSlug(source)}`}>
           <div class="where">
-            <h3 id={`from-${source.replace(/\W+/g, '-')}`}>{sources[source].label}</h3>
+            <h3 id={`from-${sourceSlug(source)}`}>{sources[source].label}</h3>
             <p class="when">
               {countOf(source)}
               {sources[source].when && <> · {sources[source].when}</>}
@@ -78,7 +83,7 @@ const countOf = (source: SourceLabel): string => {
                         class="skill"
                         aria-pressed="false"
                         data-skill={s.id}
-                        data-source={s.source}
+                        data-source={sourceSlug(s.source)}
                         data-label={s.label}
                         data-proof={s.proof}
                       >
@@ -101,7 +106,7 @@ const countOf = (source: SourceLabel): string => {
                 type="button"
                 class="source"
                 aria-pressed="false"
-                data-source={source}
+                data-source={sourceSlug(source)}
                 data-label={sources[source].label}
                 data-when={sources[source].when ?? ''}
                 data-skills={skillsFrom(source)

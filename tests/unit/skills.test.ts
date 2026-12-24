@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { heroEdges, heroNodes } from '../../src/data/hero';
+import { graphClusters, graphSkillEdges, graphSkills } from '../../src/data/skillGraph';
 import { clusters, skillEdges, skills, sources } from '../../src/data/skills';
 
 const EXCLUDED = /(C#|\bMySQL\b|\bOR-Tools\b|\bSHAP\b|computer vision|template matching|\bTFT\b|founder|discord)/i;
@@ -42,6 +43,12 @@ describe('skills data shape', () => {
     for (const cluster of clusters) {
       expect(skills.filter((s) => s.cluster === cluster.id).length, cluster.id).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it('keeps the 3D scene graph data aligned with the skills data', () => {
+    expect(graphClusters).toEqual(clusters.map(({ id, label }) => ({ id, label })));
+    expect(graphSkills).toEqual(skills.map(({ id, label, cluster }) => ({ id, label, cluster })));
+    expect(graphSkillEdges).toEqual(skillEdges);
   });
 });
 

@@ -20,9 +20,9 @@ async function expectFallback(page: Page, errors: string[]): Promise<void> {
   if ((await page.locator('#skills').getAttribute('data-layout')) === 'board') {
     await expect(page.locator('[data-skill-id] button')).toHaveCount(33);
     await page.locator('[data-skill-id="n8n"] button').click();
-    await expect(page.locator('#skills .readout')).toContainText("Moved Duo Tax's Zapier workflows to self-hosted n8n.");
+    await expect(page.locator('#skills .readout')).toContainText('Moved Zapier workflows at an Australian tax practice to self-hosted n8n.');
   } else {
-    await expect(page.locator('#skills .ledger').getByText("Moved Duo Tax's Zapier workflows to self-hosted n8n.")).toBeVisible();
+    await expect(page.locator('#skills .ledger').getByText('Moved Zapier workflows at an Australian tax practice to self-hosted n8n.')).toBeVisible();
   }
   const tankBackground = await page.locator('#skills').evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(tankBackground).not.toBe('rgba(0, 0, 0, 0)');

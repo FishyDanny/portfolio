@@ -1,4 +1,4 @@
-import type { Cluster, ClusterId, HeroNode, SkillNode } from '../data/types';
+import type { ClusterId, ClusterInfo, HeroNode, SkillGraphNode } from '../data/types';
 
 export interface Vec3 {
   x: number;
@@ -53,7 +53,7 @@ function arcCentre(cluster: ClusterId): Vec3 {
   return { x: Math.cos(radians) * ARC_RADIUS, y: Math.sin(radians) * ARC_RADIUS, z: 0 };
 }
 
-export function layoutMap(clusters: Cluster[], skills: SkillNode[]): Map<string, Vec3> {
+export function layoutMap(clusters: readonly ClusterInfo[], skills: readonly SkillGraphNode[]): Map<string, Vec3> {
   const positions = new Map<string, Vec3>();
   for (const cluster of clusters) {
     const members = skills.filter((s) => s.cluster === cluster.id);
@@ -90,7 +90,11 @@ export function layoutHero(nodes: HeroNode[], map: Map<string, Vec3>): Map<strin
 }
 
 /** Where each cluster's label sits: the mean of its skills' positions. */
-export function clusterCentres(clusters: Cluster[], skills: SkillNode[], map: Map<string, Vec3>): Map<ClusterId, Vec3> {
+export function clusterCentres(
+  clusters: readonly ClusterInfo[],
+  skills: readonly SkillGraphNode[],
+  map: Map<string, Vec3>,
+): Map<ClusterId, Vec3> {
   const centres = new Map<ClusterId, Vec3>();
   for (const cluster of clusters) {
     const points = skills.filter((s) => s.cluster === cluster.id).map((s) => map.get(s.id)!);

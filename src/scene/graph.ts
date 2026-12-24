@@ -1,5 +1,5 @@
 import { heroEdges, heroNodes } from '../data/hero';
-import { clusters, skillEdges, skills } from '../data/skills';
+import { graphClusters, graphSkillEdges, graphSkills } from '../data/skillGraph';
 import type { ClusterId } from '../data/types';
 import { layoutHero, layoutMap, type Vec3 } from './layout';
 
@@ -19,12 +19,12 @@ export interface GraphEdge {
   heroIndex: number;
 }
 
-const map = layoutMap(clusters, skills);
+const map = layoutMap(graphClusters, graphSkills);
 const hero = layoutHero(heroNodes, map);
 const heroIds = new Set(heroNodes.map((n) => n.id));
 
 export const graphNodes: GraphNode[] = [
-  ...skills.map((s) => ({ id: s.id, label: s.label, position: map.get(s.id)!, cluster: s.cluster, inHero: heroIds.has(s.id) })),
+  ...graphSkills.map((s) => ({ id: s.id, label: s.label, position: map.get(s.id)!, cluster: s.cluster, inHero: heroIds.has(s.id) })),
   ...heroNodes
     .filter((n) => !n.skillId)
     .map((n) => ({ id: n.id, label: n.label, position: hero.get(n.id)!, cluster: null, inHero: true })),
@@ -35,7 +35,7 @@ const sameEdge = (a: { from: string; to: string }, b: { from: string; to: string
 
 export const graphEdges: GraphEdge[] = [
   ...heroEdges.map((e, heroIndex) => ({ ...e, heroIndex })),
-  ...skillEdges.filter((e) => !heroEdges.some((h) => sameEdge(h, e))).map((e) => ({ ...e, heroIndex: -1 })),
+  ...graphSkillEdges.filter((e) => !heroEdges.some((h) => sameEdge(h, e))).map((e) => ({ ...e, heroIndex: -1 })),
 ];
 
 export const nodeById = new Map(graphNodes.map((n) => [n.id, n]));

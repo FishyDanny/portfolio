@@ -1,8 +1,11 @@
 export type ClusterId = 'integrations' | 'automation' | 'frontend' | 'backend' | 'cloud' | 'ml' | 'testing';
 
-export interface Cluster {
+export interface ClusterInfo {
   id: ClusterId;
   label: string;
+}
+
+export interface Cluster extends ClusterInfo {
   /** One sentence, written only from the cluster's own proof lines. */
   blurb: string;
 }
@@ -27,10 +30,13 @@ export interface SourceInfo {
   when?: string;
 }
 
-export interface SkillNode {
+export interface SkillGraphNode {
   id: string;
   label: string;
   cluster: ClusterId;
+}
+
+export interface SkillNode extends SkillGraphNode {
   /** One sentence the source supports, at the detail the source gives. */
   proof: string;
   source: SourceLabel;
