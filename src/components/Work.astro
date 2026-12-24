@@ -125,7 +125,7 @@ const host = (url: string): string => url.replace('https://', '');
             </header>
             {video ? (
               <figure class="player">
-                <video controls playsinline muted preload="none" poster={`/media/${video.file}-poster.jpg`} width="1920" height="1080" aria-label={`${project.name} demo`} data-demo={project.id}>
+                <video controls playsinline muted preload="none" data-poster={`/media/${video.file}-poster.jpg`} width="1920" height="1080" aria-label={`${project.name} demo`} data-demo={project.id}>
                   <source src={`/media/${video.file}.mp4`} type="video/mp4" />
                   <track kind="captions" src={`/media/${video.file}.vtt`} srclang="en-AU" label="English" default />
                 </video>
@@ -247,6 +247,7 @@ const host = (url: string): string => url.replace('https://', '');
     const project = PROJECT_IDS.find((known) => known === id);
     if (project) send({ name: 'project_open', target: project });
     const video = dialog.querySelector('video');
+    if (video && !video.poster && video.dataset.poster) video.poster = video.dataset.poster;
     // It plays muted with captions on; under reduced motion or with motion paused it waits for the visitor.
     if (video && !calm.matches && !document.documentElement.hasAttribute('data-motion-paused')) {
       video.muted = true;
@@ -263,6 +264,9 @@ const host = (url: string): string => url.replace('https://', '');
     // A click on the dimmed page around the sheet closes it.
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('cancel', () => {
+      dialog.querySelector('video')?.pause();
     });
     dialog.addEventListener('close', () => {
       dialog.querySelector('video')?.pause();

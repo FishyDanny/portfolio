@@ -46,3 +46,6 @@ jobs:
 
       - name: End-to-end tests
         run: npm run e2e -- --retries=2
+
+      - name: Lighthouse mobile budget
+        run: npm run check:lh

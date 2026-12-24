@@ -294,7 +294,7 @@ The hero's live pipeline: platform nodes, a workflow node, then the stores and a
 ### Motion
 State transitions use a long-tailed ease-out (cubic-bezier(0.16, 1, 0.3, 1)) at 0.2s to 0.9s. The camera holds the backdrop pose and moves only when the viewport changes.
 
-**The Light Backdrop Rule.** The backdrop is half-transparent behind the words, so it is drawn for low cost, not sharpness: at most 1.25 device pixels, antialiased only below 1.5x density (on a dense screen the faded backdrop showed no visible difference without it), each kind of shape drawn once for every node and wire (instanced), and nothing recoloured unless it changed. Measured on 24 November 2026 with software rendering, a 4x slower CPU and 2x pixels, this took the hero from about 9 to about 28 frames a second, and the time spent in long tasks over the first few seconds from about 5s to about 1s (much of the old figure was slow frames, not start-up).
+**The Light Backdrop Rule.** The backdrop is half-transparent behind the words, so it is drawn for low cost, not sharpness: at most 1.25 device pixels, antialiased only on wide screens below 1.5x density (on dense or narrow screens the faded backdrop showed no visible difference without it), each kind of shape drawn once for every node and wire (instanced), and nothing recoloured unless it changed. Measured on 24 November 2026 with software rendering, a 4x slower CPU and 2x pixels, this took the hero from about 9 to about 28 frames a second, and the time spent in long tasks over the first few seconds from about 5s to about 1s (much of the old figure was slow frames, not start-up).
 
 ## Do's and Don'ts
 

@@ -6,19 +6,25 @@ import { codeLines } from './codeLines';
 import { paletteColour } from './colours';
 import { sceneIsStill } from './store';
 
-const TEXTURE_WIDTH = 2048;
-const TEXTURE_HEIGHT = 1024;
-const FONT_PX = 22;
-const LINE_PX = 46;
+const TEXTURE_WIDTH = 1024;
+const TEXTURE_HEIGHT = 512;
+const FONT_PX = 11;
+const LINE_PX = 23;
 const PLANE_Z = -4;
-const COLUMN_WIDTH = 940;
-const COLUMN_GAP = 120;
+const COLUMN_WIDTH = 470;
+const COLUMN_GAP = 60;
 
 /** Shortens a line to whole characters that fit the width, trimming trailing spaces. */
 function fitToWidth(ctx: CanvasRenderingContext2D, text: string, width: number): string {
-  let line = text;
-  while (line.length > 0 && ctx.measureText(line).width > width) line = line.slice(0, -1);
-  return line.trimEnd();
+  if (ctx.measureText(text).width <= width) return text.trimEnd();
+  let lo = 0;
+  let hi = text.length;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (ctx.measureText(text.slice(0, mid)).width <= width) lo = mid;
+    else hi = mid - 1;
+  }
+  return text.slice(0, lo).trimEnd();
 }
 
 function drawCode(): HTMLCanvasElement {
@@ -38,7 +44,7 @@ function drawCode(): HTMLCanvasElement {
   columns.forEach((column, c) => {
     for (let row = 0; row < rows; row++) {
       if ((row + c * 2) % 4 === 3) continue;
-      const indent = ((row * 173 + c * 59) % 4) * 44;
+      const indent = ((row * 173 + c * 59) % 4) * 22;
       const line = fitToWidth(ctx, codeLines[(row * 7 + c * 11) % codeLines.length], column.width - indent);
       ctx.fillText(line, column.x + indent, row * LINE_PX + LINE_PX * 0.75);
     }
@@ -50,7 +56,7 @@ function drawCode(): HTMLCanvasElement {
 export default function CodeLayer() {
   const [texture, setTexture] = useState<CanvasTexture | null>(null);
   const meshRef = useRef<Mesh>(null);
-  const { camera, size } = useThree();
+  const { camera, size, invalidate } = useThree();
   const halfFovTan = useMemo(() => Math.tan(((FOV_DEGREES / 2) * Math.PI) / 180), []);
 
   useEffect(() => {
@@ -64,12 +70,13 @@ export default function CodeLayer() {
       created.colorSpace = SRGBColorSpace;
       created.anisotropy = 4;
       setTexture(created);
+      invalidate();
     });
     return () => {
       disposed = true;
       created?.dispose();
     };
-  }, []);
+  }, [invalidate]);
 
   useFrame((_, rawDelta) => {
     const mesh = meshRef.current;

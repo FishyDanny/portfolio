@@ -29,26 +29,42 @@ export default function SceneShell() {
 
   useEffect(() => {
     document.documentElement.dataset.sceneShell = 'mounted';
-    if (!canUseWebGL()) {
-      setSceneAttribute('off');
-      return;
-    }
     let cancelled = false;
+    let delayTimer = 0;
+    let fallbackTimer = 0;
+    let idleId = 0;
     const start = (): void => {
+      if (cancelled) return;
+      if (!canUseWebGL()) {
+        setSceneAttribute('off');
+        return;
+      }
       import('./SceneRoot')
         .then((module) => {
           if (!cancelled) setSceneRoot(() => module.default);
         })
         .catch(() => setSceneAttribute('off'));
     };
-    const whenIdle = (): void => {
-      if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1500 });
-      else setTimeout(start, 300);
+    const scheduleIdle = (): void => {
+      if (cancelled) return;
+      // Give the browser time to finish initial layout, fonts, and hero input readiness before loading Three.js.
+      delayTimer = window.setTimeout(() => {
+        if (cancelled) return;
+        if (typeof window.requestIdleCallback === 'function') {
+          idleId = window.requestIdleCallback(start, { timeout: 1500 });
+        } else {
+          fallbackTimer = window.setTimeout(start, 300);
+        }
+      }, 2000);
     };
-    if (document.readyState === 'complete') whenIdle();
-    else window.addEventListener('load', whenIdle, { once: true });
+    if (document.readyState === 'complete') scheduleIdle();
+    else window.addEventListener('load', scheduleIdle, { once: true });
     return () => {
       cancelled = true;
+      window.removeEventListener('load', scheduleIdle);
+      window.clearTimeout(delayTimer);
+      window.clearTimeout(fallbackTimer);
+      if (idleId && typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idleId);
     };
   }, []);
 

@@ -52,6 +52,7 @@ export default defineConfig(
         console: 'readonly',
         fetch: 'readonly',
         process: 'readonly',
+        setTimeout: 'readonly',
       },
     },
   },
