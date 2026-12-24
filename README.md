@@ -18,7 +18,7 @@ My personal site, live at [danny.campsitestudios.net](https://danny.campsitestud
 - **Every claim traces to a record.** Skills (`src/data/skills.ts`) and projects (`src/data/projects.ts`) each carry their proof, and tests keep the copy honest, for example no figures for work that has none.
 - **The skills switchboard** (`src/components/SkillsList.astro`) wires each skill to the project that proves it in SVG. On phones, and without JavaScript, it is a plain ledger instead.
 - **Project modals** are native `<dialog>`s. A demo plays muted with captions on, and waits under reduced motion.
-- **Counting, not tracking.** `functions/api/event.ts` accepts only a fixed list of events (`src/lib/events.ts`), stores a day, an event and a count, and rate-limits by a salted hash of the address that is deleted after an hour. No cookies, and nothing is sent when the browser asks not to be tracked.
+- **Counting, not tracking.** `functions/api/event.ts` accepts only a fixed list of events (`src/lib/events.ts`), stores a day, an event and a count, and rate-limits by a salted hash of the address that is pruned once older than an hour on the next accepted event. No cookies, no Campsite Hub feedback widget (`D-new-2`), and nothing is sent when the browser asks not to be tracked.
 
 ## Accessibility and fallbacks
 

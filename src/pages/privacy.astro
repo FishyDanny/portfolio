@@ -1,0 +1,55 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+---
+
+<InfoPage
+  title="Privacy: Danny Li"
+  heading="privacy"
+  description="How danny.campsitestudios.net counts page actions anonymously with no cookies and no third-party trackers."
+  canonicalPath="/privacy"
+>
+  <p class="lede">
+    This portfolio is operated by Danny Li, a sole trader in Australia. It uses no cookies, stores no personal
+    profiles, and loads no third-party analytics or embeds.
+  </p>
+
+  <section>
+    <h2>what is counted</h2>
+    <p>
+      To see whether recruiters are finding the CV and demos useful, the site sends a small anonymous count to its own
+      Cloudflare Pages Function when a visitor triggers one of these actions:
+    </p>
+    <ul>
+      <li>Downloading the CV PDF (from the hero or the footer).</li>
+      <li>Starting a project demo video, and reaching 25%, 50%, 75% or 100% of that demo.</li>
+      <li>Opening a project modal in the selected work section.</li>
+      <li>Viewing one of the written case study pages.</li>
+    </ul>
+    <p>
+      Each record holds only the Sydney calendar day, the event name, the target name and a total count.
+    </p>
+  </section>
+
+  <section>
+    <h2>rate limiting and browser controls</h2>
+    <ul>
+      <li>No cookies or persistent browser identifiers are set.</li>
+      <li>
+        To prevent spam on the count endpoint, a one-way salted SHA-256 hash of the visitor's IP address is kept in the
+        database for per-minute rate limiting and pruned once older than one hour when the next accepted count arrives.
+        The raw IP address is never stored.
+      </li>
+      <li>
+        When your browser has Do Not Track or Global Privacy Control enabled, the site sends nothing to the count
+        endpoint at all.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>contact</h2>
+    <p>
+      Questions about this notice can go to <a href="mailto:dannyliworking@gmail.com">dannyliworking@gmail.com</a>.
+    </p>
+  </section>
+</InfoPage>

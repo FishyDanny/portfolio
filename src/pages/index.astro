@@ -5,14 +5,17 @@ import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
 import SkillsList from '../components/SkillsList.astro';
 import Work from '../components/Work.astro';
+import { buildJsonLd } from '../lib/seo';
 import SceneShell from '../scene/SceneShell';
 import { getImage } from 'astro:assets';
 import headshot from '../assets/danny-headshot.png';
 
 const description =
   'Danny Li, software engineer in Sydney. Platform integrations, workflow automation and the apps on top, with proof for every skill.';
-const canonical = new URL('/', Astro.site).href;
-const shareImage = new URL((await getImage({ src: headshot, width: 600, height: 600, fit: 'cover', position: 'top', format: 'png' })).src, Astro.site).href;
+const siteOrigin = Astro.site?.origin ?? 'https://danny.campsitestudios.net';
+const canonical = new URL('/', siteOrigin).href;
+const shareImage = new URL((await getImage({ src: headshot, width: 600, height: 600, fit: 'cover', position: 'top', format: 'png' })).src, siteOrigin).href;
+const structuredData = JSON.stringify(buildJsonLd(siteOrigin)).replace(/</g, '\\u003c');
 ---
 
 <html lang="en-AU" data-scene="loading">
@@ -30,6 +33,7 @@ const shareImage = new URL((await getImage({ src: headshot, width: 600, height: 
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#ffffff" />
+    <script type="application/ld+json" set:html={structuredData} />
     <noscript><style>.map-svg { display: block !important; }</style></noscript>
     <script is:inline>
       // If the scene's script never even starts (blocked or failed to download),
